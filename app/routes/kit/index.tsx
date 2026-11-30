@@ -126,8 +126,8 @@ export default function Kit() {
   return (
     <>
       <MonoOpening
-        product="ferramenta"
-        instrumentLabel="Ferramenta's instrument: a precision register holding independent tool inserts."
+        product="ferrisma"
+        instrumentLabel="Ferrisma's instrument: an image travels by rail past a crop guillotine, a resizing press and a pixel loupe."
         kicker={`${SAMPLE.title} 0.0, an invented engine for the kit`}
         title="One reading column."
         subtitle="Specimens that widen, notes in the margin."

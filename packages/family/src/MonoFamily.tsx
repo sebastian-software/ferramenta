@@ -126,7 +126,13 @@ function Engine({ tool, hrefFor }: { tool: FamilyTool; hrefFor: (tool: FamilyToo
   const href = hrefFor(tool);
   return (
     <article className="mono-engine" id={tool.name} aria-labelledby={`${tool.name}-title`}>
-      <a className="mono-engine-plate" href={href} tabIndex={-1} aria-hidden="true">
+      <a
+        id={tool.previousName}
+        className="mono-engine-plate"
+        href={href}
+        tabIndex={-1}
+        aria-hidden="true"
+      >
         <span className="ferra-instrument" data-product={tool.name} />
       </a>
       <div className="mono-engine-text">

@@ -1,3 +1,4 @@
+// cspell:words ferrixel
 /**
  * What the package ships: its entries and stylesheets, the line-icon sprite,
  * and the members' identity pictures with their provenance.
@@ -107,6 +108,17 @@ test("every shipped raster keeps its source provenance", async () => {
     const master = await readFile(new URL(`../../../${sidecar.source}`, import.meta.url));
     assert.equal(createHash("sha256").update(master).digest("hex"), sidecar.sourceSha256, name);
     assert.equal(typeof sidecar.prompt, "string");
+  }
+});
+
+test("the renamed Ferrisma identity keeps the previous public asset paths", async () => {
+  assert.equal(mono.hasIdentity("ferrisma"), true);
+  assert.equal(mono.hasIdentity("ferrixel"), true);
+  const css = await readFile(new URL("../styles/ferra-assets.css", import.meta.url), "utf8");
+  assert.match(css, /\.ferra-mark\[data-product="ferrixel"\]/u);
+  assert.match(css, /\.ferra-instrument\[data-product="ferrixel"\]/u);
+  for (const asset of ["mark.webp", "instrument.webp", "favicon.ico"]) {
+    await access(new URL(`../ferra/ferrixel/${asset}`, import.meta.url));
   }
 });
 

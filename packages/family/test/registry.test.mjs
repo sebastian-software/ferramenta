@@ -40,6 +40,12 @@ test("every member says what it is before where it comes from", () => {
   }
 });
 
+test("Ferrisma is listed once and consumers can still omit it by its previous name", () => {
+  assert.equal(kit.toolHref(member("ferrisma")), "https://ferrisma.dev");
+  assert.ok(!kit.family.some((tool) => tool.name === "ferrixel"));
+  assert.deepEqual(kit.familyTiers("ferrixel"), kit.familyTiers("ferrisma"));
+});
+
 /** A member's relations as short strings: "runs-on ferroni". */
 const relations = (name) =>
   kit.relationsOf(member(name)).map((relation) => `${relation.kind} ${relation.tool.name}`);

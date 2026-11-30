@@ -84,6 +84,8 @@ export type FamilyEditorial = {
 export type FamilyTool = {
     /** Package/repo name, e.g. "ferriki" */
     name: string;
+    /** The previous public project ID, retained for existing family consumers. */
+    previousName?: string;
     /**
      * What the member is, as a noun phrase a stranger understands: "A regex
      * engine". Sentence case, with its article, because pages list the engines

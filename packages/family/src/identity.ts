@@ -14,10 +14,10 @@ export const IDENTITIES = [
   "ferrugo",
   "ferrolink",
   "ferrigura",
-  "ferrixel",
+  "ferrisma",
 ] as const;
-export type Identity = (typeof IDENTITIES)[number];
+export type Identity = "ferrixel" | (typeof IDENTITIES)[number];
 
 export function hasIdentity(value: string): value is Identity {
-  return IDENTITIES.some((identity) => identity === value);
+  return value === "ferrixel" || IDENTITIES.some((identity) => identity === value);
 }

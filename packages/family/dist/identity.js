@@ -14,8 +14,8 @@ export const IDENTITIES = [
     "ferrugo",
     "ferrolink",
     "ferrigura",
-    "ferrixel",
+    "ferrisma",
 ];
 export function hasIdentity(value) {
-    return IDENTITIES.some((identity) => identity === value);
+    return value === "ferrixel" || IDENTITIES.some((identity) => identity === value);
 }
