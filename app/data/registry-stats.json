@@ -129,6 +129,20 @@
         "publishedAt": "2026-10-28T14:27:30Z"
       }
     },
+    "ferrisma": {
+      "crates": {
+        "version": "0.1.0",
+        "downloads": 14,
+        "recentDownloads": 14,
+        "updated": "2026-11-27"
+      },
+      "npm": {
+        "version": "0.0.0",
+        "lastMonth": 414,
+        "placeholder": true
+      },
+      "release": null
+    },
     "palamedes": {
       "crates": {
         "version": "2.0.0",

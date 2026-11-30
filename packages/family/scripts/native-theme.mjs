@@ -1,6 +1,6 @@
 /**
  * Writes the mdtheme theme directories from the registry: `markdown/<name>/`
- * for every member, with a `header.md` and a `footer.md` that a sibling's
+ * for every member and previous public name, with a `header.md` and a `footer.md` that a sibling's
  * `mdtheme.yaml` fetches from this repository ("Native Markdown theme" in the
  * README), and `markdown/ferramenta/` for the family site's own README, a
  * footer only, which this repository's `mdtheme.yaml` takes as a local theme.
@@ -23,11 +23,14 @@ if (!["--write", "--check"].includes(mode) || process.argv.length !== 3) {
 const registry = await loadRegistry();
 const root = new URL("../markdown/", import.meta.url);
 const expected = new Set([HUB]);
-for (const tool of registry.family) {
-  if (!/^[a-z][a-z0-9-]*$/u.test(tool.name) || expected.has(tool.name)) {
-    throw new Error(`Invalid or duplicate theme ID: ${tool.name}`);
+for (const { name, previousName } of registry.family) {
+  for (const id of [name, previousName]) {
+    if (id === undefined) continue;
+    if (!/^[a-z][a-z0-9-]*$/u.test(id) || expected.has(id)) {
+      throw new Error(`Invalid or duplicate theme ID: ${id}`);
+    }
+    expected.add(id);
   }
-  expected.add(tool.name);
 }
 const frames = [...expected].map((name) => [
   name,

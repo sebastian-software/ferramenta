@@ -8,7 +8,7 @@ import { spawnSync } from "node:child_process";
  * Monografie surfaces and heading faces come from build-monografie.mjs.
  */
 import { createHash } from "node:crypto";
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -19,6 +19,7 @@ const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
 /** The warm paper behind the Apple touch icons, kept so a re-export reproduces them. */
 const TOUCH_ICON_GROUND = "#F4F0E6";
 const sizes = [32, 48, 64, 128, 256, 512];
+const digest = (file) => createHash("sha256").update(readFileSync(file)).digest("hex");
 const magick = (args) => {
   const run = spawnSync("magick", args, { encoding: "utf8" });
   if (run.status !== 0) throw new Error(run.stderr || "ImageMagick export failed");
@@ -35,10 +36,10 @@ function provenance(file, source, role) {
           : "ImageMagick export of approved built-in Imagegen master",
         role,
         source: `design/ferra/${source.slice(root.length + 1)}`,
-        sourceSha256: createHash("sha256").update(readFileSync(source)).digest("hex"),
+        sourceSha256: digest(source),
         prompt: original.prompt,
         geometry: magick(["identify", "-format", "%wx%h ", file]),
-        sha256: createHash("sha256").update(readFileSync(file)).digest("hex"),
+        sha256: digest(file),
       },
       null,
       2,
@@ -52,14 +53,23 @@ const assetManifest = {
   brands: {},
 };
 const instrumentsOnly = process.argv.includes("--instruments-only");
-const selected = new Set(process.argv.slice(2).filter((id) => id !== "--instruments-only"));
+const reusePrevious = process.argv.includes("--reuse-previous-exports");
+const selected = new Set(
+  process.argv
+    .slice(2)
+    .filter((id) => id !== "--instruments-only" && id !== "--reuse-previous-exports"),
+);
+if (reusePrevious && (instrumentsOnly || selected.size === 0)) {
+  throw new Error("Select a renamed product when reusing its previous exports");
+}
 for (const id of selected) {
   if (!manifest.products.some((product) => product.id === id))
     throw new Error(`Unknown product: ${id}`);
 }
 const rules = [];
-function registerProduct(id, meaning, hero) {
-  const [width, height] = magick(["identify", "-format", "%w %h", hero]).split(" ").map(Number);
+function registerProduct({ id, meaning, previousId }, hero) {
+  const { geometry } = JSON.parse(readFileSync(`${hero}.json`, "utf8"));
+  const [width, height] = geometry.trim().split("x").map(Number);
   assetManifest.products[id] = {
     meaning,
     mark: `${id}/mark.webp`,
@@ -68,13 +78,15 @@ function registerProduct(id, meaning, hero) {
     favicon: `${id}/favicon.ico`,
     sizes,
   };
-  rules.push(
-    `.ferra-mark[data-product="${id}"] { background-image: url("../ferra/${id}/mark.webp"); }`,
-    `.ferra-instrument[data-product="${id}"] { background-image: url("../ferra/${id}/instrument.webp"); aspect-ratio: ${width} / ${height}; }`,
-  );
+  for (const product of previousId === undefined ? [id] : [id, previousId]) {
+    rules.push(
+      `.ferra-mark[data-product="${product}"] { background-image: url("../ferra/${id}/mark.webp"); }`,
+      `.ferra-instrument[data-product="${product}"] { background-image: url("../ferra/${id}/instrument.webp"); aspect-ratio: ${width} / ${height}; }`,
+    );
+  }
 }
-function exportInstrument(id, meaning, folder) {
-  const instrument = join(root, "masters", id, "instrument.png");
+function exportInstrument(product, folder) {
+  const instrument = join(root, "masters", product.id, "instrument.png");
   const hero = join(folder, "instrument.webp");
   magick([instrument, "-resize", "1600x1200>", "-quality", "90", hero]);
   provenance(
@@ -82,17 +94,42 @@ function exportInstrument(id, meaning, folder) {
     instrument,
     "Optimized transparent instrument; resample and WebP encoding only.",
   );
-  registerProduct(id, meaning, hero);
+  registerProduct(product, hero);
 }
-for (const { id, meaning } of manifest.products) {
+function reusePreviousExports(id, previousId, folder) {
+  if (previousId === undefined) throw new Error(`No previous identity for ${id}`);
+  const previous = join(output, previousId);
+  for (const name of readdirSync(previous).filter((file) => /\.(?:png|webp|ico)$/u.test(file))) {
+    const original = join(previous, name);
+    const sidecar = JSON.parse(readFileSync(`${original}.json`, "utf8"));
+    const masterName = name === "instrument.webp" ? "instrument.png" : "mark.png";
+    const source = `design/ferra/masters/${id}/${masterName}`;
+    if (
+      digest(join(root, "masters", id, masterName)) !== sidecar.sourceSha256 ||
+      digest(original) !== sidecar.sha256
+    ) {
+      throw new Error(`The previous export or its master differs: ${previousId}/${name}`);
+    }
+    const target = join(folder, name);
+    copyFileSync(original, target);
+    writeFileSync(`${target}.json`, `${JSON.stringify({ ...sidecar, source }, null, 2)}\n`);
+  }
+}
+for (const product of manifest.products) {
+  const { id, previousId } = product;
   const folder = join(output, id);
   mkdirSync(folder, { recursive: true });
   if (selected.size > 0 && !selected.has(id)) {
-    registerProduct(id, meaning, join(folder, "instrument.webp"));
+    registerProduct(product, join(folder, "instrument.webp"));
+    continue;
+  }
+  if (reusePrevious) {
+    reusePreviousExports(id, previousId, folder);
+    registerProduct(product, join(folder, "instrument.webp"));
     continue;
   }
   if (instrumentsOnly) {
-    exportInstrument(id, meaning, folder);
+    exportInstrument(product, folder);
     continue;
   }
   const master = join(root, "masters", id, "mark.png");
@@ -154,7 +191,7 @@ for (const { id, meaning } of manifest.products) {
     touch,
   ]);
   provenance(touch, master, "180px Apple touch icon on warm paper.");
-  exportInstrument(id, meaning, folder);
+  exportInstrument(product, folder);
 }
 // These original workshop logos are copied byte for byte, without raster conversion or recoloring.
 mkdirSync(join(output, "brands"), { recursive: true });

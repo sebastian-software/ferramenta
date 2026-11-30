@@ -92,6 +92,8 @@ export type FamilyEditorial = {
 export type FamilyTool = {
   /** Package/repo name, e.g. "ferriki" */
   name: string;
+  /** The previous public project ID, retained for existing family consumers. */
+  previousName?: string;
   /**
    * What the member is, as a noun phrase a stranger understands: "A regex
    * engine". Sentence case, with its article, because pages list the engines
@@ -477,38 +479,45 @@ export const family: FamilyTool[] = [
     docs: "https://ferrigura.dev",
   },
   {
-    name: "ferrixel",
+    name: "ferrisma",
+    previousName: "ferrixel",
     editorial: {
       order: 10,
       navigation: "Image processing",
-      subtitle: "Decode, crop, resize and encode, with every step in view.",
+      subtitle: "A Rust pipeline for decoding, cropping, resizing and encoding images.",
       introduction:
-        "Turn JPEG, WebP, JPEG XL and AVIF images into cropped and resized AVIF in Rust. Ferrixel resamples in linear light, follows the image’s orientation and color data, and reports every intermediate buffer it creates. It is experimental and not yet published.",
+        "Decode supported standard-dynamic-range images, apply their orientation, then crop and resize them in linear light. Ferrisma reads JPEG, WebP, JPEG XL and AVIF and writes AVIF, still WebP or JPEG XL. It reports the intermediate buffers it creates.",
       notes: [
         {
           title: "Four codecs in one workspace",
-          body: "Rust ports of libjpeg-turbo, libwebp, libjxl and libavif share one workspace with the engine. Sharing a workspace does not make a port the engine’s backend: each one is adopted only after its own checks against the C and C++ originals.",
-          href: "https://github.com/sebastian-software/ferrixel/blob/587f4eac073a3347d4df1492aa35a30c1c9f3f74/docs/codecs.md",
+          body: "Rust ports of libjpeg-turbo, libwebp, libjxl and libavif share a workspace with the image pipeline. The format matrix records which paths are available and how they are tested.",
+          href: "https://github.com/sebastian-software/ferrisma/blob/2d88b09b776fd3bb2e9e7bfb20babbb05db362ae/docs/supported-matrix.md",
         },
         {
           title: "Color is part of the contract",
-          body: "An image’s color data decides how its pixels are read. Ferrixel does not guess: unknown or contradictory color data, HDR and unsupported alpha stop with an error instead of being treated as sRGB.",
-          href: "https://github.com/sebastian-software/ferrixel/blob/587f4eac073a3347d4df1492aa35a30c1c9f3f74/docs/status.md",
+          body: "An image’s color data decides how its pixels are read. Ferrisma reports unsupported color, HDR and alpha combinations as errors.",
+          href: "https://github.com/sebastian-software/ferrisma/blob/2d88b09b776fd3bb2e9e7bfb20babbb05db362ae/docs/design/color-management-contract.md",
+        },
+        {
+          title: "An experimental Rust preview",
+          body: "The Rust library and optional command-line tool are available from crates.io. The npm package reserves the name and contains no image-processing implementation.",
+          href: "https://github.com/sebastian-software/ferrisma/blob/c81ea100ccb4c18fb3680dba2b0614412ea38fa2/README.md",
         },
       ],
     },
     what: "An image processing pipeline",
-    job: "Image decoding, cropping, resizing and AVIF output in Rust",
-    does: "Decodes JPEG, WebP, JPEG XL and AVIF, crops and resizes in linear light, and encodes AVIF, reporting the intermediate buffers it creates.",
+    job: "Image decoding, cropping, resizing and encoding in Rust",
+    does: "Decodes supported SDR JPEG, WebP, JPEG XL and AVIF images, crops and resizes in linear light, and writes AVIF, still WebP or JPEG XL.",
     audience:
       "For image services and build tools that need to see how a conversion handles color and memory.",
     buildsOn: "JPEG / WebP / JPEG XL / AVIF",
     proof:
-      "JPEG, WebP, JPEG XL and AVIF carry the images of the web, and their reference libraries are written in C and C++. Ferrixel ports those libraries to Rust beside an image pipeline that states its color, orientation and memory decisions, so a conversion can be checked rather than trusted.",
+      "JPEG, WebP, JPEG XL and AVIF carry the images of the web, and their reference libraries are written in C and C++. Ferrisma ports those libraries to Rust and reports how its image pipeline handles color, orientation and memory.",
     evidence: "Differential checks against the C and C++ codecs · explicit color failures",
     version: "0.1.0",
     status: "early",
-    repo: "https://github.com/sebastian-software/ferrixel",
+    repo: "https://github.com/sebastian-software/ferrisma",
+    docs: "https://ferrisma.dev",
   },
   {
     name: "palamedes",
@@ -699,10 +708,14 @@ export function isEngine(tool: FamilyTool) {
 
 /** Related tools in catalog order. Unknown project IDs are configuration errors. */
 export function relatedTools(current?: string): FamilyTool[] {
-  if (current !== undefined && !family.some((tool) => tool.name === current)) {
+  const currentTool =
+    current === undefined
+      ? undefined
+      : family.find((tool) => tool.name === current || tool.previousName === current);
+  if (current !== undefined && currentTool === undefined) {
     throw new Error(`Unknown Ferramenta project: ${current}`);
   }
-  return family.filter((tool) => tool.name !== current);
+  return family.filter((tool) => tool !== currentTool);
 }
 
 /**

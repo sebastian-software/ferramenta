@@ -43,7 +43,8 @@
       "meaning": "Connected diagram nodes turn a textual graph into a precisely arranged drawing."
     },
     {
-      "id": "ferrixel",
+      "id": "ferrisma",
+      "previousId": "ferrixel",
       "meaning": "One picture rides past a crop guillotine, a spindle press and a pixel loupe."
     }
   ],
