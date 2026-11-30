@@ -87,7 +87,6 @@ export function MonoTableViewport({
   // A region without a name of its own takes one from its caption or heading.
   const unnamed = props["aria-label"] === undefined && props["aria-labelledby"] === undefined;
   const derived = useDerivedRegionLabel(regionRef, unnamed);
-  // A derived name replaces "Table" in the browser; React leaves it, as this never changes.
   return (
     <div className={classes("mono-table-frame", className)}>
       <p className="mono-table-hint" hidden={!overflows}>
@@ -96,7 +95,6 @@ export function MonoTableViewport({
       <div
         {...props}
         {...derived}
-        aria-label={unnamed ? "Table" : props["aria-label"]}
         className="mono-table-region"
         role="region"
         tabIndex={0}
@@ -110,13 +108,17 @@ export function MonoTableViewport({
 
 /**
  * The MDX `table` slot: prose may wrap, but comparison columns keep readable
- * words. A table without an `aria-label` is named after its caption or the
+ * words. A table without an explicit name is named after its caption or the
  * heading it stands under, numbered where two share one, so several tables on
  * a page stay distinct landmarks.
  */
 export function MonoReadingTable(props: ComponentPropsWithoutRef<"table">) {
   return (
-    <MonoTableViewport className="mono-reading-table" aria-label={props["aria-label"]}>
+    <MonoTableViewport
+      className="mono-reading-table"
+      aria-label={props["aria-label"]}
+      aria-labelledby={props["aria-labelledby"]}
+    >
       <table {...props} />
     </MonoTableViewport>
   );

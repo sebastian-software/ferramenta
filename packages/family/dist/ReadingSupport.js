@@ -76,25 +76,58 @@ function baseLabel(region) {
     const heading = headingBefore(region)?.textContent.trim() ?? "";
     return heading.length === 0 ? "Table" : `Table: ${heading}`;
 }
+const derivedLabels = new Map();
+let labelObserver;
+/** Refresh every peer in DOM order when a caption, heading, or group changes. */
+function updateRegionLabels() {
+    const groups = new Map();
+    for (const region of document.querySelectorAll(`[${DERIVED}]`)) {
+        const base = baseLabel(region);
+        const namesakes = groups.get(base);
+        if (namesakes === undefined)
+            groups.set(base, [region]);
+        else
+            namesakes.push(region);
+    }
+    for (const [base, namesakes] of groups) {
+        for (const [index, region] of namesakes.entries()) {
+            const label = namesakes.length > 1 ? `${base} (${index + 1} of ${namesakes.length})` : base;
+            derivedLabels.get(region)?.(label);
+        }
+    }
+}
 /**
  * Names a table region the author left unnamed, uniquely on the page: its
  * caption, else the heading it stands under, numbered where two share one. The
- * prerendered page says "Table"; the name is set once the page runs. Returns
- * the attribute that marks such a region, empty when `enabled` is false.
+ * prerendered page says "Table". All derived regions share one observer so a
+ * change in a peer updates the group's labels too.
  */
 export function useDerivedRegionLabel(ref, enabled) {
+    const [label, setLabel] = useState("Table");
     useEffect(() => {
-        // Only a region that carries the attribute (an unnamed one) is named here.
-        const peers = [...document.querySelectorAll(`[${DERIVED}]`)];
-        const region = peers.find((peer) => peer === ref.current);
-        if (region === undefined)
+        const region = ref.current;
+        if (!enabled || region === null)
             return;
-        const base = baseLabel(region);
-        const namesakes = peers.filter((other) => baseLabel(other) === base);
-        const place = namesakes.indexOf(region) + 1;
-        region.setAttribute("aria-label", namesakes.length > 1 ? `${base} (${place} of ${namesakes.length})` : base);
-    }, [ref]);
-    return enabled ? { [DERIVED]: "" } : {};
+        derivedLabels.set(region, setLabel);
+        if (labelObserver === undefined) {
+            labelObserver = new MutationObserver(updateRegionLabels);
+            labelObserver.observe(document.body, {
+                attributeFilter: [DERIVED],
+                characterData: true,
+                childList: true,
+                subtree: true,
+            });
+        }
+        updateRegionLabels();
+        return () => {
+            derivedLabels.delete(region);
+            if (derivedLabels.size === 0) {
+                labelObserver?.disconnect();
+                labelObserver = undefined;
+            }
+        };
+    }, [enabled, ref]);
+    return enabled ? { [DERIVED]: "", "aria-label": label } : {};
 }
 function protectBackground(declaration) {
     return declaration.includes("!important") ? declaration : `${declaration} !important`;

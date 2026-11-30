@@ -15,6 +15,7 @@ import {
   MonoFeatureGrid,
   MonoMeasured,
   MonoMedia,
+  MonoReadingTable,
   MonoRenderedCode,
   MonoSelect,
   MonoSteps,
@@ -56,6 +57,74 @@ const SAMPLES = {
 type SampleKey = keyof typeof SAMPLES;
 const isSampleKey = (value: string): value is SampleKey => Object.hasOwn(SAMPLES, value);
 
+type DimensionsProps = {
+  id: string;
+  caption: string;
+  speed?: boolean;
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+};
+
+function Dimensions({ caption, speed, ...props }: DimensionsProps) {
+  return (
+    <MonoReadingTable {...props}>
+      <caption>{caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Quantity</th>
+          <th scope="col" align="right">
+            Exponent
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Length</td>
+          <td align="right">1</td>
+        </tr>
+        <tr>
+          <td>Time</td>
+          <td align="right">{speed === true ? "−1" : "0"}</td>
+        </tr>
+      </tbody>
+    </MonoReadingTable>
+  );
+}
+
+/** The table stays mounted as its caption and the source of its name change. */
+function ConversionDimensions({ speed }: { speed: boolean }) {
+  const [nameSource, setNameSource] = useState("caption");
+  return (
+    <>
+      <MonoSelect
+        id="mono-dimension-name-source"
+        label="Dimension table name"
+        options={[
+          { value: "caption", label: "Use the caption" },
+          { value: "label", label: "Use an explicit label" },
+          { value: "reference", label: "Use a referenced label" },
+        ]}
+        value={nameSource}
+        onChange={(event) => {
+          setNameSource(event.currentTarget.value);
+        }}
+        aria-controls="mono-convert-dimensions"
+      />
+      <span id="mono-dimension-name" hidden>
+        Input quantity dimensions
+      </span>
+      <Dimensions
+        id="mono-convert-dimensions"
+        caption={speed ? "Speed dimensions" : "Length dimensions"}
+        speed={speed}
+        aria-label={nameSource === "label" ? "Source dimensions" : undefined}
+        aria-labelledby={nameSource === "reference" ? "mono-dimension-name" : undefined}
+      />
+      <Dimensions id="mono-reference-dimensions" caption="Length dimensions" />
+    </>
+  );
+}
+
 /** A controlled worked example: the page owns the state and the output it shows. */
 export function ConvertExample() {
   const [sample, setSample] = useState<SampleKey>("length");
@@ -64,6 +133,7 @@ export function ConvertExample() {
   return (
     <>
       <MonoSelect
+        id="mono-convert-input"
         label="Input"
         options={[
           { value: "length", label: "A length in feet and inches" },
@@ -101,27 +171,7 @@ export function ConvertExample() {
           <p>
             <mark>{exact ? chosen.exact : chosen.plain}</mark>
           </p>
-          <table>
-            <caption>Dimensions</caption>
-            <thead>
-              <tr>
-                <th scope="col">Quantity</th>
-                <th scope="col" align="right">
-                  Exponent
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Length</td>
-                <td align="right">1</td>
-              </tr>
-              <tr>
-                <td>Time</td>
-                <td align="right">{sample === "speed" ? "−1" : "0"}</td>
-              </tr>
-            </tbody>
-          </table>
+          <ConversionDimensions speed={sample === "speed"} />
         </div>
       </MonoExample>
     </>

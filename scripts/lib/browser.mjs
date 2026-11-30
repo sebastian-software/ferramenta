@@ -96,6 +96,15 @@ function pageApi(connection, sessionId) {
   return {
     evaluate,
     errors: () => [...errors],
+    async accessibleName(selector) {
+      const { root } = await send("DOM.getDocument");
+      const { nodeId } = await send("DOM.querySelector", { nodeId: root.nodeId, selector });
+      const { nodes } = await send("Accessibility.getPartialAXTree", {
+        nodeId,
+        fetchRelatives: false,
+      });
+      return nodes[0]?.name?.value;
+    },
     async viewport(width, height) {
       await send("Emulation.setDeviceMetricsOverride", {
         deviceScaleFactor: 1,
