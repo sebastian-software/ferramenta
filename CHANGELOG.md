@@ -1,5 +1,24 @@
 # Changelog
 
+## [3.1.0](https://github.com/sebastian-software/ferramenta/compare/ferramenta-v3.0.0...ferramenta-v3.1.0) (2026-11-30)
+
+
+### Features
+
+* **catalog:** list Ferrisma under its published name ([#172](https://github.com/sebastian-software/ferramenta/issues/172)) ([f8f48f7](https://github.com/sebastian-software/ferramenta/commit/f8f48f77283573754933d4f318fd2880b9c57aa4))
+* **family:** add Ferrixel, an experimental image pipeline ([#157](https://github.com/sebastian-software/ferramenta/issues/157)) ([d37a095](https://github.com/sebastian-software/ferramenta/commit/d37a09525f01cd996e5110382e2ca21671e11134))
+* **site:** show highlighted Mermaid on the homepage ([#168](https://github.com/sebastian-software/ferramenta/issues/168)) ([5240b7b](https://github.com/sebastian-software/ferramenta/commit/5240b7b4a73eae43dd743a2f48097beb06953663))
+
+
+### Bug Fixes
+
+* **catalog:** align claims with published engine interfaces ([bfb7203](https://github.com/sebastian-software/ferramenta/commit/bfb7203f5178b657d565884c191b8152c121b1e8))
+* **catalog:** align claims with published engine interfaces ([ac52e12](https://github.com/sebastian-software/ferramenta/commit/ac52e126b40792c5957a97fba8eae4b736e56a4c))
+* **catalog:** keep two editorial notes for Ferrigura ([561c1ac](https://github.com/sebastian-software/ferramenta/commit/561c1acba0eb4625a8666f7ed840fcf15571894d))
+* **docs:** refresh accessible table names on content changes ([#173](https://github.com/sebastian-software/ferramenta/issues/173)) ([68eb657](https://github.com/sebastian-software/ferramenta/commit/68eb6571a6e704aa1282159fb479355dbb9ed5e0))
+* **native:** use public registry for consumer proof ([#165](https://github.com/sebastian-software/ferramenta/issues/165)) ([1ecd192](https://github.com/sebastian-software/ferramenta/commit/1ecd192198f9916abf5911b3b4f98d8223fbd49d))
+* preserve release observation freshness ([#166](https://github.com/sebastian-software/ferramenta/issues/166)) ([e9b1225](https://github.com/sebastian-software/ferramenta/commit/e9b12256405f97c2ec0578a3a3640d9eac6e19b8))
+
 ## [3.0.0](https://github.com/sebastian-software/ferramenta/compare/ferramenta-v2.0.0...ferramenta-v3.0.0) (2026-11-10)
 
 
