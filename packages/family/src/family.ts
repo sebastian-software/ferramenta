@@ -458,11 +458,6 @@ export const family: FamilyTool[] = [
           body: "Ardo ships opt-in Mermaid rendering for documentation builds. Install the optional Ferrigura package and enable Mermaid to render diagram fences as SVG.",
           href: "https://github.com/sebastian-software/ardo/blob/3adc8b0363b6083c3e5703e7c503a206436436d5/packages/ardo/src/markdown/code-hooks.ts#L103",
         },
-        {
-          title: "Diagrams in custom Markdown builds",
-          body: "Ferromark’s optional Ferrigura adapter renders Mermaid fences to SVG in custom builds. The standard npm addon omits the adapter.",
-          href: "https://github.com/sebastian-software/ferromark/blob/6ee1647d8ffcb1b7469ae26120daa1d829af5675/docs/ferrigura.md",
-        },
       ],
     },
     what: "A diagram renderer",
