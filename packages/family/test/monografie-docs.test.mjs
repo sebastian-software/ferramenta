@@ -138,6 +138,9 @@ test("an unnamed reading table takes its name in the browser; a named one keeps 
   const named = render(mono.MonoReadingTable, { "aria-label": "Units", children: null });
   assert.ok(named.includes('aria-label="Units"'));
   assert.ok(!named.includes("data-derived-label"), "a named table keeps its own name");
+  const referenced = render(mono.MonoReadingTable, { "aria-labelledby": "units", children: null });
+  assert.ok(referenced.includes('<div aria-labelledby="units" class="mono-table-region"'));
+  assert.ok(!referenced.includes("data-derived-label"));
 });
 
 test("the comparison table sets the own column apart and says every mark in words", () => {

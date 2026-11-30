@@ -33,7 +33,7 @@ export declare function MonoSectionRail({ className, ...props }: MonoSectionRail
 export declare function MonoTableViewport({ children, className, ...props }: ComponentPropsWithoutRef<"div">): import("react").JSX.Element;
 /**
  * The MDX `table` slot: prose may wrap, but comparison columns keep readable
- * words. A table without an `aria-label` is named after its caption or the
+ * words. A table without an explicit name is named after its caption or the
  * heading it stands under, numbered where two share one, so several tables on
  * a page stay distinct landmarks.
  */

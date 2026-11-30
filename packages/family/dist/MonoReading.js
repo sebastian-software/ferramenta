@@ -44,17 +44,16 @@ export function MonoTableViewport({ children, className, ...props }) {
     // A region without a name of its own takes one from its caption or heading.
     const unnamed = props["aria-label"] === undefined && props["aria-labelledby"] === undefined;
     const derived = useDerivedRegionLabel(regionRef, unnamed);
-    // A derived name replaces "Table" in the browser; React leaves it, as this never changes.
-    return (_jsxs("div", { className: classes("mono-table-frame", className), children: [_jsx("p", { className: "mono-table-hint", hidden: !overflows, children: "Scroll sideways for more columns." }), _jsx("div", { ...props, ...derived, "aria-label": unnamed ? "Table" : props["aria-label"], className: "mono-table-region", role: "region", tabIndex: 0, ref: regionRef, children: children })] }));
+    return (_jsxs("div", { className: classes("mono-table-frame", className), children: [_jsx("p", { className: "mono-table-hint", hidden: !overflows, children: "Scroll sideways for more columns." }), _jsx("div", { ...props, ...derived, className: "mono-table-region", role: "region", tabIndex: 0, ref: regionRef, children: children })] }));
 }
 /**
  * The MDX `table` slot: prose may wrap, but comparison columns keep readable
- * words. A table without an `aria-label` is named after its caption or the
+ * words. A table without an explicit name is named after its caption or the
  * heading it stands under, numbered where two share one, so several tables on
  * a page stay distinct landmarks.
  */
 export function MonoReadingTable(props) {
-    return (_jsx(MonoTableViewport, { className: "mono-reading-table", "aria-label": props["aria-label"], children: _jsx("table", { ...props }) }));
+    return (_jsx(MonoTableViewport, { className: "mono-reading-table", "aria-label": props["aria-label"], "aria-labelledby": props["aria-labelledby"], children: _jsx("table", { ...props }) }));
 }
 /** A captioned hairline table; native children keep the consumer's header relationships. */
 export function MonoTable({ caption, children, className, ...props }) {

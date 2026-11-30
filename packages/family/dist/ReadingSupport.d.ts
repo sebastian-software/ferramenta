@@ -12,13 +12,15 @@ export declare function useScrollableCode(ref: RefObject<HTMLElement | null>, co
 /**
  * Names a table region the author left unnamed, uniquely on the page: its
  * caption, else the heading it stands under, numbered where two share one. The
- * prerendered page says "Table"; the name is set once the page runs. Returns
- * the attribute that marks such a region, empty when `enabled` is false.
+ * prerendered page says "Table". All derived regions share one observer so a
+ * change in a peer updates the group's labels too.
  */
 export declare function useDerivedRegionLabel(ref: RefObject<HTMLElement | null>, enabled: boolean): {
     "data-derived-label": string;
+    "aria-label": string;
 } | {
     "data-derived-label"?: undefined;
+    "aria-label"?: undefined;
 };
 /**
  * Highlighter output made keyboard-scrollable. Ardo resets renderer backgrounds

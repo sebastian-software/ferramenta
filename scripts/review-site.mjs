@@ -171,12 +171,57 @@ async function reviewTableNames(page, origin) {
   await page.viewport(1440, 900);
   await page.open(origin + KIT_DOCS);
   const names = await page.evaluate(
-    `[...document.querySelectorAll('.mono-reading-table [role="region"]')].map((region) => region.getAttribute('aria-label'))`,
+    `[...document.querySelectorAll('.mono-reading-table [role="region"]:not(:has(caption))')].map((region) => region.getAttribute('aria-label'))`,
   );
   expect(names.length >= 2, "kit docs: the sample has fewer than two reading tables");
   expect(
     names.every((name) => name.startsWith("Table: ")) && new Set(names).size === names.length,
     `kit docs: reading tables are not named after their headings (${names.join(", ")})`,
+  );
+}
+
+/** The browser's accessible name follows rerenders of the same region and its peers. */
+async function reviewTableNameChanges(page, origin) {
+  await page.open(origin + KIT_DOCS);
+  const input = ".mono-table-region:has(> #mono-convert-dimensions)";
+  const peer = ".mono-table-region:has(> #mono-reference-dimensions)";
+  await page.evaluate(
+    `void (window.sampleTableRegion = document.querySelector(${JSON.stringify(input)}))`,
+  );
+  const steps = [
+    [null, null, "Length dimensions (1 of 2)", "Length dimensions (2 of 2)"],
+    ["mono-convert-input", "speed", "Speed dimensions", "Length dimensions"],
+    ["mono-convert-input", "length", "Length dimensions (1 of 2)", "Length dimensions (2 of 2)"],
+    ["mono-dimension-name-source", "label", "Source dimensions", "Length dimensions"],
+    ["mono-dimension-name-source", "reference", "Input quantity dimensions", "Length dimensions"],
+    [
+      "mono-dimension-name-source",
+      "caption",
+      "Length dimensions (1 of 2)",
+      "Length dimensions (2 of 2)",
+    ],
+  ];
+  for (const [control, value, inputName, peerName] of steps) {
+    if (control !== null) {
+      await page.evaluate(`(() => {
+        const select = document.getElementById(${JSON.stringify(control)});
+        select.value = ${JSON.stringify(value)};
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      })()`);
+    }
+    const currentInputName = await page.accessibleName(input);
+    const currentPeerName = await page.accessibleName(peer);
+    expect(
+      currentInputName === inputName && currentPeerName === peerName,
+      `kit docs: after ${value ?? "opening"}, expected regions ${inputName} and ${peerName}, got ${currentInputName} and ${currentPeerName}`,
+    );
+  }
+  expect(
+    await page.evaluate(
+      `window.sampleTableRegion === document.querySelector(${JSON.stringify(input)})`,
+    ),
+    "kit docs: updating a table name replaced the region",
   );
 }
 
@@ -241,6 +286,7 @@ try {
   await reviewMonoDocsBar(page, server.origin);
   await reviewMonoDocsPanels(page, server.origin);
   await reviewTableNames(page, server.origin);
+  await reviewTableNameChanges(page, server.origin);
   await reviewKeyboard(page, server.origin);
   await reviewCatalog(page, server.origin);
   await reviewHomeMenu(page, server.origin);
