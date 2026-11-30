@@ -304,9 +304,11 @@ regex engine"), `does` (one plain sentence), `audience` ("For …"), then `proof
 (its lineage, in ADR-0004's register) and `evidence`. Two tiers: engines, and
 applications (`role: "application"`, with their own `brand`). Relations are
 facts, never a chain: `uses` (an engine built on another), `pairsWith` (commonly
-combined, no dependency either way), `runsOn` (an application's engines). An
+combined, no dependency either way), `runsOn` (an application's core engines),
+and `optionalRunsOn` (engines used by shipped, opt-in integrations). An
 application integrating engines records them in `plannedRunsOn` until the
-integration ships; `relationsOf()` includes only current dependencies. A member
+integration ships. `relationsOf()` includes `uses`, `pairsWith`, and `runsOn`.
+The catalog shows optional integrations in their own line. A member
 whose package carries another name on a registry says so in `packages`
 (`{ npm: "@ferriki/core" }`); `packageName(tool, "crates" | "npm")` returns that
 name, else `name`, and every registry lookup goes through it.
@@ -314,9 +316,9 @@ name, else `name`, and every registry lookup goes through it.
 More helpers: `STATUS_MEANING` and `STATUS_ORDER` (what each status promises,
 most settled first), `isSuccessor(tool)`, `displayName(tool)` (the name as prose
 writes it), `whatLabel(tool)` (what a member is, without its article: "Regex
-engine"), `runsOnTools(tool)` and `plannedRunsOnTools(tool)` (an unknown name
-throws), and `toolHref(tool)` / `leadsToRepo(tool)` (where a member's links
-lead).
+engine"), `runsOnTools(tool)`, `optionalRunsOnTools(tool)`, and
+`plannedRunsOnTools(tool)` (an unknown name throws), and `toolHref(tool)` /
+`leadsToRepo(tool)` (where a member's links lead).
 
 ```ts
 import { family, familyTiers } from "ferramenta-family/registry"; // data only

@@ -8,7 +8,7 @@
 | --- | --- |
 | [ferroni](https://ferroni.dev) | Oniguruma-compatible regex engine |
 | [ferriki](https://ferriki.dev) | Shiki-compatible syntax highlighting |
-| [ferromark](https://ferromark.dev) | Markdown to HTML, sanitized by default |
+| [ferromark](https://ferromark.dev) | CommonMark and GitHub Flavored Markdown to HTML |
 | [ferrocat](https://ferrocat.dev) | Translation catalog engine |
 | [ferralk](https://ferralk.dev) | Glob matching and parallel filesystem walking |
 | [ferrugo](https://sebastian-software.github.io/ferrugo/) | PDF previews for untrusted files |

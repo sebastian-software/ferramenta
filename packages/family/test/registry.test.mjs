@@ -50,7 +50,12 @@ test("relations are read from both sides, and never imply a chain", () => {
     "pairs-with ferromark",
     "carries ardo",
   ]);
-  assert.deepEqual(relations("ferroni"), ["carries ferriki", "carries ferrolink"]);
+  assert.deepEqual(relations("ferroni"), [
+    "carries ferriki",
+    "carries ferrolink",
+    "carries ferrigura",
+  ]);
+  assert.deepEqual(relations("ferrigura"), ["runs-on ferroni"]);
   assert.deepEqual(
     relations("ferromark"),
     ["pairs-with ferriki", "carries palamedes", "carries ardo"],
@@ -87,21 +92,26 @@ test("every member rests on exactly one fact: what it succeeds, builds on, or ru
   assert.throws(() => kit.runsOnTools({ ...palamedes, runsOn: ["nope"] }), /unknown member: nope/u);
 });
 
-test("Ardo names the native engines shipped in its static documentation build", () => {
+test("Ardo distinguishes opt-in Mermaid rendering from its core engines", () => {
   const ardo = member("ardo");
   assert.deepEqual(
     kit.runsOnTools(ardo).map((tool) => tool.name),
     ["ferromark", "ferriki", "ferrolink"],
   );
   assert.deepEqual(
-    kit.plannedRunsOnTools(ardo).map((tool) => tool.name),
+    kit.optionalRunsOnTools(ardo).map((tool) => tool.name),
     ["ferrigura"],
   );
+  assert.deepEqual(kit.plannedRunsOnTools(ardo), []);
   assert.deepEqual(relations("ardo"), [
     "runs-on ferromark",
     "runs-on ferriki",
     "runs-on ferrolink",
   ]);
+  assert.throws(
+    () => kit.optionalRunsOnTools({ ...ardo, optionalRunsOn: ["nope"] }),
+    /unknown member: nope/u,
+  );
   assert.throws(
     () => kit.plannedRunsOnTools({ ...ardo, plannedRunsOn: ["nope"] }),
     /unknown member: nope/u,

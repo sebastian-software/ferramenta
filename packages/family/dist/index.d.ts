@@ -10,7 +10,7 @@
  * without React.
  */
 export type { ComparisonCell, ComparisonMark, ComparisonRow, ComparisonTableProps, Contender, MeasuredProps, MeasuredRow, } from "./comparison-types.js";
-export { displayName, family, FAMILY_SITE, type FamilyBrand, type FamilyLineage, type FamilyRegistry, type FamilyRelation, type FamilyRole, type FamilyStatus, familyTiers, type FamilyTool, isEngine, isSuccessor, leadsToRepo, packageName, plannedRunsOnTools, relatedTools, relationsOf, runsOnTools, STATUS_MEANING, STATUS_ORDER, toolHref, whatLabel, WORKSHOP, } from "./family.js";
+export { displayName, family, FAMILY_SITE, type FamilyBrand, type FamilyLineage, type FamilyRegistry, type FamilyRelation, type FamilyRole, type FamilyStatus, familyTiers, type FamilyTool, isEngine, isSuccessor, leadsToRepo, optionalRunsOnTools, packageName, plannedRunsOnTools, relatedTools, relationsOf, runsOnTools, STATUS_MEANING, STATUS_ORDER, toolHref, whatLabel, WORKSHOP, } from "./family.js";
 export { type FamilyFactsOptions, type FamilyMetrics, fetchFamilyFacts, fetchFamilyMetrics, fetchLiveRegistry, type LiveRegistryFacts, type LiveRegistryRequest, liveRequestFor, METRICS_URL, REGISTRY_ENDPOINTS, type RegistryEndpoints, type RegistrySnapshot, type RegistryStat, type ToolFacts, toolFacts, useFamilyFacts, } from "./LiveRegistry.js";
 export { MARK_DEFS } from "./mark-defs.js";
 export { Mark, MarkDefs, type MarkProps } from "./Mark.js";

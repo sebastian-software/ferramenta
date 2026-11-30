@@ -53,6 +53,7 @@ test("a member is published under its override, else under its name", () => {
   const ferriki = member("ferriki");
   assert.equal(kit.packageName(ferriki, "npm"), "@ferriki/core");
   assert.equal(kit.packageName(ferriki, "crates"), "ferriki", "no crate override, so its name");
+  assert.equal(kit.packageName(member("ferrigura"), "npm"), "@ferrigura/core");
   assert.equal(kit.packageName(member("ferromark"), "npm"), "ferromark");
   for (const tool of kit.family) {
     for (const [registry, name] of Object.entries(tool.packages ?? {})) {
@@ -162,6 +163,7 @@ test("with the metrics service down, the page falls back to the registries", asy
 
 test("live facts for a member published under another name are asked for under it", async (t) => {
   const calls = [];
+  const diagramRenderer = member("ferrigura");
   t.mock.method(globalThis, "fetch", async (url) => {
     calls.push(String(url));
     if (String(url) === kit.METRICS_URL) {
@@ -171,6 +173,8 @@ test("live facts for a member published under another name are asked for under i
         npm: {
           "@ferriki/core": { version: "9.4.1", monthlyDownloads: 8 },
           ferriki: { version: "0.0.1", monthlyDownloads: 99 },
+          "@ferrigura/core": { version: "9.4.2", monthlyDownloads: 7 },
+          [diagramRenderer.name]: { version: "0.0.1", monthlyDownloads: 99 },
         },
       });
     }
@@ -182,6 +186,7 @@ test("live facts for a member published under another name are asked for under i
     npm: { version: "9.4.1", lastMonth: 8 },
     release: { version: "9.3.0" },
   });
+  assert.deepEqual(facts[diagramRenderer.name], { npm: { version: "9.4.2", lastMonth: 7 } });
   assert.deepEqual(calls, [kit.METRICS_URL]);
 });
 
