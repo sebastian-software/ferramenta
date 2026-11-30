@@ -34,6 +34,7 @@ export type FamilyLineage = {
     succeeds: string;
     buildsOn?: never;
     runsOn?: never;
+    optionalRunsOn?: never;
     plannedRunsOn?: never;
 } | {
     /**
@@ -42,6 +43,8 @@ export type FamilyLineage = {
      * Each name must be a family member; [] means it is standalone.
      */
     runsOn: string[];
+    /** Engines used by shipped, opt-in integrations. */
+    optionalRunsOn?: string[];
     /** Engines planned for an integration in progress, not current dependencies. */
     plannedRunsOn?: string[];
     succeeds?: never;
@@ -51,6 +54,7 @@ export type FamilyLineage = {
     buildsOn: string;
     succeeds?: never;
     runsOn?: never;
+    optionalRunsOn?: never;
     plannedRunsOn?: never;
 };
 /**
@@ -216,6 +220,8 @@ export declare function displayName(tool: FamilyTool | string): string;
 export declare function whatLabel(tool: FamilyTool): string;
 /** The members an application runs on. An unknown name is a registry error, not a silent gap. */
 export declare function runsOnTools(tool: FamilyTool): FamilyTool[];
+/** The engines used by an application's shipped, opt-in integrations. */
+export declare function optionalRunsOnTools(tool: FamilyTool): FamilyTool[];
 /** The engines planned for an application's integration, separate from its current dependencies. */
 export declare function plannedRunsOnTools(tool: FamilyTool): FamilyTool[];
 /** True for a member that succeeds an established implementation, false for a new development. */

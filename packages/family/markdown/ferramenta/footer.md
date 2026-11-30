@@ -6,7 +6,7 @@
 | --- | --- |
 | [ferroni](https://ferroni.dev) | Oniguruma-compatible regex engine |
 | [ferriki](https://ferriki.dev) | Shiki-compatible syntax highlighting |
-| [ferromark](https://ferromark.dev) | Markdown to HTML, sanitized by default |
+| [ferromark](https://ferromark.dev) | CommonMark and GitHub Flavored Markdown to HTML |
 | [ferrolex](https://ferrolex.dev) | Spell checking for text and code |
 | [ferrocat](https://ferrocat.dev) | Translation catalog engine |
 | [ferralk](https://ferralk.dev) | Glob matching and parallel filesystem walking |

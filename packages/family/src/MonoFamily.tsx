@@ -5,6 +5,7 @@ import {
   type FamilyEditorialNote,
   familyTiers,
   type FamilyTool,
+  optionalRunsOnTools,
   plannedRunsOnTools,
   relationsOf,
   runsOnTools,
@@ -40,7 +41,10 @@ function joined(tools: FamilyTool[]): ReactNode[] {
 /** One sentence per kind of relation: "Used by Ferriki and Ardo." */
 function Relations({ tool }: { tool: FamilyTool }) {
   const relations = relationsOf(tool);
-  if (relations.length === 0) return null;
+  const optionalUsers = familyTiers().applications.filter((application) =>
+    application.optionalRunsOn?.includes(tool.name),
+  );
+  if (relations.length === 0 && optionalUsers.length === 0) return null;
   const kinds = (["runs-on", "pairs-with", "carries"] as const)
     .map((kind) => ({
       kind,
@@ -57,6 +61,11 @@ function Relations({ tool }: { tool: FamilyTool }) {
           {KIND_LABEL[group.kind]} {joined(group.tools)}.
         </span>
       ))}
+      {optionalUsers.length > 0 && (
+        <span>
+          {kinds.length > 0 && " "}Optionally used by {joined(optionalUsers)}.
+        </span>
+      )}
     </p>
   );
 }
@@ -166,6 +175,7 @@ export function MonoApplications() {
     <div className="mono-applications">
       {familyTiers().applications.map((tool) => {
         const engines = runsOnTools(tool);
+        const optional = optionalRunsOnTools(tool);
         const planned = plannedRunsOnTools(tool);
         const name = displayName(tool);
         return (
@@ -184,6 +194,9 @@ export function MonoApplications() {
               <p className="mono-application-runs">
                 Runs on {engines.map((engine) => displayName(engine)).join(", ")}.
               </p>
+            )}
+            {optional.length > 0 && (
+              <p className="mono-application-runs">Optional integration with {joined(optional)}.</p>
             )}
             {planned.length > 0 && (
               <p className="mono-application-runs">

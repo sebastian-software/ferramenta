@@ -88,7 +88,7 @@ export const family = [
             order: 4,
             navigation: "Markdown rendering",
             subtitle: "CommonMark and GFM, rendered in Rust.",
-            introduction: "Turn CommonMark and GitHub Flavored Markdown into HTML, sanitized by default. Ferromark also supports opt-in publishing features for richer documents. Its conformance tests and compatibility notes keep the rendering contract open to inspection.",
+            introduction: "Turn CommonMark and GitHub Flavored Markdown into HTML. By default, the Rust renderer preserves raw HTML. The Node.js HTML renderer escapes raw HTML and filters unsafe URL schemes. Ferromark also supports opt-in publishing features for richer documents.",
             notes: [
                 {
                     title: "Check the output before the stopwatch",
@@ -103,11 +103,11 @@ export const family = [
             ],
         },
         what: "A Markdown renderer",
-        job: "Markdown to HTML, sanitized by default",
-        does: "Turns Markdown into HTML, sanitized by default, and is among the fastest engines for the job.",
+        job: "CommonMark and GitHub Flavored Markdown to HTML",
+        does: "Turns Markdown into HTML in Rust and Node.js and is among the fastest engines for the job.",
         audience: "For static sites, docs pipelines, and any app that renders what people write.",
         buildsOn: "CommonMark / GFM",
-        proof: "CommonMark settled what Markdown means. Ferromark carries that contract, plus GFM and sanitized output, into a Rust renderer built for speed.",
+        proof: "CommonMark settled what Markdown means. Ferromark carries that contract and GitHub Flavored Markdown into a Rust renderer built for speed.",
         evidence: "CommonMark & GFM conformance",
         version: "2.1.1",
         status: "stable",
@@ -161,8 +161,8 @@ export const family = [
                 },
                 {
                     title: "One translation, one line",
-                    body: "FCL means Ferrocat Catalog Lines: a machine-written format for ICU messages. Each entry occupies one deterministically ordered line, so Git can merge unrelated translation edits without splitting an entry. PO remains the choice when external translator tools need it.",
-                    href: "https://github.com/sebastian-software/ferrocat/blob/6c8e160fe27f5239e02b003fe0ea83c7e91a34d1/docs/fcl-format.md",
+                    body: "FCL2 stores ICU messages in a stable order, one entry per line. Regenerating the file preserves untouched entries byte for byte. The layout reduces merge conflicts, though Git can still flag edits to adjacent entries. PO remains the choice when external translator tools need it.",
+                    href: "https://github.com/sebastian-software/ferrocat/blob/cef9b7ac653ca591614ec0d652bcc1572f9c06a7/docs/fcl-format.md#grammar",
                 },
             ],
         },
@@ -171,7 +171,7 @@ export const family = [
         does: "Reads, merges, and compiles translation catalogs.",
         audience: "For teams whose translations live in the repository.",
         buildsOn: "PO / ICU MessageFormat",
-        proof: "gettext taught software to speak in catalogs. Ferrocat carries that model into Git and AI workflows, where merges stay conflict-free and human corrections stay authoritative.",
+        proof: "gettext taught software to speak in catalogs. Ferrocat carries that model into Git and AI workflows, where its line-based format reduces merge conflicts and human corrections stay authoritative.",
         evidence: "Upstream-derived conformance cases · ahead of GNU msgmerge and common PO libraries",
         version: "3.4.2",
         status: "stable",
@@ -290,8 +290,8 @@ export const family = [
                 },
                 {
                     title: "Diagrams for the documentation build",
-                    body: "Ardo is a planned consumer of Ferrigura alongside its native Markdown and highlighting engines. The Ferromark adapter already renders Mermaid fences to SVG in custom builds. That adapter is optional and is not included in the standard npm addon.",
-                    href: "https://github.com/sebastian-software/ferromark/blob/6ee1647d8ffcb1b7469ae26120daa1d829af5675/docs/ferrigura.md",
+                    body: "Ardo ships opt-in Mermaid rendering for documentation builds. Install the optional Ferrigura package and enable Mermaid to render diagram fences as SVG.",
+                    href: "https://github.com/sebastian-software/ardo/blob/3adc8b0363b6083c3e5703e7c503a206436436d5/packages/ardo/src/markdown/code-hooks.ts#L103",
                 },
             ],
         },
@@ -303,7 +303,9 @@ export const family = [
         proof: "Mermaid brought diagrams into plain text. Ferrigura carries its rendering into Rust, checking parser behavior and SVG geometry against the original while removing the browser dependency.",
         evidence: "Mermaid parser oracle · SVG geometry checked in Chromium",
         version: "0.3.0",
+        packages: { npm: "@ferrigura/core" },
         status: "early",
+        uses: ["ferroni"],
         repo: "https://github.com/sebastian-software/ferrigura",
         docs: "https://ferrigura.dev",
     },
@@ -379,7 +381,7 @@ export const family = [
         proof: "Ardo brings Markdown, MDX and React together in a static documentation site, with Ferromark rendering the documents and Ferriki highlighting their code.",
         evidence: "Static documentation sites · React components · native Markdown and highlighting",
         runsOn: ["ferromark", "ferriki", "ferrolink"],
-        plannedRunsOn: ["ferrigura"],
+        optionalRunsOn: ["ferrigura"],
         version: "6.0.0",
         status: "stable",
         role: "application",
@@ -485,6 +487,10 @@ function member(name, context) {
 /** The members an application runs on. An unknown name is a registry error, not a silent gap. */
 export function runsOnTools(tool) {
     return (tool.runsOn ?? []).map((name) => member(name, `${tool.name} runs on`));
+}
+/** The engines used by an application's shipped, opt-in integrations. */
+export function optionalRunsOnTools(tool) {
+    return (tool.optionalRunsOn ?? []).map((name) => member(name, `${tool.name} optionally runs on`));
 }
 /** The engines planned for an application's integration, separate from its current dependencies. */
 export function plannedRunsOnTools(tool) {

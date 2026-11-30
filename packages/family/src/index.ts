@@ -33,6 +33,7 @@ export {
   isEngine,
   isSuccessor,
   leadsToRepo,
+  optionalRunsOnTools,
   packageName,
   plannedRunsOnTools,
   relatedTools,

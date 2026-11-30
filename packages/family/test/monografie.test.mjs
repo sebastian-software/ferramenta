@@ -152,6 +152,27 @@ test("the family overview lists every engine and application from the registry",
   assert.equal((workshop.match(/class="ferra-workshop-logo"/gu) ?? []).length, 2);
 });
 
+test("the engine catalog renders binding defaults, merge behavior and integrations", () => {
+  const catalog = render(mono.MonoEngineCatalog, {});
+  assert.match(catalog, /the Rust renderer preserves raw HTML/u);
+  assert.match(
+    catalog,
+    /The Node\.js HTML renderer escapes raw HTML and filters unsafe URL schemes/u,
+  );
+  assert.match(catalog, /Git can still flag edits to adjacent entries/u);
+  assert.match(catalog, /Optionally used by <a href="https:\/\/ardo-docs\.dev">Ardo<\/a>/u);
+  assert.match(catalog, /Runs on <a href="https:\/\/ferroni\.dev">Ferroni<\/a>/u);
+});
+
+test("the Ardo card labels Ferrigura as a shipped optional integration", () => {
+  const applications = render(mono.MonoApplications, {});
+  assert.match(
+    applications,
+    /Optional integration with <a href="https:\/\/ferrigura\.dev">Ferrigura<\/a>/u,
+  );
+  assert.doesNotMatch(applications, /Planned: Ferrigura|Runs on [^<]*Ferrigura/u);
+});
+
 test("the family site's header leaves out the link back to the family", () => {
   const html = render(mono.MonoHeader, {
     product: "ferramenta",

@@ -20,6 +20,11 @@ test("a member is looked up under its published package names, else under its na
     npm: "@ferriki/core",
     repo: "ferriki",
   });
+  assert.deepEqual(lookupNames(member("ferrigura")), {
+    crate: "ferrigura",
+    npm: "@ferrigura/core",
+    repo: "ferrigura",
+  });
   assert.deepEqual(lookupNames(member("ferromark")), {
     crate: "ferromark",
     npm: "ferromark",

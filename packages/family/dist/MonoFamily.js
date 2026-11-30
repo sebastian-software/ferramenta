@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useId, useState } from "react";
-import { displayName, familyTiers, plannedRunsOnTools, relationsOf, runsOnTools, STATUS_MEANING, toolHref, WORKSHOP_REFERENCES, } from "./family.js";
+import { displayName, familyTiers, optionalRunsOnTools, plannedRunsOnTools, relationsOf, runsOnTools, STATUS_MEANING, toolHref, WORKSHOP_REFERENCES, } from "./family.js";
 import { hasIdentity } from "./identity.js";
 import { MonoInfoIcon } from "./MonoParts.js";
 import { useToolFacts } from "./RegistryFacts.js";
@@ -22,7 +22,8 @@ function joined(tools) {
 /** One sentence per kind of relation: "Used by Ferriki and Ardo." */
 function Relations({ tool }) {
     const relations = relationsOf(tool);
-    if (relations.length === 0)
+    const optionalUsers = familyTiers().applications.filter((application) => application.optionalRunsOn?.includes(tool.name));
+    if (relations.length === 0 && optionalUsers.length === 0)
         return null;
     const kinds = ["runs-on", "pairs-with", "carries"]
         .map((kind) => ({
@@ -32,7 +33,7 @@ function Relations({ tool }) {
             .map((relation) => relation.tool),
     }))
         .filter((group) => group.tools.length > 0);
-    return (_jsx("p", { className: "mono-engine-relations", children: kinds.map((group, index) => (_jsxs("span", { children: [index > 0 && " ", KIND_LABEL[group.kind], " ", joined(group.tools), "."] }, group.kind))) }));
+    return (_jsxs("p", { className: "mono-engine-relations", children: [kinds.map((group, index) => (_jsxs("span", { children: [index > 0 && " ", KIND_LABEL[group.kind], " ", joined(group.tools), "."] }, group.kind))), optionalUsers.length > 0 && (_jsxs("span", { children: [kinds.length > 0 && " ", "Optionally used by ", joined(optionalUsers), "."] }))] }));
 }
 function Facts({ tool }) {
     const facts = useToolFacts(tool);
@@ -62,9 +63,10 @@ export function MonoEngineCatalog({ hrefFor = toolHref }) {
 export function MonoApplications() {
     return (_jsx("div", { className: "mono-applications", children: familyTiers().applications.map((tool) => {
             const engines = runsOnTools(tool);
+            const optional = optionalRunsOnTools(tool);
             const planned = plannedRunsOnTools(tool);
             const name = displayName(tool);
-            return (_jsxs("article", { className: "mono-application", children: [_jsx("span", { className: "mono-application-logo", "data-brand": tool.name, role: "img", "aria-label": name }), _jsx("h3", { children: name }), _jsxs("p", { children: [tool.what, ". ", tool.does] }), engines.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Runs on ", engines.map((engine) => displayName(engine)).join(", "), "."] })), planned.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Planned: ", planned.map((engine) => displayName(engine)).join(", "), "."] })), _jsxs("a", { href: toolHref(tool), children: ["Explore ", name] })] }, tool.name));
+            return (_jsxs("article", { className: "mono-application", children: [_jsx("span", { className: "mono-application-logo", "data-brand": tool.name, role: "img", "aria-label": name }), _jsx("h3", { children: name }), _jsxs("p", { children: [tool.what, ". ", tool.does] }), engines.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Runs on ", engines.map((engine) => displayName(engine)).join(", "), "."] })), optional.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Optional integration with ", joined(optional), "."] })), planned.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Planned: ", planned.map((engine) => displayName(engine)).join(", "), "."] })), _jsxs("a", { href: toolHref(tool), children: ["Explore ", name] })] }, tool.name));
         }) }));
 }
 /** The workshop's two brands, unchanged, on a light ground. */
