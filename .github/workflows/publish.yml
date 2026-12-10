@@ -1,20 +1,4 @@
-# Release Please opens one release pull request per product version; merging it
-# creates the tag, the GitHub Release and the changelog entry, and the gated
-# publish job below runs from that tag.
-#
-# The manual path exists for retries only: when the publish job failed after the
-# release was cut, dispatch the workflow with that release's tag. It checks out
-# the tag, never `main`, so a delayed retry cannot publish newer sources under a
-# version that already exists. The tag is not trusted input: it has to look like
-# `ferramenta-v<semver>`, a GitHub Release has to exist for it, and the checked
-# out `packages/family/package.json` has to carry exactly that version — so the
-# dispatch cannot publish an arbitrary tree with the OIDC credential.
-#
-# Publishing uses npm Trusted Publishing (OIDC). It needs `id-token: write` and
-# no NPM_TOKEN. One owner action has to happen before the first release:
-# configure Trusted Publishing for `ferramenta-family` on npmjs.com, bound to
-# this repository, this workflow file and the `npm-release` environment. Until
-# then npm rejects the publish step.
+# Release Please runs on main. Registry jobs run on the release tag.
 
 name: publish
 
@@ -22,31 +6,24 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      tag:
-        description: "Release tag to (re)publish, for example ferramenta-v0.2.0"
-        required: true
-        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: publish-${{ github.repository }}
+  group: publish-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   release-please:
     name: Release please
-    if: ${{ github.event_name == 'push' }}
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      actions: write
       contents: write
       pull-requests: write
-    outputs:
-      releases_created: ${{ steps.release.outputs.releases_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       - name: Run release-please
         id: release
@@ -58,21 +35,34 @@ jobs:
           # workflow runs. The app token lets CI run on the release pull
           # request itself; without it the release PR simply has no checks.
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+      - name: Start publication on the release tag
+        if: steps.release.outputs.tag_name != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag_name }}
+        run: gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" --ref "$RELEASE_TAG"
+
+  verify-release:
+    if: ${{ github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/tags/ferramenta-v') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the tag is a published release from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          gh release view "$GITHUB_REF_NAME" --json isDraft --jq '.isDraft' | grep -Fx false
 
   publish-npm:
     name: Publish ferramenta-family
-    needs: release-please
-    # `!cancelled()` lets the job run when release-please was skipped by the
-    # manual path; a plain `needs` would skip it too.
-    if: >-
-      ${{ !cancelled() && (
-        (github.event_name == 'push' && needs.release-please.outputs.tag_name != '') ||
-        (github.event_name == 'workflow_dispatch' && startsWith(inputs.tag, 'ferramenta-v'))
-      ) }}
+    needs: verify-release
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # Any approval or branch protection the owner attaches to the npm-release
-    # environment gates publishing.
     environment: npm-release
     permissions:
       contents: read
@@ -80,32 +70,11 @@ jobs:
       # credential. No NPM_TOKEN is required or consumed.
       id-token: write
     steps:
-      - name: Validate the release tag
-        env:
-          # Through the environment, never interpolated into the script: the
-          # dispatch input is operator-supplied text.
-          TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          case "$TAG" in
-            ferramenta-v[0-9]*.[0-9]*.[0-9]*) ;;
-            *)
-              echo "::error title=Not a release tag::'$TAG' is not of the form ferramenta-v<major>.<minor>.<patch>."
-              exit 1
-              ;;
-          esac
-          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName > /dev/null; then
-            echo "::error title=No release for this tag::'$TAG' has no GitHub Release. Only a release cut by release-please can be published."
-            exit 1
-          fi
-
       - name: Check out the release tag
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          # Always the release tag: from release-please on the push path, from
-          # the operator on the manual path. Checkout fails on an unknown tag.
-          ref: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: Set up pnpm
         uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6
@@ -131,7 +100,7 @@ jobs:
 
       - name: Check the package version against the tag
         env:
-          TAG: ${{ inputs.tag || needs.release-please.outputs.tag_name }}
+          TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail
           expected="${TAG#ferramenta-v}"
