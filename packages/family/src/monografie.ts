@@ -67,6 +67,19 @@ export {
   MonoWorkshop,
 } from "./MonoFamily.js";
 export {
+  MonoChapter,
+  type MonoChapterProps,
+  MonoExampleSwitch,
+  type MonoExampleSwitchProps,
+  MonoMagazine,
+  MonoMagazineHero,
+  type MonoMagazineHeroProps,
+  MonoProductIcon,
+  type MonoProductIconProps,
+  MonoToolPicker,
+  type MonoToolPickerProps,
+} from "./MonoMagazine.js";
+export {
   MonoAction,
   type MonoActionProps,
   MonoClosing,
@@ -97,6 +110,7 @@ export {
   type MonoTableProps,
   MonoTableViewport,
 } from "./MonoReading.js";
+export { MonoFamilyShowcase } from "./MonoShowcase.js";
 export {
   MonoCaption,
   MonoCard,
@@ -115,4 +129,5 @@ export {
   MonoVerdict,
   MonoWide,
 } from "./MonoSpecimens.js";
+
 export { RegistryFacts, type RegistryFactsProps, useToolFacts } from "./RegistryFacts.js";

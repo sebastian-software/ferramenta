@@ -45,10 +45,13 @@ const HOME_LINKS = [
   </a>,
 ];
 
-/** The kit's bar: its two pages, as an engine site links its homepage and its guide. */
+/** The kit's bar: its pages, as an engine site links its homepage and its guide. */
 const KIT_LINKS = [
   <a key="parts" href={KIT}>
     Homepage parts
+  </a>,
+  <a key="components" href="/kit/components/">
+    Components
   </a>,
   <a key="docs" href={KIT_DOCS}>
     Documentation

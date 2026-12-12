@@ -3,21 +3,18 @@ import type { ArdoMetaDescriptor, ArdoMetaFunction } from "ardo/runtime";
 import {
   MonoAction,
   MonoApplications,
-  MonoClosing,
+  MonoChapter,
   MonoCodePair,
-  MonoColophon,
   MonoDiagram,
   MonoEngineCatalog,
-  MonoEngraving,
-  MonoOpening,
-  MonoPassage,
+  MonoExampleSwitch,
+  MonoFamilyShowcase,
+  MonoMagazine,
   MonoRenderedCode,
-  MonoSection,
-  MonoWide,
   MonoWorkshop,
   RegistryFacts,
 } from "ferramenta-family/monografie";
-import { familyTiers, WORKSHOP } from "ferramenta-family/registry";
+import { displayName, familyTiers, toolHref, WORKSHOP } from "ferramenta-family/registry";
 
 import registryStats from "../data/registry-stats.json";
 import mermaidExample from "../data/review.mmd";
@@ -36,151 +33,155 @@ export const meta: ArdoMetaFunction = (): ArdoMetaDescriptor[] => [
   { tagName: "link", rel: "canonical", href: "https://ferramenta.dev/" },
 ];
 
-const { engines, applications } = familyTiers();
-const spelled = [
-  "no",
-  "one",
-  "two",
-  "three",
-  "four",
-  "five",
-  "six",
-  "seven",
-  "eight",
-  "nine",
-  "ten",
-];
-const count = (value: number) => spelled[value] ?? String(value);
-const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+function engine(name: string) {
+  const tool = familyTiers().engines.find((item) => item.name === name);
+  if (!tool) throw new Error(`Missing example engine: ${name}`);
+  return tool;
+}
+
+function Approach() {
+  const note = engine("ferroni").editorial?.notes[0];
+  return (
+    <MonoChapter
+      id="approach"
+      label="01 / The approach"
+      tone="sheet"
+      title="A small change can recolor a whole file."
+      lead="Think of a code editor. If a pattern misses the end of a comment, the next hundred lines can turn gray. Your users notice the color. The fix may be buried in a regular expression."
+    >
+      <div className="mono-spread">
+        <div>
+          We start with the behavior people already rely on. We check each engine against the
+          original implementation or a format’s conformance tests, then document where the results
+          differ.
+          <details>
+            <summary>Why build in Rust?</summary>
+            <p>
+              Rust gives us native code and explicit ownership of memory. Your application can call
+              the engine without bringing along a garbage collector. We favor safe Rust and document
+              the exceptions.
+            </p>
+          </details>
+          {note && (
+            <details>
+              <summary>How do you trace a failed match?</summary>
+              <p>
+                {note.body} <a href={note.href}>Read the decision ↗</a>
+              </p>
+            </details>
+          )}
+        </div>
+        <MonoExampleSwitch
+          label="Compare comment endings"
+          examples={[
+            {
+              label: "One missing slash",
+              value: "missing",
+              content: (
+                <pre>
+                  <em>{"/* Set the page size *\nlet size = 24;"}</em>
+                </pre>
+              ),
+            },
+            {
+              label: "Comment closed",
+              value: "closed",
+              content: (
+                <pre>
+                  <em>{"/* Set the page size *"}</em>
+                  <mark>/</mark>
+                  {"\n"}
+                  <b>let</b> size = <b>24;</b>
+                </pre>
+              ),
+            },
+          ]}
+        />
+      </div>
+    </MonoChapter>
+  );
+}
+
+function DiagramExample() {
+  const tool = engine("ferrigura");
+  return (
+    <MonoChapter
+      id="mermaid-example"
+      label="03 / A working example"
+      tone="graphite"
+      title="Draw the review in three lines."
+      lead={
+        <>
+          Every draft gets a review. Some go straight to publication. Others go back to the author.
+          Keep the diagram in the same file as your writing guidelines and you can review changes to
+          both together.
+          <p>
+            {displayName(tool)} · {tool.job}
+          </p>
+          <a href={toolHref(tool)}>Explore {displayName(tool)} ↗</a>
+        </>
+      }
+    >
+      <MonoCodePair>
+        <MonoRenderedCode caption="Mermaid source" html={mermaidExample.html} />
+        <MonoDiagram
+          caption="Rendered SVG"
+          label="After review, publish the draft or revise it."
+          svg={mermaidExample.svg}
+        />
+      </MonoCodePair>
+    </MonoChapter>
+  );
+}
 
 export default function HomePage() {
   return (
     <RegistryFacts snapshot={registryStats.tools} snapshotGeneratedAt={registryStats.generatedAt}>
-      <MonoOpening
-        product="ferramenta"
-        instrumentLabel="Ferramenta's instrument: a precision register in which independent tool inserts each hold their own slot on one rail."
-        kicker={`Ferramenta, open source by ${WORKSHOP.company}`}
-        title="A workshop for independent Rust engines."
-        subtitle="Each with a job of its own."
-        standfirst="Useful software carries years of knowledge in its formats, grammars and edge cases. We build focused engines around that knowledge, each with a documented boundary and checked against the work it continues. Choose the tool your work needs; none requires another."
-        actions={
-          <>
-            <MonoAction href="#engines" primary detail={`${count(engines.length)} engines`}>
-              See the engines
-            </MonoAction>
-            <MonoAction href={WORKSHOP.consulting} detail="Integration and support">
-              Work with us
-            </MonoAction>
-          </>
-        }
-        facts={[
-          {
-            value: (
-              <>
-                <em>{engines.length}</em> engines
-              </>
-            ),
-            label: "each one adopted on its own",
-          },
-          {
-            value: `${applications.length} apps`,
-            label: "from the same workshop, on their own sites",
-          },
-          { value: "Rust", label: "native code, safe by default" },
-          { value: "Open", label: "source on GitHub, under permissive licenses" },
-        ]}
-      />
-      <MonoEngraving seed={1} />
-      <MonoSection
-        id="approach"
-        title="Keep the knowledge. Make it reusable."
-        standfirst="We build on familiar formats, grammars and dictionaries, and check each engine against the implementation or conformance suite it continues."
-      >
-        <MonoPassage
-          note={{
-            term: "Engine",
-            children:
-              "A library that does one job inside your application: reading Markdown, matching a pattern, drawing a diagram.",
-          }}
+      <MonoMagazine>
+        <MonoFamilyShowcase />
+        <Approach />
+        <MonoChapter
+          id="engines"
+          label="02 / The catalog"
+          title="What are you building?"
+          lead="Open a tool to see what it handles, how we check it and where it fits. Each one works on its own."
         >
-          <p>
-            Most applications rest on a few pieces of knowledge that took years to get right: how
-            Markdown is read, how a regex engine backtracks, how a translation catalog merges. That
-            knowledge often lives in a C library that is aging, or in a JavaScript tool that needs a
-            browser. Each Ferramenta engine takes one such piece, keeps its behavior and makes it a
-            native library you can add to your own program.
-          </p>
-        </MonoPassage>
-        <MonoPassage
-          note={{
-            side: "right",
-            term: "Why Rust",
-            children:
-              "Native speed and explicit ownership, without a garbage collector inside the engine.",
-          }}
+          <MonoEngineCatalog collapsible />
+        </MonoChapter>
+        <DiagramExample />
+        <MonoChapter
+          id="applications"
+          label="04 / Applications"
+          title="Out in the world."
+          lead="Follow a sentence through translation, give coding agents the same instructions or publish a documentation site. These applications come from the same workshop. Each has its own home."
         >
-          <p>
-            Rust gives us native code and explicit ownership without a garbage collector in the
-            engine. We favor safe Rust and keep every exception deliberate and documented. Speed
-            matters, but compatibility and predictable behavior come first: an engine that is fast
-            and slightly wrong is not one you can build on.
-          </p>
-        </MonoPassage>
-        <p>
-          Every engine has a defined scope and stands on its own. Some fit well together, and the
-          catalog below says where. None of them is a step you have to take before another.
-        </p>
-      </MonoSection>
-      <MonoEngraving seed={2} />
-      <MonoSection
-        id="engines"
-        title={`${capital(count(engines.length))} engines, one bench.`}
-        standfirst="Each engine has its own site, its own documentation and its own release. The plate shows the instrument that stands for its job."
-      >
-        <MonoWide>
-          <MonoEngineCatalog />
-        </MonoWide>
-      </MonoSection>
-      <MonoSection id="mermaid-example" title="From Mermaid text to a diagram.">
-        <MonoWide>
-          <MonoCodePair>
-            <MonoRenderedCode caption="Mermaid source" html={mermaidExample.html} />
-            <MonoDiagram
-              caption="Rendered SVG"
-              label="After review, publish the draft or revise it."
-              svg={mermaidExample.svg}
-            />
-          </MonoCodePair>
-        </MonoWide>
-      </MonoSection>
-      <MonoEngraving seed={3} />
-      <MonoSection
-        id="applications"
-        title="From the same workshop."
-        standfirst="Products with their own purpose and identity. Each keeps its own site and documentation, and some run on the engines above."
-      >
-        <MonoWide>
           <MonoApplications />
-        </MonoWide>
-      </MonoSection>
-      <MonoEngraving seed={4} />
-      <MonoColophon>
-        We build Ferramenta at {WORKSHOP.name} in {WORKSHOP.place}. Open source shaped our work,
-        including our time leading qooxdoo at 1&amp;1, and Ferramenta is one way we give reusable
-        parts back.
-      </MonoColophon>
-      <MonoClosing
-        id="workshop"
-        title="Bring us the difficult part."
-        standfirst="Integration, support and long-term maintenance. Tell us what you are building and where an engine could help."
-        actions={
-          <MonoAction href={WORKSHOP.consulting} primary detail="sebastian-consulting.com">
-            Work with us
-          </MonoAction>
-        }
-      >
-        <MonoWorkshop />
-      </MonoClosing>
+        </MonoChapter>
+        <MonoChapter
+          id="workshop"
+          label="05 / The workshop"
+          tone="sheet"
+          title="Bring us the difficult part."
+          lead={
+            <>
+              Have a format you need to keep reading, a native library to replace or a build that
+              takes too long? Show us a file that gives you trouble and the result you expect.
+              <p>
+                We build Ferramenta at {WORKSHOP.name} in {WORKSHOP.place}. We can help with
+                integration, compatibility testing and long-term maintenance.
+              </p>
+              <div className="mono-actions">
+                <MonoAction primary href={WORKSHOP.consulting}>
+                  Work with us ↗
+                </MonoAction>
+                <a href={WORKSHOP.openSource}>Open source ↗</a>
+              </div>
+            </>
+          }
+        >
+          <MonoWorkshop />
+        </MonoChapter>
+      </MonoMagazine>
     </RegistryFacts>
   );
 }
