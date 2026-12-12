@@ -11,14 +11,10 @@ import {
 import type { Identity } from "./identity.js";
 
 import { displayName, WORKSHOP } from "./family.js";
+import { MonoProductIcon } from "./MonoMagazine.js";
 
 const classes = (base: string, extra?: string) =>
   extra === undefined || extra.length === 0 ? base : `${base} ${extra}`;
-
-/** A member's compact mark, decorative beside its name; `ferra-assets.css` places the picture. */
-function IdentityMark({ product }: { product: Identity }) {
-  return <span className="ferra-mark" data-product={product} aria-hidden="true" />;
-}
 
 /** The page ground: one authored light scheme, scoped to its wrapper. */
 export function MonoPage({ className, ...props }: ComponentPropsWithoutRef<"div">) {
@@ -100,7 +96,7 @@ function MonoMenu({ id, links, navLabel, release, familyHref }: MenuProps) {
         )}
         {familyHref !== null && familyHref !== undefined && (
           <a className="mono-family" href={familyHref}>
-            <IdentityMark product="ferramenta" />
+            <MonoProductIcon product="ferramenta" size={24} />
             Ferramenta
           </a>
         )}
@@ -143,7 +139,7 @@ export function MonoHeader({
     <header className="mono-header" ref={headerRef} data-open={open}>
       <div className="mono-header-in">
         <a className="mono-brand" href={home}>
-          <IdentityMark product={product} />
+          <MonoProductIcon product={product} size={32} />
           {displayName(product)}
         </a>
         <button
@@ -183,7 +179,7 @@ export function MonoFooter({ product, home, children }: MonoFooterProps) {
   return (
     <footer className="mono-footer">
       <div className="mono-footer-in">
-        <IdentityMark product={product} />
+        <MonoProductIcon product={product} size={24} />
         {product === "ferramenta" ? (
           <p>
             <a href={home}>Ferramenta</a>, Rust engines from one workshop

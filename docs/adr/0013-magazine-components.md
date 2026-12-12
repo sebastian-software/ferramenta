@@ -17,3 +17,10 @@ favicons and foreign logos keep their roles.
 Ship these parts in the shared Monografie entry and exercise them in
 [the MDX gallery](../../app/routes/kit/components.mdx). Adoption is per page.
 Existing openings, documentation and reading layouts remain available.
+
+## Amendment 2026-12-12
+
+Use the compact illustrated product icon beside the product name in the shared
+header (32 px), family link and footer (24 px). Keep the existing browser and
+touch icons, identity assets and workshop logos. This lets the navigation and
+the tool picker identify each engine with the same drawing.

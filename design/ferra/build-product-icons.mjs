@@ -11,7 +11,7 @@ for (const name of IDENTITIES) {
   for (const size of [32, 128]) {
     const file = `marks/${name}-${size}.svg`;
     await writeFile(new URL(file, styles), `${productArt(name, size)}\n`);
-    css += `.mono .mono-product-icon[data-product="${name}"][data-art="${size}"] {\n  background-image: url("./${file}");\n}\n`;
+    css += `:where(.mono, .mono-header, .mono-footer) .mono-product-icon[data-product="${name}"][data-art="${size}"] {\n  background-image: url("./${file}");\n}\n`;
   }
 }
 await writeFile(new URL("product-icons.css", styles), css);

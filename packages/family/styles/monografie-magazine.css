@@ -128,7 +128,8 @@
 .mono .mono-spread h2 {
   font-size: clamp(40px, 6vw, 92px);
 }
-.mono .mono-product-icon {
+:where(.mono, .mono-header, .mono-footer) .mono-product-icon {
+  flex-shrink: 0;
   display: inline-block;
   background: center/contain no-repeat;
   vertical-align: middle;
