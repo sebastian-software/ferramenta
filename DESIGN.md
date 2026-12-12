@@ -230,3 +230,26 @@ The family homepage uses `MonoFamilyShowcase` for the opening. It places
 the selected instrument above the title. Pair it with `MonoEngineCatalog`
 in `collapsible` mode to keep the catalog compact and retain direct links
 to each engine. Default catalogs on other sites keep the instrument plates.
+
+### Product homepages
+
+Start with [the product template](app/kit/ProductExample.tsx) at
+`/kit/product/`. The [MDX gallery](app/routes/kit/components.mdx) shows
+the same components with source. Load the shared styles in the shell.
+Keep the page responsible for copy, examples, links and measurements.
+Put layout, responsive rules, selection state and keyboard behavior in the
+package. When a second site needs a variation, add a prop or a shared part
+and exercise it in the gallery before adding site-specific CSS.
+
+- `MonoProductPage` owns the opening, guide links and final installation
+  chapter. Reserve `#install` for it. Compose the story with `MonoChapter`.
+- `MonoSpread` lays out two children. Use `leading`, `balanced` or
+  `trailing` to change the measure. Keep the mobile reading order in JSX.
+  Use `MonoActions` for destinations and `MonoDisclosure` for optional detail.
+- `MonoDemo` pairs literal source with React output. Use `MonoExampleSwitch`
+  for a single changing result. Keep example values stable and unique.
+- `MonoBenchmark` takes elapsed times relative to a 1× reference and
+  renders one task at a time as both bars and a table. Supply the actual
+  measurement conditions and link to reproducible results on product sites.
+- `MonoInstall` takes one or more commands. Use stable runtime identifiers.
+  A single command needs no switch.

@@ -814,6 +814,7 @@
   height: 14px;
 }
 .mono-ticks span {
+  white-space: nowrap;
   position: absolute;
   transform: translateX(-50%);
 }

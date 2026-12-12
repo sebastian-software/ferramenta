@@ -13,8 +13,8 @@ import {
   toolHref,
   WORKSHOP_REFERENCES,
 } from "./family.js";
-import { hasIdentity } from "./identity.js";
-import { MonoProductIcon } from "./MonoMagazine.js";
+import { hasIdentity, type Identity } from "./identity.js";
+import { MonoActions, MonoProductIcon, MonoSpread } from "./MonoMagazine.js";
 import { MonoInfoIcon } from "./MonoParts.js";
 import { catalog, Destinations, identity } from "./MonoShowcase.js";
 import { useToolFacts } from "./RegistryFacts.js";
@@ -169,15 +169,15 @@ function CatalogEntry({ tool, href }: { tool: FamilyTool; href: string }) {
           {tool.status}
         </span>
       </summary>
-      <div className="mono-spread">
+      <MonoSpread layout="balanced">
         <div>
           <h3>{tool.what}</h3>
           <p>{tool.editorial?.introduction ?? tool.does}</p>
           <Relations tool={tool} />
           <Facts tool={tool} />
-          <div className="mono-actions">
+          <MonoActions>
             <Destinations tool={tool} href={href} />
-          </div>
+          </MonoActions>
         </div>
         <div>
           {tool.editorial?.notes.map((note) => (
@@ -189,7 +189,7 @@ function CatalogEntry({ tool, href }: { tool: FamilyTool; href: string }) {
             </div>
           ))}
         </div>
-      </div>
+      </MonoSpread>
     </details>
   );
 }
@@ -239,10 +239,14 @@ export function MonoEngineCatalog({
 }
 
 /** The applications, each on a light card under its own logo, in its own colors. */
-export function MonoApplications() {
+export function MonoApplications({ engine }: { engine?: Identity } = {}) {
+  const applications = familyTiers().applications.filter(
+    (tool) => engine === undefined || tool.runsOn?.includes(engine) === true,
+  );
+  if (applications.length === 0) return null;
   return (
-    <div className="mono-applications">
-      {familyTiers().applications.map((tool) => {
+    <div className="mono-applications" data-filtered={engine}>
+      {applications.map((tool) => {
         const engines = runsOnTools(tool);
         const optional = optionalRunsOnTools(tool);
         const planned = plannedRunsOnTools(tool);
@@ -261,7 +265,7 @@ export function MonoApplications() {
             </p>
             {engines.length > 0 && (
               <p className="mono-application-runs">
-                Runs on {engines.map((engine) => displayName(engine)).join(", ")}.
+                Runs on {engines.map((member) => displayName(member)).join(", ")}.
               </p>
             )}
             {optional.length > 0 && (
@@ -269,7 +273,7 @@ export function MonoApplications() {
             )}
             {planned.length > 0 && (
               <p className="mono-application-runs">
-                Planned: {planned.map((engine) => displayName(engine)).join(", ")}.
+                Planned: {planned.map((member) => displayName(member)).join(", ")}.
               </p>
             )}
             <a href={toolHref(tool)}>Explore {name}</a>

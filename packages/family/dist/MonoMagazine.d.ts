@@ -3,6 +3,19 @@ import type { Identity } from "./identity.js";
 export declare function MonoMagazine({ children }: {
     children: ReactNode;
 }): import("react").JSX.Element;
+export type MonoSpreadProps = {
+    children: ReactNode;
+    layout?: "balanced" | "leading" | "trailing";
+    announce?: boolean;
+};
+export declare function MonoSpread({ children, layout, announce }: MonoSpreadProps): import("react").JSX.Element;
+export declare function MonoActions({ children }: {
+    children: ReactNode;
+}): import("react").JSX.Element;
+export declare function MonoDisclosure({ summary, children }: {
+    summary: ReactNode;
+    children: ReactNode;
+}): import("react").JSX.Element;
 export type MonoMagazineHeroProps = {
     product: Identity;
     instrumentLabel: string;

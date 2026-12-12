@@ -33,6 +33,7 @@ const KIT_DOCS = "/kit/docs/";
 const PAGES = [
   { name: "home", path: "/" },
   { name: "kit", path: "/kit/" },
+  { name: "kit-product", path: "/kit/product/" },
   { name: "kit-components", path: "/kit/components/" },
   { name: "kit-docs", path: KIT_DOCS },
 ];
@@ -119,6 +120,51 @@ async function reviewComponents(page, origin) {
     `document.querySelectorAll('.mono-magazine details').forEach(item => {item.open = true})`,
   );
   expect((await page.evaluate(call(sidewaysScroll))) === 0, "Open MDX examples overflow the page");
+}
+
+async function reviewProduct(page, origin) {
+  await page.viewport(320, 844);
+  await page.open(`${origin}/kit/product/`);
+  await page.evaluate(`document.querySelector('.mono-demo .mono-seg button:last-child').click()`);
+  expect(
+    await page.evaluate(`document.querySelector('.mono-demo code').textContent.includes('cups') &&
+    document.querySelector('.mono-demo .mono-sheet:last-child').textContent.includes('Density')`),
+    "Demo input and result disagree",
+  );
+  await page.evaluate(`document.querySelector('.mono-benchmark summary').click();
+    document.querySelector('.mono-benchmark .mono-seg button:last-child').click()`);
+  expect(
+    await page.evaluate(`document.querySelector('.mono-benchmark table').textContent.includes('1.30×') &&
+    document.querySelector('.mono-bars').textContent.includes('1.30×')`),
+    "Benchmark chart and table disagree",
+  );
+  await page.evaluate(
+    `document.querySelector('.mono-install .mono-seg button:last-child').click()`,
+  );
+  const copied = await page.evaluate(`(async () => {
+    let command;
+    Object.defineProperty(navigator, "clipboard", {configurable:true, value:{writeText:async text => {command=text}}});
+    document.querySelector('.mono-command button').click();
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    return command;
+  })()`);
+  expect(copied === "npm install ferrometro", "Installer copied the wrong command");
+  await page.evaluate(`document.querySelector('.mono-install .mono-seg button').click()`);
+  expect(
+    await page.evaluate(`!document.querySelector('.mono-command [role=status]').textContent`),
+    "Installer retained stale feedback",
+  );
+  const fallback = await page.evaluate(`(async () => {
+    Object.defineProperty(navigator, "clipboard", {value:undefined});
+    document.querySelector('.mono-command button').click();
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    return document.querySelector('.mono-command [role=status]').textContent;
+  })()`);
+  expect(fallback.includes("manually"), "Missing instructions when clipboard is unavailable");
+  expect(
+    (await page.evaluate(call(sidewaysScroll))) === 0,
+    "Product controls overflow at phone width",
+  );
 }
 
 /** Each catalog entry has a matching preview and an accessible disclosure. */
@@ -329,6 +375,7 @@ try {
     for (const width of WIDTHS) await reviewLayout(page, { name, url, width });
   }
   await reviewComponents(page, server.origin);
+  await reviewProduct(page, server.origin);
   await reviewMonoDocsMenu(page, server.origin);
   await reviewMonoDocsBar(page, server.origin);
   await reviewMonoDocsPanels(page, server.origin);
