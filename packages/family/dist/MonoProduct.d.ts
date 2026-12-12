@@ -43,9 +43,10 @@ export type MonoProductPageProps = {
         pitch: ReactNode;
     } & Omit<MonoMagazineHeroProps, "actions" | "children" | "picker">;
     guide: string;
+    links?: ReactNode;
     install: Pick<MonoChapterProps, "label" | "lead" | "title" | "tone"> & Pick<MonoInstallProps, "commands">;
     children: ReactNode;
 };
 /** A shared opening and installation chapter around each engine's own story. */
-export declare function MonoProductPage({ hero, guide, install, children }: MonoProductPageProps): import("react").JSX.Element;
+export declare function MonoProductPage({ hero, guide, install, children, links }: MonoProductPageProps): import("react").JSX.Element;
 export {};

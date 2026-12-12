@@ -83,13 +83,16 @@ export function MonoEngineCatalog({ hrefFor = toolHref, collapsible = false, }) 
     return (_jsx("div", { className: "mono-engines", children: catalog.map((tool) => (_jsx(Engine, { tool: tool, hrefFor: hrefFor }, tool.name))) }));
 }
 /** The applications, each on a light card under its own logo, in its own colors. */
-export function MonoApplications() {
-    return (_jsx("div", { className: "mono-applications", children: familyTiers().applications.map((tool) => {
+export function MonoApplications({ engine } = {}) {
+    const applications = familyTiers().applications.filter((tool) => engine === undefined || tool.runsOn?.includes(engine) === true);
+    if (applications.length === 0)
+        return null;
+    return (_jsx("div", { className: "mono-applications", "data-filtered": engine, children: applications.map((tool) => {
             const engines = runsOnTools(tool);
             const optional = optionalRunsOnTools(tool);
             const planned = plannedRunsOnTools(tool);
             const name = displayName(tool);
-            return (_jsxs("article", { className: "mono-application", children: [_jsx("span", { className: "mono-application-logo", "data-brand": tool.name, role: "img", "aria-label": name }), _jsx("h3", { children: name }), _jsxs("p", { children: [tool.what, ". ", tool.does] }), engines.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Runs on ", engines.map((engine) => displayName(engine)).join(", "), "."] })), optional.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Optional integration with ", joined(optional), "."] })), planned.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Planned: ", planned.map((engine) => displayName(engine)).join(", "), "."] })), _jsxs("a", { href: toolHref(tool), children: ["Explore ", name] })] }, tool.name));
+            return (_jsxs("article", { className: "mono-application", children: [_jsx("span", { className: "mono-application-logo", "data-brand": tool.name, role: "img", "aria-label": name }), _jsx("h3", { children: name }), _jsxs("p", { children: [tool.what, ". ", tool.does] }), engines.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Runs on ", engines.map((member) => displayName(member)).join(", "), "."] })), optional.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Optional integration with ", joined(optional), "."] })), planned.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Planned: ", planned.map((member) => displayName(member)).join(", "), "."] })), _jsxs("a", { href: toolHref(tool), children: ["Explore ", name] })] }, tool.name));
         }) }));
 }
 /** The workshop's two brands, unchanged, on a light ground. */

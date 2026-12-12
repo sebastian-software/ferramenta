@@ -43,9 +43,9 @@ export function MonoBenchmark({ title, description, conditions, source, tasks, s
     return (_jsx("div", { className: "mono-benchmark", children: _jsx(MonoBarChart, { title: title, label: `${title}, ${current.label}`, description: description, toggles: controls, rows: current.rows, scale: scale, ticks: ticks ?? [scale / 4, scale / 2, scale * 0.75, scale], describe: (row, cut) => `${row.label} takes ${row.value.toFixed(2)}× the reference time${cut ? ", past the end of the scale" : ""}.`, conditions: _jsxs(_Fragment, { children: [_jsx("h3", { children: "How this was measured" }), conditions] }), after: _jsxs(_Fragment, { children: [source, _jsx(Figures, { rows: current.rows })] }) }) }));
 }
 /** A shared opening and installation chapter around each engine's own story. */
-export function MonoProductPage({ hero, guide, install, children }) {
+export function MonoProductPage({ hero, guide, install, children, links }) {
     const { pitch, ...opening } = hero;
     const { commands, label, ...closing } = install;
     const hasCommands = commands.length > 0;
-    return (_jsxs(MonoMagazine, { children: [_jsx(MonoMagazineHero, { ...opening, actions: _jsxs(_Fragment, { children: [_jsx(MonoAction, { primary: true, href: hasCommands ? "#install" : guide, children: "Get started" }), hasCommands && _jsx("a", { href: guide, children: "Read the guide \u2192" })] }), children: pitch }), children, hasCommands && (_jsxs(MonoChapter, { ...closing, id: "install", label: label, children: [_jsx(MonoInstall, { commands: commands }), _jsx("a", { href: guide, children: "Read the guide \u2192" })] }))] }));
+    return (_jsxs(MonoMagazine, { children: [_jsx(MonoMagazineHero, { ...opening, actions: _jsxs(_Fragment, { children: [_jsx(MonoAction, { primary: true, href: hasCommands ? "#install" : guide, children: "Get started" }), hasCommands && _jsx("a", { href: guide, children: "Read the guide \u2192" })] }), children: pitch }), children, hasCommands && (_jsxs(MonoChapter, { ...closing, id: "install", label: label, children: [_jsx(MonoInstall, { commands: commands }), links ?? _jsx("a", { href: guide, children: "Read the guide \u2192" })] }))] }));
 }

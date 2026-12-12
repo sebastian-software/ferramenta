@@ -35,6 +35,7 @@ export {
   type MonoHeaderProps,
   MonoPage,
 } from "./MonoChrome.js";
+export { MonoCoverage, type MonoCoverageProps } from "./MonoCoverage.js";
 export {
   MonoCode,
   MonoCodePair,
@@ -124,8 +125,8 @@ export {
   type MonoTableProps,
   MonoTableViewport,
 } from "./MonoReading.js";
-export { MonoFamilyShowcase } from "./MonoShowcase.js";
 
+export { MonoFamilyShowcase } from "./MonoShowcase.js";
 export {
   MonoCaption,
   MonoCard,

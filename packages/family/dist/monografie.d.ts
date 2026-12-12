@@ -12,6 +12,7 @@ export { hasIdentity, IDENTITIES, type Identity } from "./identity.js";
 export { Mark, MarkDefs, type MarkProps } from "./Mark.js";
 export { MonoBarChart, type MonoBarChartProps, type MonoBarRow, MonoSegmented, type MonoSegmentedOption, type MonoSegmentedProps, MonoTableView, type MonoTableViewProps, } from "./MonoChart.js";
 export { MonoFooter, type MonoFooterProps, MonoHeader, type MonoHeaderProps, MonoPage, } from "./MonoChrome.js";
+export { MonoCoverage, type MonoCoverageProps } from "./MonoCoverage.js";
 export { MonoCode, MonoCodePair, type MonoCodeProps, MonoDiagram, MonoRenderedCode, type MonoRenderedCodeProps, } from "./MonoDocsCode.js";
 export { MonoArticle, type MonoArticleProps, type MonoBar, MonoBars, type MonoBarsProps, MonoChoices, MonoColumns, MonoExample, MonoFeatureGrid, MonoMeasured, MonoMedia, MonoSelect, MonoSteps, MonoTabs, MonoToggle, } from "./MonoDocsParts.js";
 export { MonoApplications, MonoEngineCatalog, type MonoEngineCatalogProps, MonoWorkshop, } from "./MonoFamily.js";

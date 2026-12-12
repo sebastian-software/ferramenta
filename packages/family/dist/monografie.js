@@ -2,6 +2,7 @@ export { hasIdentity, IDENTITIES } from "./identity.js";
 export { Mark, MarkDefs } from "./Mark.js";
 export { MonoBarChart, MonoSegmented, MonoTableView, } from "./MonoChart.js";
 export { MonoFooter, MonoHeader, MonoPage, } from "./MonoChrome.js";
+export { MonoCoverage } from "./MonoCoverage.js";
 export { MonoCode, MonoCodePair, MonoDiagram, MonoRenderedCode, } from "./MonoDocsCode.js";
 export { MonoArticle, MonoBars, MonoChoices, MonoColumns, MonoExample, MonoFeatureGrid, MonoMeasured, MonoMedia, MonoSelect, MonoSteps, MonoTabs, MonoToggle, } from "./MonoDocsParts.js";
 export { MonoApplications, MonoEngineCatalog, MonoWorkshop, } from "./MonoFamily.js";

@@ -424,3 +424,68 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
   }
 }
+.mono .mono-applications[data-filtered] {
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+.mono .mono-magazine .mono-chart {
+  color: var(--mono-ink);
+  background: var(--mono-paper);
+}
+.mono .mono-chapter[data-tone="graphite"] .mono-chart {
+  padding: clamp(16px, 3vw, 52px);
+}
+.mono .mono-chapter[data-tone="graphite"] .mono-chart a {
+  color: var(--mono-oxide);
+}
+.mono .mono-chapter[data-tone="graphite"] .mono-chart :focus-visible {
+  outline-color: var(--mono-oxide);
+}
+.mono .mono-magazine .mono-chart .mono-seg {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.mono .mono-magazine .mono-chart .mono-seg button {
+  white-space: normal;
+  min-height: 40px;
+}
+.mono .mono-coverage small {
+  display: block;
+  font: 400 13px/1.5 var(--mono-sans);
+  color: var(--mono-ink-2);
+}
+.mono .mono-score {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.mono .mono-score span {
+  height: 5px;
+  flex: 1;
+  background: var(--mono-hair);
+}
+.mono .mono-score i {
+  display: block;
+  height: 100%;
+  background: var(--mono-steel-3);
+}
+.mono .mono-score b {
+  white-space: nowrap;
+  font: 500 14px/1.4 var(--mono-mono);
+}
+.mono .mono-coverage [data-own="true"] .mono-score i {
+  background: var(--mono-enamel);
+}
+.mono .mono-coverage [data-own="true"] th {
+  color: var(--mono-enamel-dark);
+}
+.mono .mono-magazine .mono-terms dd {
+  overflow-wrap: anywhere;
+}
+.mono .mono-magazine .mono-chapter .mono-actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  .mono .mono-score span {
+    display: none;
+  }
+}

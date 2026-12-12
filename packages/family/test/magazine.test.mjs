@@ -5,7 +5,9 @@ import test from "node:test";
 import { productArt } from "../../../design/ferra/product-art.mjs";
 import {
   IDENTITIES,
+  MonoApplications,
   MonoBenchmark,
+  MonoCoverage,
   MonoDemo,
   MonoExampleSwitch,
   MonoInstall,
@@ -106,4 +108,23 @@ test("empty data leaves no inactive controls", () => {
   assert.equal(render(MonoDemo, { examples: [], label: "Example" }), "");
   assert.equal(render(MonoInstall, { commands: [] }), "");
   assert.equal(render(MonoBenchmark, { tasks: [], title: "Time" }), "");
+});
+
+test("coverage distinguishes zero passes from missing measurements", () => {
+  const html = render(MonoCoverage, {
+    caption: "Runs",
+    columns: [
+      { key: "a", label: "Suite A" },
+      { key: "b", label: "Suite B" },
+    ],
+    rows: [{ id: "sample", label: "Sample", scores: { a: { passed: 0, total: 10 }, b: null } }],
+  });
+  assertInOrder(html, ["0 / 10", "Not measured"], "suite results");
+});
+
+test("filtered applications only include direct users", () => {
+  const html = render(MonoApplications, { engine: "ferromark" });
+  assert.match(html, /data-brand="ardo"/);
+  assert.match(html, /data-brand="palamedes"/);
+  assert.doesNotMatch(html, /data-brand="dalo"/);
 });

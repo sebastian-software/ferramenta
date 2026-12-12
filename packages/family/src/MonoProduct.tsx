@@ -170,13 +170,14 @@ export function MonoBenchmark({
 export type MonoProductPageProps = {
   hero: { pitch: ReactNode } & Omit<MonoMagazineHeroProps, "actions" | "children" | "picker">;
   guide: string;
+  links?: ReactNode;
   install: Pick<MonoChapterProps, "label" | "lead" | "title" | "tone"> &
     Pick<MonoInstallProps, "commands">;
   children: ReactNode;
 };
 
 /** A shared opening and installation chapter around each engine's own story. */
-export function MonoProductPage({ hero, guide, install, children }: MonoProductPageProps) {
+export function MonoProductPage({ hero, guide, install, children, links }: MonoProductPageProps) {
   const { pitch, ...opening } = hero;
   const { commands, label, ...closing } = install;
   const hasCommands = commands.length > 0;
@@ -199,7 +200,7 @@ export function MonoProductPage({ hero, guide, install, children }: MonoProductP
       {hasCommands && (
         <MonoChapter {...closing} id="install" label={label}>
           <MonoInstall commands={commands} />
-          <a href={guide}>Read the guide →</a>
+          {links ?? <a href={guide}>Read the guide →</a>}
         </MonoChapter>
       )}
     </MonoMagazine>
