@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferroni/story-d-scanner.png",
+  "sourceSha256": "f8193dca91df0f4949e685c1fd3bd658f974673224dada8300b42b013739ce42",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "e278e8b44ccb59c23aed75cb64a2d9bb0c480d3f18dc108008838211c69ca185",
+  "encoder": "cwebp -m 6 -q 87"
+}

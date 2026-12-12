@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferroni/story-d-velocity.png",
+  "sourceSha256": "1c910301fc6dbe79bc3114eea2659f6380567ec1e765dd260bd3e649e5a8f962",
+  "width": 960,
+  "height": 540,
+  "sha256": "38a4c2762ae7a8496d00d15a44e4e56a177bd58d1d130ebb94a2f62425c21457",
+  "encoder": "cwebp -m 6 -q 87"
+}

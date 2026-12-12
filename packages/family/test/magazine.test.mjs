@@ -141,3 +141,18 @@ test("the feature matrix distinguishes failed checks from missing results", () =
   });
   assertInOrder(html, ["Precision", "0.5", "Yes", "No", "Untested"]);
 });
+
+test("a photo replaces the opening cutout and keeps zoom available", () => {
+  const html = render(MonoMagazineHero, {
+    product: IDENTITIES[0],
+    instrumentLabel: "A reader",
+    title: "Sample",
+    subtitle: "Units",
+    children: "Convert",
+    photo: { src: "large.webp", small: "small.webp" },
+  });
+  assert.match(html, /small\.webp 960w, large\.webp 2160w/u);
+  assert.match(html, /fetchPriority="high"/iu);
+  assert.match(html, /mono-photo-zoom/u);
+  assert.doesNotMatch(html, /ferra-instrument/u);
+});

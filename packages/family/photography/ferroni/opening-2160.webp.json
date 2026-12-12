@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferroni/story-d-opening.png",
+  "sourceSha256": "dcd1d84c7c791c63eef6029e95f26f029cec5eb3896c2574263ee7402c4e8d99",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "27c1d26cd6a815253e6ccccedb93ac48bb1acd51e10230c8267b89b66fa0673a",
+  "encoder": "cwebp -m 6 -q 87"
+}

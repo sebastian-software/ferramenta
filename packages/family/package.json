@@ -16,6 +16,7 @@
     "NOTICE.md",
     "README.md",
     "markdown",
+    "photography",
     "ferra"
   ],
   "type": "module",
@@ -28,6 +29,11 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./photography/prompt.md": "./photography/prompt.md",
+    "./photography/*": {
+      "types": "./dist/photography/*.d.ts",
+      "default": "./dist/photography/*.js"
     },
     "./registry": {
       "types": "./dist/family.d.ts",
