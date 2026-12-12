@@ -180,6 +180,7 @@ documentation page in an engine site's shell.
   `MonoComparisonTable`, `MonoMeasured`, `MonoBars`, `MonoCode`, `MonoRenderedCode`,
   `MonoCodePair`, `MonoDiagram`, `MonoExample`, `MonoToggle`, `MonoSelect`, `MonoTabs`,
   `MonoSteps`, `MonoChoices`, `MonoFeatureGrid`, `MonoColumns`, `MonoMedia`, `MonoArticle`.
+- **Product icons:** Use the compact drawing in the header at 32 px and in the family link and footer at 24 px. See [ADR-0013](docs/adr/0013-magazine-components.md).
 - **Identity:** the `.ferra-mark`, `.ferra-instrument` and `.ferra-workshop-logo` pictures,
   placed by `ferra-assets.css`; the line icons of `Mark` and `MarkDefs`.
 

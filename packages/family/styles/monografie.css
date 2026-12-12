@@ -143,20 +143,6 @@
   letter-spacing: 0.005em;
   white-space: nowrap;
 }
-.mono-brand .ferra-mark,
-.mono-family .ferra-mark {
-  display: inline-block;
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  background-position: center;
-  background-size: contain;
-  background-repeat: no-repeat;
-}
-.mono-family .ferra-mark {
-  width: 24px;
-  height: 24px;
-}
 .mono-menu {
   display: contents;
 }
@@ -1038,14 +1024,6 @@ details.mono-table-view summary {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 22px;
-}
-.mono-footer .ferra-mark {
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  background-position: center;
-  background-size: contain;
-  background-repeat: no-repeat;
 }
 .mono-footer a,
 .mono .mono-footer a {
