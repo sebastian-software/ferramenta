@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferromark/story-c-opening.png",
+  "sourceSha256": "3b5f8738be727eea789488fc3bef7a9c0a6aa3e6badc8e44913fbe0bbd8655a7",
+  "width": 960,
+  "height": 540,
+  "sha256": "18c161df1dd736f3b6f1323a60b684a26d4deaf05a80166df10619aba90baaa2",
+  "encoder": "cwebp -m 6 -q 87"
+}

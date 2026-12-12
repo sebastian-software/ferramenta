@@ -19,3 +19,7 @@ Open with the whole working instrument. Move close enough to read one example. C
 ## Ferroni
 
 The machine reads a strip of already printed text. The optical arch finds a pattern. The orange pointer marks the matching spans. Keep input visible before the arch. Check the three groups in `Date: 2026-09-26`, the first token `const` and the operator's contact with the stop. Use the approved D arch as the sole visual reference. The exact generation requests live beside the originals in `design/ferra/photography/ferroni/`.
+
+## Ferromark
+
+A press turns Markdown into a typeset page. Feed `# Field Notes` in at the back and print `Field Notes` as a large serif heading at the front. Keep the wide cylinder of individual type wheels, its two iron bearings and the vermilion lever on the right. Use `design/ferra/photography/ferromark/story-c-opening.png` as the reference for later chapters.
