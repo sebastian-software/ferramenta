@@ -67,8 +67,10 @@ export {
   MonoWorkshop,
 } from "./MonoFamily.js";
 export {
+  MonoActions,
   MonoChapter,
   type MonoChapterProps,
+  MonoDisclosure,
   MonoExampleSwitch,
   type MonoExampleSwitchProps,
   MonoMagazine,
@@ -76,6 +78,8 @@ export {
   type MonoMagazineHeroProps,
   MonoProductIcon,
   type MonoProductIconProps,
+  MonoSpread,
+  type MonoSpreadProps,
   MonoToolPicker,
   type MonoToolPickerProps,
 } from "./MonoMagazine.js";
@@ -98,6 +102,16 @@ export {
   type MonoSectionProps,
 } from "./MonoParts.js";
 export {
+  MonoBenchmark,
+  type MonoBenchmarkProps,
+  MonoDemo,
+  type MonoDemoProps,
+  MonoInstall,
+  type MonoInstallProps,
+  MonoProductPage,
+  type MonoProductPageProps,
+} from "./MonoProduct.js";
+export {
   MonoBenchmarkTable,
   MonoComparisonTable,
   MonoGuideNavigation,
@@ -111,6 +125,7 @@ export {
   MonoTableViewport,
 } from "./MonoReading.js";
 export { MonoFamilyShowcase } from "./MonoShowcase.js";
+
 export {
   MonoCaption,
   MonoCard,
@@ -129,5 +144,4 @@ export {
   MonoVerdict,
   MonoWide,
 } from "./MonoSpecimens.js";
-
 export { RegistryFacts, type RegistryFactsProps, useToolFacts } from "./RegistryFacts.js";

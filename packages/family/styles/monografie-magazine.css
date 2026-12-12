@@ -334,3 +334,93 @@
     padding: 16px 0;
   }
 }
+
+.mono .mono-demo .mono-facing {
+  margin-top: 24px;
+  color: var(--mono-ink);
+}
+.mono .mono-demo .mono-sheet {
+  font: 600 clamp(26px, 3vw, 48px)/1.2 var(--mono-serif);
+}
+.mono .mono-demo pre {
+  font: 400 clamp(18px, 2vw, 32px)/1.45 var(--mono-mono);
+  white-space: pre-wrap;
+  margin: 0;
+}
+.mono :is(.mono-demo, .mono-install, .mono-benchmark) .mono-seg {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.mono :is(.mono-demo, .mono-install, .mono-benchmark) .mono-seg button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 40px;
+}
+.mono .mono-install {
+  margin-block: 32px;
+}
+.mono .mono-command {
+  display: flex;
+  align-items: center;
+  gap: 16px 32px;
+  flex-wrap: wrap;
+  background: var(--mono-paper);
+  color: var(--mono-ink);
+  padding: clamp(20px, 3vw, 48px);
+  border-left: 3px solid var(--mono-enamel);
+  margin-top: 16px;
+}
+.mono .mono-command code {
+  user-select: all;
+  flex: 1 1 16em;
+  font: 500 clamp(17px, 2vw, 32px)/1.4 var(--mono-mono);
+  overflow-wrap: anywhere;
+}
+.mono .mono-command button {
+  background: var(--mono-ink);
+  color: var(--mono-paper);
+  font: 600 16px var(--mono-sans);
+  padding: 14px 20px;
+  cursor: pointer;
+  border: none;
+}
+.mono .mono-command [role="status"] {
+  font: 500 16px var(--mono-sans);
+}
+.mono .mono-command [role="status"]:empty {
+  position: absolute;
+}
+.mono .mono-benchmark {
+  color: var(--mono-ink);
+  background: var(--mono-paper);
+  overflow-wrap: anywhere;
+}
+.mono .mono-magazine .mono-benchmark {
+  padding: clamp(12px, 3vw, 48px);
+}
+.mono .mono-magazine .mono-benchmark .mono-chart {
+  margin: 0;
+}
+.mono .mono-chapter[data-tone="graphite"] :is(.mono-benchmark, .mono-facing) a {
+  color: var(--mono-oxide);
+}
+.mono .mono-chapter[data-tone="graphite"] .mono-action[data-primary] {
+  color: var(--mono-ink);
+}
+.mono
+  .mono-chapter[data-tone="graphite"]
+  :is(.mono-benchmark, .mono-command, .mono-facing)
+  :focus-visible {
+  outline-color: var(--mono-oxide);
+}
+.mono .mono-chapter[data-tone="graphite"] .mono-examples:where(.mono-spread *) {
+  color: var(--mono-ink);
+}
+@media (min-width: 761px) {
+  .mono .mono-spread[data-layout="balanced"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mono .mono-spread[data-layout="trailing"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  }
+}

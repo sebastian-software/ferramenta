@@ -11,6 +11,10 @@ export type MonoSegmentedProps = {
 };
 /** A row of pressed/unpressed buttons; the caller owns the value. */
 export declare function MonoSegmented({ label, options, value, onChange }: MonoSegmentedProps): import("react").JSX.Element;
+export declare function useChoice<T extends MonoSegmentedOption>(label: string, options: readonly T[], showSingle?: boolean): {
+    current: T | undefined;
+    controls: import("react").JSX.Element | null;
+};
 export type MonoBarRow = {
     id: string;
     label: string;

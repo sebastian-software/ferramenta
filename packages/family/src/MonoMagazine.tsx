@@ -1,12 +1,44 @@
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useRef } from "react";
 
 import type { Identity } from "./identity.js";
 
 import { displayName } from "./family.js";
-import { MonoSegmented } from "./MonoChart.js";
+import { useChoice } from "./MonoChart.js";
 
 export function MonoMagazine({ children }: { children: ReactNode }) {
   return <div className="mono-magazine">{children}</div>;
+}
+
+export type MonoSpreadProps = {
+  children: ReactNode;
+  layout?: "balanced" | "leading" | "trailing";
+  announce?: boolean;
+};
+
+export function MonoSpread({ children, layout = "leading", announce = false }: MonoSpreadProps) {
+  return (
+    <div
+      className="mono-spread"
+      data-layout={layout}
+      aria-live={announce ? "polite" : undefined}
+      aria-atomic={announce || undefined}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function MonoActions({ children }: { children: ReactNode }) {
+  return <div className="mono-actions">{children}</div>;
+}
+
+export function MonoDisclosure({ summary, children }: { summary: ReactNode; children: ReactNode }) {
+  return (
+    <details>
+      <summary>{summary}</summary>
+      {children}
+    </details>
+  );
 }
 
 export type MonoMagazineHeroProps = {
@@ -69,7 +101,7 @@ export function MonoMagazineHero({
   return (
     <div className="mono-edition">
       <Instrument product={product} instrumentLabel={instrumentLabel} />
-      <div className="mono-spread" aria-live="polite" aria-atomic="true">
+      <MonoSpread announce>
         <div>
           {kicker != null && <div className="mono-folio">{kicker}</div>}
           <h1>{title}</h1>
@@ -77,9 +109,9 @@ export function MonoMagazineHero({
         </div>
         <div>
           {children}
-          {actions != null && <div className="mono-actions">{actions}</div>}
+          {actions != null && <MonoActions>{actions}</MonoActions>}
         </div>
-      </div>
+      </MonoSpread>
       {picker}
     </div>
   );
@@ -106,10 +138,10 @@ export function MonoChapter({
     <section className="mono-chapter" id={id} data-tone={tone}>
       <div className="mono-edition">
         <div className="mono-folio">{label}</div>
-        <div className="mono-spread">
+        <MonoSpread>
           <h2>{title}</h2>
           <div>{lead}</div>
-        </div>
+        </MonoSpread>
         {children}
       </div>
     </section>
@@ -163,17 +195,11 @@ export type MonoExampleSwitchProps = {
 };
 
 export function MonoExampleSwitch({ label, examples }: MonoExampleSwitchProps) {
-  const [selected, setSelected] = useState<string>();
-  const current = examples.find((example) => example.value === selected) ?? examples.at(0);
+  const { current, controls } = useChoice(label, examples, true);
   if (current === undefined) return null;
   return (
     <div className="mono-examples">
-      <MonoSegmented
-        label={label}
-        options={examples.map(({ label: caption, value }) => ({ label: caption, value }))}
-        value={current.value}
-        onChange={setSelected}
-      />
+      {controls}
       <div aria-live="polite" aria-atomic="true">
         {current.content}
       </div>

@@ -5,9 +5,13 @@ import test from "node:test";
 import { productArt } from "../../../design/ferra/product-art.mjs";
 import {
   IDENTITIES,
+  MonoBenchmark,
+  MonoDemo,
   MonoExampleSwitch,
+  MonoInstall,
   MonoMagazineHero,
   MonoProductIcon,
+  MonoProductPage,
 } from "../dist/monografie.js";
 import { assertInOrder, render } from "./helpers.mjs";
 
@@ -62,4 +66,44 @@ test("example switch renders its first result before hydration", () => {
   });
   assert.match(html, /5,280 feet/);
   assert.doesNotMatch(html, /1,609/);
+});
+
+test("the product template connects the opening to installation without a runtime selector for one command", () => {
+  const html = render(MonoProductPage, {
+    hero: {
+      product: IDENTITIES[0],
+      title: "Sample",
+      instrumentLabel: "Sample instrument",
+      subtitle: "Convert",
+      pitch: "Try it.",
+    },
+    guide: "/guide/",
+    install: {
+      label: "Installation",
+      title: "Get started",
+      commands: [{ label: "Rust", value: "rust", command: "cargo add sample" }],
+    },
+    children: "Example chapter",
+  });
+  assertInOrder(
+    html,
+    ['href="#install"', 'href="/guide/"', "Example chapter", 'id="install"', "cargo add sample"],
+    "product template",
+  );
+  assert.doesNotMatch(html, /mono-seg/);
+});
+
+test("demos keep markup in source text literal", () => {
+  const html = render(MonoDemo, {
+    label: "Example",
+    examples: [{ label: "Markup", value: "html", input: "<b>Hello</b>", output: "Hello" }],
+  });
+  assert.match(html, /&lt;b&gt;Hello&lt;\/b&gt;/);
+  assert.doesNotMatch(html, /<b>Hello/);
+});
+
+test("empty data leaves no inactive controls", () => {
+  assert.equal(render(MonoDemo, { examples: [], label: "Example" }), "");
+  assert.equal(render(MonoInstall, { commands: [] }), "");
+  assert.equal(render(MonoBenchmark, { tasks: [], title: "Time" }), "");
 });

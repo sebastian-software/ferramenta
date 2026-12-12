@@ -2,15 +2,18 @@ import type { ArdoMetaDescriptor, ArdoMetaFunction } from "ardo/runtime";
 
 import {
   MonoAction,
+  MonoActions,
   MonoApplications,
   MonoChapter,
   MonoCodePair,
   MonoDiagram,
+  MonoDisclosure,
   MonoEngineCatalog,
   MonoExampleSwitch,
   MonoFamilyShowcase,
   MonoMagazine,
   MonoRenderedCode,
+  MonoSpread,
   MonoWorkshop,
   RegistryFacts,
 } from "ferramenta-family/monografie";
@@ -49,26 +52,24 @@ function Approach() {
       title="A small change can recolor a whole file."
       lead="Think of a code editor. If a pattern misses the end of a comment, the next hundred lines can turn gray. Your users notice the color. The fix may be buried in a regular expression."
     >
-      <div className="mono-spread">
+      <MonoSpread>
         <div>
           We start with the behavior people already rely on. We check each engine against the
           original implementation or a format’s conformance tests, then document where the results
           differ.
-          <details>
-            <summary>Why build in Rust?</summary>
+          <MonoDisclosure summary="Why build in Rust?">
             <p>
               Rust gives us native code and explicit ownership of memory. Your application can call
               the engine without bringing along a garbage collector. We favor safe Rust and document
               the exceptions.
             </p>
-          </details>
+          </MonoDisclosure>
           {note && (
-            <details>
-              <summary>How do you trace a failed match?</summary>
+            <MonoDisclosure summary="How do you trace a failed match?">
               <p>
                 {note.body} <a href={note.href}>Read the decision ↗</a>
               </p>
-            </details>
+            </MonoDisclosure>
           )}
         </div>
         <MonoExampleSwitch
@@ -97,7 +98,7 @@ function Approach() {
             },
           ]}
         />
-      </div>
+      </MonoSpread>
     </MonoChapter>
   );
 }
@@ -170,12 +171,12 @@ export default function HomePage() {
                 We build Ferramenta at {WORKSHOP.name} in {WORKSHOP.place}. We can help with
                 integration, compatibility testing and long-term maintenance.
               </p>
-              <div className="mono-actions">
+              <MonoActions>
                 <MonoAction primary href={WORKSHOP.consulting}>
                   Work with us ↗
                 </MonoAction>
                 <a href={WORKSHOP.openSource}>Open source ↗</a>
-              </div>
+              </MonoActions>
             </>
           }
         >

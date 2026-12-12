@@ -29,6 +29,25 @@ export function MonoSegmented({ label, options, value, onChange }: MonoSegmented
   );
 }
 
+export function useChoice<T extends MonoSegmentedOption>(
+  label: string,
+  options: readonly T[],
+  showSingle = false,
+) {
+  const [selected, setSelected] = useState<string>();
+  const current = options.find((item) => item.value === selected) ?? options.at(0);
+  const controls =
+    current !== undefined && (showSingle || options.length > 1) ? (
+      <MonoSegmented
+        label={label}
+        options={options.map((item) => ({ value: item.value, label: item.label }))}
+        value={current.value}
+        onChange={setSelected}
+      />
+    ) : null;
+  return { current, controls };
+}
+
 export type MonoBarRow = {
   id: string;
   label: string;
