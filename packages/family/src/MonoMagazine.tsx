@@ -41,7 +41,34 @@ export function MonoDisclosure({ summary, children }: { summary: ReactNode; chil
   );
 }
 
+export type MonoPhotoSource = { src: string; small: string };
+export type MonoPhotographProps = {
+  alt: string;
+  placement?: "opening" | "side" | "wide";
+} & MonoPhotoSource;
+
+export function MonoPhotograph({ src, small, alt, placement = "wide" }: MonoPhotographProps) {
+  const opening = placement === "opening";
+  return (
+    <img
+      className="mono-photograph"
+      data-placement={placement}
+      src={src}
+      srcSet={`${small} 960w, ${src} 2160w`}
+      sizes={
+        placement === "side" ? "(max-width: 760px) 90vw, min(48vw, 760px)" : "min(90vw, 1400px)"
+      }
+      width={2160}
+      height={1215}
+      alt={alt}
+      loading={opening ? "eager" : "lazy"}
+      fetchPriority={opening ? "high" : "auto"}
+    />
+  );
+}
+
 export type MonoMagazineHeroProps = {
+  photo?: MonoPhotoSource;
   product: Identity;
   instrumentLabel: string;
   title: string;
@@ -55,7 +82,8 @@ export type MonoMagazineHeroProps = {
 function Instrument({
   product,
   instrumentLabel,
-}: Pick<MonoMagazineHeroProps, "instrumentLabel" | "product">) {
+  photo,
+}: Pick<MonoMagazineHeroProps, "instrumentLabel" | "photo" | "product">) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const art = (
     <span
@@ -74,7 +102,7 @@ function Instrument({
         aria-label={`Enlarge: ${instrumentLabel}`}
         onClick={() => dialogRef.current?.showModal()}
       >
-        {art}
+        {photo ? <MonoPhotograph {...photo} alt={instrumentLabel} placement="opening" /> : art}
         <span aria-hidden="true">+</span>
       </button>
       <dialog aria-label={instrumentLabel} ref={dialogRef}>
@@ -82,7 +110,18 @@ function Instrument({
           <button type="submit">Close ×</button>
         </form>
         <div role="region" aria-label="Enlarged instrument" tabIndex={0}>
-          {art}
+          {photo ? (
+            <img
+              className="mono-photo-zoom"
+              loading="lazy"
+              src={photo.src}
+              alt={instrumentLabel}
+              width={2160}
+              height={1215}
+            />
+          ) : (
+            art
+          )}
         </div>
       </dialog>
     </>
@@ -91,6 +130,7 @@ function Instrument({
 export function MonoMagazineHero({
   product,
   instrumentLabel,
+  photo,
   title,
   subtitle,
   children,
@@ -100,7 +140,7 @@ export function MonoMagazineHero({
 }: MonoMagazineHeroProps) {
   return (
     <div className="mono-edition">
-      <Instrument product={product} instrumentLabel={instrumentLabel} />
+      <Instrument photo={photo} product={product} instrumentLabel={instrumentLabel} />
       <MonoSpread announce>
         <div>
           {kicker != null && <div className="mono-folio">{kicker}</div>}
@@ -118,6 +158,7 @@ export function MonoMagazineHero({
 }
 
 export type MonoChapterProps = {
+  photo?: { alt: string; position: "left" | "right" } & MonoPhotoSource;
   id: string;
   label: string;
   title: ReactNode;
@@ -131,6 +172,7 @@ export function MonoChapter({
   label,
   title,
   lead,
+  photo,
   tone = "paper",
   children,
 }: MonoChapterProps) {
@@ -138,10 +180,20 @@ export function MonoChapter({
     <section className="mono-chapter" id={id} data-tone={tone}>
       <div className="mono-edition">
         <div className="mono-folio">{label}</div>
-        <MonoSpread>
-          <h2>{title}</h2>
-          <div>{lead}</div>
-        </MonoSpread>
+        {photo ? (
+          <div className="mono-photo-intro" data-position={photo.position}>
+            <div>
+              <h2>{title}</h2>
+              {lead}
+            </div>
+            <MonoPhotograph src={photo.src} small={photo.small} alt={photo.alt} placement="side" />
+          </div>
+        ) : (
+          <MonoSpread>
+            <h2>{title}</h2>
+            <div>{lead}</div>
+          </MonoSpread>
+        )}
         {children}
       </div>
     </section>

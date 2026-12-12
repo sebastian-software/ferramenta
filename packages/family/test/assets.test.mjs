@@ -27,10 +27,12 @@ test("the package exports the registry, the root entry, Monografie and its Ardo 
     "./monografie-docs.css",
     "./monografie.css",
     "./package.json",
+    "./photography/*",
+    "./photography/prompt.md",
     "./registry",
   ]);
   assert.equal(manifest.exports["./registry"].default, "./dist/family.js");
-  for (const directory of ["dist", "styles", "icons", "ferra", "markdown"]) {
+  for (const directory of ["dist", "styles", "icons", "ferra", "markdown", "photography"]) {
     assert.ok(manifest.files.includes(directory), `the package does not ship ${directory}/`);
   }
   // The applications' own logos, which Monografie and the engine sites show on light cards.
@@ -132,5 +134,33 @@ test("the workshop's logos ship unchanged", async () => {
     const original = await readFile(new URL(`../../../app/assets/logos/${name}`, import.meta.url));
     const shipped = await readFile(new URL(`../ferra/brands/${name}`, import.meta.url));
     assert.deepEqual(shipped, original, name);
+  }
+});
+
+test("each workshop image has both sizes and a traceable master", async () => {
+  const root = new URL("../photography/ferroni/", import.meta.url);
+  for (const shot of ["opening", "capture", "velocity", "scanner", "limit"]) {
+    for (const width of [960, 2160]) {
+      const name = `${shot}-${String(width)}.webp`;
+      const meta = JSON.parse(await readFile(new URL(`${name}.json`, root), "utf8"));
+      assert.equal(meta.width, width);
+      assert.equal(
+        createHash("sha256")
+          .update(await readFile(new URL(name, root)))
+          .digest("hex"),
+        meta.sha256,
+      );
+      const original = new URL(`../../../${meta.master}`, import.meta.url);
+      const request = JSON.parse(await readFile(new URL(`${original.href}.json`), "utf8"));
+      assert.equal(
+        createHash("sha256")
+          .update(await readFile(original))
+          .digest("hex"),
+        meta.sourceSha256,
+      );
+      assert.equal(request.sha256, meta.sourceSha256);
+      assert.ok(request.prompt.length > 0);
+      for (const ref of request.references) await access(new URL(ref, original));
+    }
   }
 });

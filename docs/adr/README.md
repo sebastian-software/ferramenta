@@ -22,6 +22,7 @@ in [DESIGN.md](../../DESIGN.md), [PRODUCT.md](../../PRODUCT.md), and the code.
 | [0011](0011-shared-native-npm-tooling.md)                          | Native npm tooling shared through Ferramenta; independent engine releases | accepted                                                 |
 | [0012](0012-monografie-engine-pages.md)                            | Monografie, the one page system; the earlier entries removed              | accepted, amended 2026-11-07                             |
 | [0013](0013-magazine-components.md)                                | Magazine components for Monografie                                        | accepted for the family homepage and kit                 |
+| [0014](0014-workshop-photography.md)                               | Workshop photography in Monografie                                        | accepted                                                 |
 
 **Who is in the family.** Two tiers: the engines, and the applications the
 workshop also makes — products built on those engines, and selected standalone

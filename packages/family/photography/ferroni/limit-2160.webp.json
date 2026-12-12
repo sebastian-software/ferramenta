@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferroni/story-d-limit.png",
+  "sourceSha256": "46a1fbfad290a3aef4156728553b5af0616a300d945a29dd141b7cf3bdc08a90",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "0af93e3d4594ff00e8472756d45da232357189231ad419b04261456229b67f07",
+  "encoder": "cwebp -m 6 -q 87"
+}

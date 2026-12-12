@@ -1,0 +1,21 @@
+# The Ferramenta workshop
+
+Use one approved reference throughout a product story. Fill in the brackets from the registry, the product's guide and a tested example. Send the reference, the completed brief and one camera direction per image. Keep the unmodified model output and the exact prompt together.
+
+## Core prompt
+
+Photograph the same physical instrument in the reference for an editorial story about [product]. The following information is for the photographer. Keep it out of the picture.
+
+[Explain in plain words what the Rust engine does, who uses it and which behavior must be visible. Describe the real input, the operation and the observable result. Map each to a physical part of the instrument. Include an exact tested example.]
+
+Keep [silhouette, joints, optics, controls and material path] consistent with the reference. Echo Rust in the red iron oxide on a fixed cast steel surface. Preserve the clean, bright metal on moving contact surfaces. A small vermilion enamel detail marks the active part. Place it on a dark, worn steel bench. Hard slanting warm window light from the upper right, deep neutral shadows with readable detail, cool reflected highlights. Tactile editorial photography. Keep the materials functional. No decorative machinery, steampunk styling, overlays, branding or captions. One continuous photograph.
+
+[Give one chapter a single observable action. Specify viewpoint, focus, motion, crop and the exact marks on the material. Show a person's hand only when it has a specific control to operate.]
+
+## Shot sequence
+
+Open with the whole working instrument. Move close enough to read one example. Change the viewing axis for speed. Isolate the part that makes a decision. Show an operator setting a limit. Leave room between images for working demos and evidence.
+
+## Ferroni
+
+The machine reads a strip of already printed text. The optical arch finds a pattern. The orange pointer marks the matching spans. Keep input visible before the arch. Check the three groups in `Date: 2026-09-26`, the first token `const` and the operator's contact with the stop. Use the approved D arch as the sole visual reference. The exact generation requests live beside the originals in `design/ferra/photography/ferroni/`.

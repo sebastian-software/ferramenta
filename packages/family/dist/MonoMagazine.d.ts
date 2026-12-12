@@ -16,7 +16,17 @@ export declare function MonoDisclosure({ summary, children }: {
     summary: ReactNode;
     children: ReactNode;
 }): import("react").JSX.Element;
+export type MonoPhotoSource = {
+    src: string;
+    small: string;
+};
+export type MonoPhotographProps = {
+    alt: string;
+    placement?: "opening" | "side" | "wide";
+} & MonoPhotoSource;
+export declare function MonoPhotograph({ src, small, alt, placement }: MonoPhotographProps): import("react").JSX.Element;
 export type MonoMagazineHeroProps = {
+    photo?: MonoPhotoSource;
     product: Identity;
     instrumentLabel: string;
     title: string;
@@ -26,8 +36,12 @@ export type MonoMagazineHeroProps = {
     picker?: ReactNode;
     actions?: ReactNode;
 };
-export declare function MonoMagazineHero({ product, instrumentLabel, title, subtitle, children, actions, kicker, picker, }: MonoMagazineHeroProps): import("react").JSX.Element;
+export declare function MonoMagazineHero({ product, instrumentLabel, photo, title, subtitle, children, actions, kicker, picker, }: MonoMagazineHeroProps): import("react").JSX.Element;
 export type MonoChapterProps = {
+    photo?: {
+        alt: string;
+        position: "left" | "right";
+    } & MonoPhotoSource;
     id: string;
     label: string;
     title: ReactNode;
@@ -35,7 +49,7 @@ export type MonoChapterProps = {
     tone?: "graphite" | "paper" | "sheet";
     children: ReactNode;
 };
-export declare function MonoChapter({ id, label, title, lead, tone, children, }: MonoChapterProps): import("react").JSX.Element;
+export declare function MonoChapter({ id, label, title, lead, photo, tone, children, }: MonoChapterProps): import("react").JSX.Element;
 export type MonoProductIconProps = {
     product: Identity;
     size?: number;
