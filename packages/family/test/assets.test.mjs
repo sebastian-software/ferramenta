@@ -138,29 +138,34 @@ test("the workshop's logos ship unchanged", async () => {
 });
 
 test("each workshop image has both sizes and a traceable master", async () => {
-  const root = new URL("../photography/ferroni/", import.meta.url);
-  for (const shot of ["opening", "capture", "velocity", "scanner", "limit"]) {
-    for (const width of [960, 2160]) {
-      const name = `${shot}-${String(width)}.webp`;
-      const meta = JSON.parse(await readFile(new URL(`${name}.json`, root), "utf8"));
-      assert.equal(meta.width, width);
-      assert.equal(
-        createHash("sha256")
-          .update(await readFile(new URL(name, root)))
-          .digest("hex"),
-        meta.sha256,
-      );
-      const original = new URL(`../../../${meta.master}`, import.meta.url);
-      const request = JSON.parse(await readFile(new URL(`${original.href}.json`), "utf8"));
-      assert.equal(
-        createHash("sha256")
-          .update(await readFile(original))
-          .digest("hex"),
-        meta.sourceSha256,
-      );
-      assert.equal(request.sha256, meta.sourceSha256);
-      assert.ok(request.prompt.length > 0);
-      for (const ref of request.references) await access(new URL(ref, original));
+  for (const [product, shots] of Object.entries({
+    ferroni: ["opening", "capture", "velocity", "scanner", "limit"],
+    ferromark: ["opening"],
+  })) {
+    const root = new URL(`../photography/${product}/`, import.meta.url);
+    for (const shot of shots) {
+      for (const width of [960, 2160]) {
+        const name = `${shot}-${String(width)}.webp`;
+        const meta = JSON.parse(await readFile(new URL(`${name}.json`, root), "utf8"));
+        assert.equal(meta.width, width);
+        assert.equal(
+          createHash("sha256")
+            .update(await readFile(new URL(name, root)))
+            .digest("hex"),
+          meta.sha256,
+        );
+        const original = new URL(`../../../${meta.master}`, import.meta.url);
+        const request = JSON.parse(await readFile(new URL(`${original.href}.json`), "utf8"));
+        assert.equal(
+          createHash("sha256")
+            .update(await readFile(original))
+            .digest("hex"),
+          meta.sourceSha256,
+        );
+        assert.equal(request.sha256, meta.sourceSha256);
+        assert.ok(request.prompt.length > 0);
+        await Promise.all(request.references.map((ref) => access(new URL(ref, original))));
+      }
     }
   }
 });
