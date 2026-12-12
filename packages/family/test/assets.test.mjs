@@ -36,10 +36,12 @@ test("the package exports the registry, the root entry, Monografie and its Ardo 
   // The applications' own logos, which Monografie and the engine sites show on light cards.
   const icons = await readdir(new URL("../icons/", import.meta.url));
   assert.deepEqual(icons.toSorted(), ["ardo.svg", "dalo.svg", "palamedes.svg"]);
-  for (const stylesheet of await readdir(new URL("../styles/", import.meta.url))) {
-    const css = await readFile(new URL(`../styles/${stylesheet}`, import.meta.url), "utf8");
-    for (const [, file] of css.matchAll(/url\("\.\.\/(?<file>[^"]+)"\)/gu))
-      await access(new URL(`../${file}`, import.meta.url));
+  const styles = new URL("../styles/", import.meta.url);
+  for (const stylesheet of await readdir(styles)) {
+    if (!stylesheet.endsWith(".css")) continue;
+    const css = await readFile(new URL(stylesheet, styles), "utf8");
+    for (const [, file] of css.matchAll(/url\("(\.\.?\/[^"]+)"\)/gu))
+      await access(new URL(file, styles));
   }
 });
 

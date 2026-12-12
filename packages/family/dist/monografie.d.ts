@@ -15,7 +15,9 @@ export { MonoFooter, type MonoFooterProps, MonoHeader, type MonoHeaderProps, Mon
 export { MonoCode, MonoCodePair, type MonoCodeProps, MonoDiagram, MonoRenderedCode, type MonoRenderedCodeProps, } from "./MonoDocsCode.js";
 export { MonoArticle, type MonoArticleProps, type MonoBar, MonoBars, type MonoBarsProps, MonoChoices, MonoColumns, MonoExample, MonoFeatureGrid, MonoMeasured, MonoMedia, MonoSelect, MonoSteps, MonoTabs, MonoToggle, } from "./MonoDocsParts.js";
 export { MonoApplications, MonoEngineCatalog, type MonoEngineCatalogProps, MonoWorkshop, } from "./MonoFamily.js";
+export { MonoChapter, type MonoChapterProps, MonoExampleSwitch, type MonoExampleSwitchProps, MonoMagazine, MonoMagazineHero, type MonoMagazineHeroProps, MonoProductIcon, type MonoProductIconProps, MonoToolPicker, type MonoToolPickerProps, } from "./MonoMagazine.js";
 export { MonoAction, type MonoActionProps, MonoClosing, type MonoClosingProps, MonoColophon, MonoEngraving, type MonoFact, MonoInfoIcon, MonoLeadIn, type MonoNoteProps, MonoOpening, type MonoOpeningProps, MonoPassage, type MonoPassageProps, MonoSection, type MonoSectionProps, } from "./MonoParts.js";
 export { MonoBenchmarkTable, MonoComparisonTable, MonoGuideNavigation, MonoReadingLayout, type MonoReadingLayoutProps, MonoReadingTable, MonoSectionRail, type MonoSectionRailProps, MonoTable, type MonoTableProps, MonoTableViewport, } from "./MonoReading.js";
+export { MonoFamilyShowcase } from "./MonoShowcase.js";
 export { MonoCaption, MonoCard, type MonoCardProps, MonoCards, type MonoCardsProps, MonoCredit, MonoFacing, type MonoProof, MonoProofs, MonoSheet, type MonoSheetProps, type MonoTerm, MonoTerms, type MonoTermsProps, MonoVerdict, MonoWide, } from "./MonoSpecimens.js";
 export { RegistryFacts, type RegistryFactsProps, useToolFacts } from "./RegistryFacts.js";

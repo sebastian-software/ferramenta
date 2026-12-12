@@ -210,3 +210,23 @@ documentation page in an engine site's shell.
 - **Don't** put a theme toggle on a page.
 - **Don't** use a real member's figures or a real contender's name in a kit specimen.
 - **Don't** invent stars, counts, testimonials or press.
+
+## Magazine components
+
+The [component gallery](app/routes/kit/components.mdx) shows the opt-in homepage layout
+from [ADR 0013](docs/adr/0013-magazine-components.md). Import the components
+from `ferramenta-family/monografie` and load `ferramenta-family/monografie.css`
+in the shell. In MDX, `export default MonoMagazine` wraps the whole story
+inside the site's existing `MonoPage`.
+
+Use one `MonoMagazineHero` followed by `MonoChapter` sections. Give each
+chapter a stable anchor, a short label and one idea. Use `MonoExampleSwitch`
+for related examples. A `MonoToolPicker` leaves selection state with its
+parent so it can update a preview or a catalog. Include a text label with
+each decorative `MonoProductIcon`. Rebuild both SVG sizes with
+`node design/ferra/build-product-icons.mjs` after editing the drawings.
+
+The family homepage uses `MonoFamilyShowcase` for the opening. It places
+the selected instrument above the title. Pair it with `MonoEngineCatalog`
+in `collapsible` mode to keep the catalog compact and retain direct links
+to each engine. Default catalogs on other sites keep the instrument plates.

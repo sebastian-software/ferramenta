@@ -15,6 +15,7 @@
  * panels (search, the mobile menu) can read them (monografie-ardo.css).
  */
 @import url("./ferra-assets.css");
+@import url("./monografie-magazine.css");
 
 @font-face {
   font-family: "Source Serif 4 Subhead";
@@ -35,6 +36,10 @@
 .mono-header,
 .mono-footer,
 .mono-ardo {
+  --mono-enamel: #dc5726;
+  --mono-enamel-light: #ffbb65;
+  --mono-enamel-dark: #b73613;
+  --mono-enamel-fill: color-mix(in srgb, var(--mono-enamel) 70%, var(--mono-enamel-light));
   --mono-paper: #f6f5f2;
   --mono-sheet: #fcfbf9;
   --mono-ink: #26231f;

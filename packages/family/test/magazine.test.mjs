@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+import { productArt } from "../../../design/ferra/product-art.mjs";
+import {
+  IDENTITIES,
+  MonoExampleSwitch,
+  MonoMagazineHero,
+  MonoProductIcon,
+} from "../dist/monografie.js";
+import { assertInOrder, render } from "./helpers.mjs";
+
+test("the magazine opens with an instrument before the title and pitch", () => {
+  const html = render(MonoMagazineHero, {
+    product: IDENTITIES[0],
+    instrumentLabel: "Sample instrument",
+    title: "Sample",
+    subtitle: "Units",
+    children: "Convert a distance.",
+  });
+  assertInOrder(
+    html,
+    [
+      'aria-haspopup="dialog"',
+      'class="ferra-instrument"',
+      "<h1>Sample</h1>",
+      "Units",
+      "Convert a distance.",
+    ],
+    "opening spread",
+  );
+});
+
+test("each product ships the two drawings used on either side of 48 px", async () => {
+  const css = await readFile(new URL("../styles/product-icons.css", import.meta.url), "utf8");
+  for (const product of IDENTITIES) {
+    for (const [size, art] of [
+      [47, 32],
+      [48, 128],
+    ]) {
+      const file = `marks/${product}-${art}.svg`;
+      const selector = `data-product="${product}" data-art="${art}"`;
+      assert.ok(render(MonoProductIcon, { product, size }).includes(selector));
+      assert.ok(css.includes(`[${selector.replace(" ", "][")}]`));
+      assert.ok(css.includes(file));
+      const svg = await readFile(new URL(`../styles/${file}`, import.meta.url), "utf8");
+      assert.equal(svg.trim(), productArt(product, art));
+    }
+  }
+});
+
+test("example switch renders its first result before hydration", () => {
+  const props = { label: "Choose a unit", examples: [] };
+  assert.equal(render(MonoExampleSwitch, props), "");
+  const html = render(MonoExampleSwitch, {
+    ...props,
+    examples: [
+      { label: "Feet", value: "ft", content: "5,280 feet" },
+      { label: "Meters", value: "m", content: "1,609.344 meters" },
+    ],
+  });
+  assert.match(html, /5,280 feet/);
+  assert.doesNotMatch(html, /1,609/);
+});

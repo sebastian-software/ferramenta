@@ -1,0 +1,28 @@
+import { jsxs as _jsxs, jsx as _jsx, Fragment as _Fragment } from "react/jsx-runtime";
+import { useState } from "react";
+import { displayName, familyTiers, toolHref, WORKSHOP } from "./family.js";
+import { hasIdentity } from "./identity.js";
+import { MonoMagazineHero, MonoToolPicker } from "./MonoMagazine.js";
+import { MonoAction } from "./MonoParts.js";
+export const catalog = [...familyTiers().engines].sort((a, b) => (a.editorial?.order ?? 99) - (b.editorial?.order ?? 99));
+export function identity(tool) {
+    if (!hasIdentity(tool.name))
+        throw new Error(`Missing identity: ${tool.name}`);
+    return tool.name;
+}
+export function Destinations({ tool, href }) {
+    return (_jsxs(_Fragment, { children: [_jsxs(MonoAction, { primary: true, href: href, children: ["Explore ", displayName(tool), " \u2197"] }), href !== tool.repo && _jsx("a", { href: tool.repo, children: "GitHub \u2197" })] }));
+}
+export function MonoFamilyShowcase() {
+    const [product, select] = useState("ferramenta");
+    const tool = catalog.find((item) => item.name === product);
+    const title = displayName(product);
+    return (_jsx(MonoMagazineHero, { product: product, instrumentLabel: tool
+            ? `${title} instrument for ${tool.job}`
+            : "Ferramenta’s precision register with independent tools on one rail", kicker: tool ? `${tool.what} · ${tool.status}` : `Open source by ${WORKSHOP.name}`, title: title, subtitle: tool?.editorial?.subtitle ?? "Independent Rust engines for developer tools.", actions: tool ? (_jsx(Destinations, { tool: tool, href: toolHref(tool) })) : (_jsxs(_Fragment, { children: [_jsxs(MonoAction, { primary: true, href: "#engines", children: ["Explore ", catalog.length, " engines"] }), _jsx("a", { href: "#approach", children: "Our approach \u2193" })] })), picker: _jsx(MonoToolPicker, { label: "Preview a tool", products: ["ferramenta", ...catalog.map((item) => identity(item))], value: product, onChange: (next, pointer) => {
+                select(next);
+                if (pointer)
+                    globalThis.scrollTo({ top: 0, behavior: "instant" });
+            } }), children: tool?.does ??
+            "Building an editor, a documentation site or a translation tool? Choose the engine for the job. Each has its own releases, tests and documentation." }));
+}
