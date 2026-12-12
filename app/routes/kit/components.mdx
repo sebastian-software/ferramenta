@@ -9,6 +9,7 @@ llms: false
 import {
   MonoMagazine,
   MonoCoverage,
+  MonoFeatureMatrix,
   MonoDisclosure,
   MonoInstall,
   MonoDemo,
@@ -119,6 +120,39 @@ export default MonoMagazine;
   lead="Switch the task and open the table. Both views use the same rows. On a product site, include the measurement conditions and link to the source."
 >
   <SpeedChart />
+  <MonoDisclosure summary="Compare features with MonoFeatureMatrix">
+    <MonoFeatureMatrix
+      caption="Fictional conversion features"
+      exampleLabel="Conversion"
+      columns={[
+        { key: "sample", label: SAMPLE.title, own: true },
+        { key: "other", label: "Library A" },
+      ]}
+      rows={[
+        {
+          id: "metric",
+          label: "Metric units",
+          example: "2 km → 2,000 m",
+          support: { sample: true, other: true },
+        },
+        {
+          id: "fractions",
+          label: "Fractions",
+          example: "½ kg → 500 g",
+          support: { sample: true, other: false },
+        },
+        {
+          id: "negative",
+          label: "Negative values",
+          example: "−1 m → −100 cm",
+          support: { sample: true },
+        },
+      ]}
+    />
+
+    Supply one boolean per check. Omit a key to show an untested case.
+
+  </MonoDisclosure>
   <MonoDisclosure summary="Compare test coverage with MonoCoverage">
     <MonoCoverage
       caption="Fictional unit conversion tests"

@@ -67,6 +67,7 @@ export {
   type MonoEngineCatalogProps,
   MonoWorkshop,
 } from "./MonoFamily.js";
+export { MonoFeatureMatrix, type MonoFeatureMatrixProps } from "./MonoFeatureMatrix.js";
 export {
   MonoActions,
   MonoChapter,
@@ -112,6 +113,7 @@ export {
   MonoProductPage,
   type MonoProductPageProps,
 } from "./MonoProduct.js";
+
 export {
   MonoBenchmarkTable,
   MonoComparisonTable,
@@ -125,7 +127,6 @@ export {
   type MonoTableProps,
   MonoTableViewport,
 } from "./MonoReading.js";
-
 export { MonoFamilyShowcase } from "./MonoShowcase.js";
 export {
   MonoCaption,

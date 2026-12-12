@@ -10,6 +10,7 @@ import {
   MonoCoverage,
   MonoDemo,
   MonoExampleSwitch,
+  MonoFeatureMatrix,
   MonoInstall,
   MonoMagazineHero,
   MonoProductIcon,
@@ -127,4 +128,16 @@ test("filtered applications only include direct users", () => {
   assert.match(html, /data-brand="ardo"/);
   assert.match(html, /data-brand="palamedes"/);
   assert.doesNotMatch(html, /data-brand="dalo"/);
+});
+
+test("the feature matrix distinguishes failed checks from missing results", () => {
+  const html = render(MonoFeatureMatrix, {
+    caption: "Features",
+    exampleLabel: "Case",
+    columns: ["one", "two", "three"].map((key) => ({ key, label: key })),
+    rows: [
+      { id: "sample", label: "Precision", example: "0.5", support: { one: true, two: false } },
+    ],
+  });
+  assertInOrder(html, ["Precision", "0.5", "Yes", "No", "Untested"]);
 });
