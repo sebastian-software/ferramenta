@@ -489,3 +489,75 @@
     display: none;
   }
 }
+
+.mono .mono-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 16px/1.5 var(--mono-sans);
+}
+.mono .mono-matrix :is(th, td) {
+  text-align: left;
+  vertical-align: top;
+  padding: 18px 10px 18px 0;
+  border-bottom: 1px solid var(--mono-hair);
+}
+.mono .mono-matrix thead th {
+  vertical-align: bottom;
+  border-color: var(--mono-ink);
+}
+.mono .mono-matrix small {
+  display: block;
+  font-weight: 400;
+  color: var(--mono-ink-2);
+}
+.mono .mono-matrix [data-own="true"] {
+  color: var(--mono-enamel-dark);
+  font-weight: 600;
+}
+.mono .mono-support span {
+  display: none;
+}
+.mono .mono-support[data-yes]::before {
+  content: "";
+  display: inline-block;
+  margin-right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+.mono .mono-support[data-yes="true"]::before {
+  background: currentColor;
+}
+@media (max-width: 1000px) {
+  .mono .mono-matrix thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .mono .mono-matrix,
+  .mono .mono-matrix tbody {
+    display: block;
+  }
+  .mono .mono-matrix tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    padding-block: 20px;
+    border-bottom: 1px solid var(--mono-hair);
+  }
+  .mono .mono-matrix tbody :is(th, td) {
+    padding: 0;
+    border: none;
+    width: 100%;
+  }
+  .mono .mono-matrix tbody td.mono-support {
+    width: auto;
+    font-size: 14px;
+  }
+  .mono .mono-support span {
+    display: inline;
+  }
+}
