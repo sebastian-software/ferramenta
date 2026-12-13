@@ -206,15 +206,27 @@ async function reviewCatalog(page, origin) {
     `Array.from(document.querySelectorAll('.mono-catalog-entry'), item => item.id)`,
   );
   expect(products.length > 0, "Empty catalog");
+  const previews = new Set([
+    await page.evaluate("document.querySelector('.mono-enlarge img').src"),
+  ]);
   for (const product of products) {
     const id = JSON.stringify(product);
     await page.evaluate(
       `document.querySelector('.mono-tool-picker [data-product="' + ${id} + '"]').closest('button').click()`,
     );
-    const selected = await page.evaluate(
-      `document.querySelector('.mono-enlarge .ferra-instrument').dataset.product`,
+    const preview = await page.evaluate(`(async () => {
+      const button = document.querySelector('.mono-enlarge');
+      const image = button.querySelector('img');
+      await image.decode();
+      return {product: button.dataset.product, src: image.src, alt: image.alt,
+        zoom: document.querySelector('.mono-photo-zoom').src};
+    })()`);
+    expect(
+      preview.product === product && preview.alt && preview.src === preview.zoom,
+      `Missing preview or zoom for ${product}`,
     );
-    expect(selected === product, `Missing preview for ${product}`);
+    expect(!previews.has(preview.src), `Duplicate photograph for ${product}`);
+    previews.add(preview.src);
     const entry = await page.evaluate(`(() => {
       const row = document.getElementById(${id});
       row.querySelector('summary').click();

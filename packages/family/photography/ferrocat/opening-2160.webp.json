@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrocat/story-family-opening.png",
+  "sourceSha256": "48803b61d12ff37109adde2408bc21c21913c23e24011ecb0b1dead201d9c077",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "1a28df1f999c4d47f766d57b01fdac600a17f2495f86c5fd4c451fe64385c081",
+  "encoder": "cwebp -m 6 -q 87"
+}

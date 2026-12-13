@@ -445,7 +445,7 @@
   position: relative;
   z-index: 1;
 }
-.mono-plate::after {
+.mono-plate:has(.ferra-instrument)::after {
   content: "";
   position: absolute;
   left: 8%;

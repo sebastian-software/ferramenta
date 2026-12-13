@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrugo/story-family-opening.png",
+  "sourceSha256": "7b00a5c69a8ac8adec3bbfd1f3ad00d9cd8424436b0c7d3cae75253614dce103",
+  "width": 960,
+  "height": 540,
+  "sha256": "8a6bef04971de89ed70e94425ceb6124e3f873e2ee764d6df24c7966727c6872",
+  "encoder": "cwebp -m 6 -q 87"
+}

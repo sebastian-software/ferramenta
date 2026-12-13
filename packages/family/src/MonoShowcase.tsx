@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { displayName, familyTiers, type FamilyTool, toolHref, WORKSHOP } from "./family.js";
 import { hasIdentity, type Identity } from "./identity.js";
-import { MonoMagazineHero, MonoToolPicker } from "./MonoMagazine.js";
+import { MonoMagazineHero, type MonoPhotoSource, MonoToolPicker } from "./MonoMagazine.js";
 import { MonoAction } from "./MonoParts.js";
 
 export const catalog = [...familyTiers().engines].sort(
@@ -25,18 +25,26 @@ export function Destinations({ tool, href }: { tool: FamilyTool; href: string })
   );
 }
 
-export function MonoFamilyShowcase() {
+type Portrait = { alt: string } & MonoPhotoSource;
+
+function instrumentLabel(photo: Portrait | undefined, tool: FamilyTool | undefined) {
+  if (photo) return photo.alt;
+  return tool
+    ? `${displayName(tool)} instrument for ${tool.job}`
+    : "Ferramenta’s precision register with independent tools on one rail";
+}
+
+/** Keep raster imports in the bundler entry so Node consumers can still load Monografie. */
+export function MonoFamilyShowcase({ photos }: { photos?: Partial<Record<Identity, Portrait>> }) {
   const [product, select] = useState<Identity>("ferramenta");
   const tool = catalog.find((item) => item.name === product);
   const title = displayName(product);
+  const photo = photos?.[product];
   return (
     <MonoMagazineHero
       product={product}
-      instrumentLabel={
-        tool
-          ? `${title} instrument for ${tool.job}`
-          : "Ferramenta’s precision register with independent tools on one rail"
-      }
+      photo={photo}
+      instrumentLabel={instrumentLabel(photo, tool)}
       kicker={tool ? `${tool.what} · ${tool.status}` : `Open source by ${WORKSHOP.name}`}
       title={title}
       subtitle={tool?.editorial?.subtitle ?? "Independent Rust engines for developer tools."}

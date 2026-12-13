@@ -46,6 +46,8 @@ const REQUIRED_FILES = [
   "styles/ferra-assets.css",
   "ferra/manifest.json",
   "photography/prompt.md",
+  "dist/photography/family.js",
+  "photography/ferramenta/opening-960.webp",
   "photography/ferromark/opening-960.webp",
   "dist/photography/ferromark.js",
   "photography/ferroni/opening-960.webp",

@@ -10,6 +10,7 @@ import {
   MonoCoverage,
   MonoDemo,
   MonoExampleSwitch,
+  MonoFamilyShowcase,
   MonoFeatureMatrix,
   MonoInstall,
   MonoMagazineHero,
@@ -37,6 +38,18 @@ test("the magazine opens with an instrument before the title and pitch", () => {
     ],
     "opening spread",
   );
+});
+
+test("the family showcase renders just the selected photograph and its zoom", () => {
+  const html = render(MonoFamilyShowcase, {
+    photos: {
+      ferramenta: { src: "case-large.webp", small: "case-small.webp", alt: "Tool case" },
+      ferroni: { src: "reader-large.webp", small: "reader-small.webp", alt: "Reader" },
+    },
+  });
+  assert.match(html, /case-small.webp 960w, case-large.webp 2160w/u);
+  assert.match(html, /alt="Tool case"/u);
+  assert.doesNotMatch(html, /reader-large|reader-small|ferra-instrument/u);
 });
 
 test("each product ships the two drawings used on either side of 48 px", async () => {

@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrisma/story-family-opening.png",
+  "sourceSha256": "1831465efb1cc9b2850716375576a73d84a6c194d7b80b7a81b98f26daf3b313",
+  "width": 960,
+  "height": 540,
+  "sha256": "e6f901f6fe24aa5fd9453e6bf34d0bfe4d884fb6455003954d074cbb53b05001",
+  "encoder": "cwebp -m 6 -q 87"
+}

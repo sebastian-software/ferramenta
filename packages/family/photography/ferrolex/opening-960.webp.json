@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrolex/story-family-opening.png",
+  "sourceSha256": "90d0a8c5a231743363d1f4b0596ead762d6c690a990de98d4cb9e39d8beaba04",
+  "width": 960,
+  "height": 540,
+  "sha256": "0c2d7d3016a0b45d14f872d720bcc30f6b98df8d208e0eb7e5d0f9cac389c27c",
+  "encoder": "cwebp -m 6 -q 87"
+}

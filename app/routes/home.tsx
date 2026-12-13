@@ -17,6 +17,7 @@ import {
   MonoWorkshop,
   RegistryFacts,
 } from "ferramenta-family/monografie";
+import { portraits } from "ferramenta-family/photography/family";
 import { displayName, familyTiers, toolHref, WORKSHOP } from "ferramenta-family/registry";
 
 import registryStats from "../data/registry-stats.json";
@@ -139,7 +140,7 @@ export default function HomePage() {
   return (
     <RegistryFacts snapshot={registryStats.tools} snapshotGeneratedAt={registryStats.generatedAt}>
       <MonoMagazine>
-        <MonoFamilyShowcase />
+        <MonoFamilyShowcase photos={portraits} />
         <Approach />
         <MonoChapter
           id="engines"

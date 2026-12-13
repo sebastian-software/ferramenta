@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferramenta/story-family-opening.png",
+  "sourceSha256": "4e9729d9c1d2f230ef98b9923b6a151ffef9c956cd12b08cc4f2fffa62ee2939",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "9b1caf725cf6c5e2fa12657af215e34175a3750087089afa97cb39be64578a1e",
+  "encoder": "cwebp -m 6 -q 87"
+}
