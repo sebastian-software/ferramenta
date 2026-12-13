@@ -219,7 +219,7 @@ export function MonoProductPage({ hero, guide, install, children, links }: MonoP
             <MonoAction primary href={hasCommands ? "#install" : guide}>
               Get started
             </MonoAction>
-            {hasCommands && <a href={guide}>Read the guide →</a>}
+            {hasCommands && <a href={guide}>Read the guide&nbsp;→</a>}
           </>
         }
       >
@@ -229,7 +229,7 @@ export function MonoProductPage({ hero, guide, install, children, links }: MonoP
       {hasCommands && (
         <MonoChapter {...closing} id="install" label={label}>
           <MonoInstall commands={commands} />
-          {links ?? <a href={guide}>Read the guide →</a>}
+          {links ?? <a href={guide}>Read the guide&nbsp;→</a>}
         </MonoChapter>
       )}
     </MonoMagazine>

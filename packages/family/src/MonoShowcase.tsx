@@ -18,9 +18,9 @@ export function Destinations({ tool, href }: { tool: FamilyTool; href: string })
   return (
     <>
       <MonoAction primary href={href}>
-        Explore {displayName(tool)} ↗
+        Explore {displayName(tool)}&nbsp;↗
       </MonoAction>
-      {href !== tool.repo && <a href={tool.repo}>GitHub ↗</a>}
+      {href !== tool.repo && <a href={tool.repo}>GitHub&nbsp;↗</a>}
     </>
   );
 }
@@ -56,7 +56,7 @@ export function MonoFamilyShowcase({ photos }: { photos?: Partial<Record<Identit
             <MonoAction primary href="#engines">
               Explore {catalog.length} engines
             </MonoAction>
-            <a href="#approach">Our approach ↓</a>
+            <a href="#approach">Our approach&nbsp;↓</a>
           </>
         )
       }

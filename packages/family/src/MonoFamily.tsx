@@ -184,7 +184,7 @@ function CatalogEntry({ tool, href }: { tool: FamilyTool; href: string }) {
             <div key={note.title}>
               <h3>{note.title}</h3>
               <p>
-                {note.body} <a href={note.href}>Source ↗</a>
+                {note.body} <a href={note.href}>Source&nbsp;↗</a>
               </p>
             </div>
           ))}
