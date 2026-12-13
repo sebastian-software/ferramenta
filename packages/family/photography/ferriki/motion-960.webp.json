@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferriki/story-ink-motion.png",
+  "sourceSha256": "471a602c442970c5db05bef996af505541ce0c31ad74efe631cd205b766f6cf7",
+  "width": 960,
+  "height": 540,
+  "sha256": "59b1c7a8fc1311ed6d632928dfadea46c893acc734516dd461d95e5e5703b14b",
+  "encoder": "cwebp -m 6 -q 87"
+}

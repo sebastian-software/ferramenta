@@ -359,14 +359,24 @@
   white-space: pre-wrap;
   margin: 0;
 }
-.mono :is(.mono-demo, .mono-install, .mono-benchmark) .mono-seg {
+.mono :is(.mono-demo, .mono-compare, .mono-install, .mono-benchmark) .mono-seg {
   max-width: 100%;
   flex-wrap: wrap;
 }
-.mono :is(.mono-demo, .mono-install, .mono-benchmark) .mono-seg button {
+.mono :is(.mono-demo, .mono-compare, .mono-install, .mono-benchmark) .mono-seg button {
   white-space: normal;
   overflow-wrap: anywhere;
   min-height: 40px;
+}
+.mono .mono-compare .mono-facing {
+  color: var(--mono-ink);
+  margin-top: 20px;
+}
+.mono .mono-compare .mono-facing:not([data-view="both"]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mono .mono-compare .mono-facing:not([data-view="both"])::before {
+  display: none;
 }
 .mono .mono-install {
   margin-block: 32px;

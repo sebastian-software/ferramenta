@@ -109,6 +109,8 @@ export {
 export {
   MonoBenchmark,
   type MonoBenchmarkProps,
+  MonoCompare,
+  type MonoCompareProps,
   MonoDemo,
   type MonoDemoProps,
   MonoInstall,

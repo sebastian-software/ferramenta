@@ -7,6 +7,7 @@ import {
   IDENTITIES,
   MonoApplications,
   MonoBenchmark,
+  MonoCompare,
   MonoCoverage,
   MonoDemo,
   MonoExampleSwitch,
@@ -68,6 +69,19 @@ test("each product ships the two drawings used on either side of 48 px", async (
       assert.equal(svg.trim(), productArt(product, art));
     }
   }
+});
+
+test("the comparison shows both specimens before hydration", () => {
+  const html = render(MonoCompare, {
+    label: "Preview",
+    before: { label: "Source", content: "one pound" },
+    after: { label: "Result", content: "453.6 g" },
+  });
+  assertInOrder(
+    html,
+    ['aria-label="Preview"', 'data-view="both"', "one pound", "453.6 g"],
+    "comparison",
+  );
 });
 
 test("example switch renders its first result before hydration", () => {

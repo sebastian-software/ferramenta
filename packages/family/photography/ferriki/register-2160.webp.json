@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferriki/story-ink-register.png",
+  "sourceSha256": "be69314549d75af0072bd7ee5bde3ef818c204911e3dc0a6c70dd322d8780031",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "f9ce5f2945e7802f4fbc70a8a8a9db5ca7f99c45658ab978140d91c46377412e",
+  "encoder": "cwebp -m 6 -q 87"
+}

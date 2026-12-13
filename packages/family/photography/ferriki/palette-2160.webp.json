@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferriki/story-ink-palette.png",
+  "sourceSha256": "f6d10ffb2c4ada13dbcc19e7279924bdd1d858e5f7a75b9034137f1b25730a82",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "e29c7b62cdc7bcacf1f8df8964f929a7c0ea1a8b6ba8d4870f4cd3126312b55b",
+  "encoder": "cwebp -m 6 -q 87"
+}

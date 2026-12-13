@@ -17,6 +17,18 @@ export type MonoDemoProps = {
 };
 /** Switch a source and its rendered result together. Input is always literal text. */
 export declare function MonoDemo({ label, inputLabel, outputLabel, examples, }: MonoDemoProps): import("react").JSX.Element | null;
+type ComparisonSide = {
+    label: string;
+    meta?: ReactNode;
+    content: ReactNode;
+};
+export type MonoCompareProps = {
+    label: string;
+    before: ComparisonSide;
+    after: ComparisonSide;
+};
+/** Keep both specimens available in static HTML. A single view gives long samples more room. */
+export declare function MonoCompare({ label, before, after }: MonoCompareProps): import("react").JSX.Element;
 export type MonoInstallProps = {
     label?: string;
     commands: ReadonlyArray<{
