@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrocat/story-cards-plural.png",
+  "sourceSha256": "2f1e4110376c16d3783826fc8205f278220d239c254ab953cd2ac239c4707c3a",
+  "width": 960,
+  "height": 540,
+  "sha256": "b3da64eb844189ebc1f138e5eb3ba066d09134ce2fc6d768175e3ddb771a4687",
+  "encoder": "cwebp -m 6 -q 87"
+}

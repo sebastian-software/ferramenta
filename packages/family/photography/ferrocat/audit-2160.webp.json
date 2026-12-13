@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrocat/story-cards-audit.png",
+  "sourceSha256": "b6a378bd735a8dd48cee834cd2d713a5741ba63871f8906bbd0e7594c6d9f350",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "4966d86515be78c7eac06caf9fdf28eb5373e4e6740f18193dda6adf27f54564",
+  "encoder": "cwebp -m 6 -q 87"
+}
