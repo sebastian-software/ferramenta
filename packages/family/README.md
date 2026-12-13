@@ -340,6 +340,9 @@ Releases run through release-please (`release-please-config.json` at the
 repository root, `release-type: node`, one product version) and
 `.github/workflows/publish.yml`, which publishes this package with npm Trusted
 Publishing (OIDC) and `--provenance`. No npm token is stored anywhere.
+Merging the release PR starts publication on the `ferramenta-v*` tag.
+The `npm-release` environment accepts those tags without a second approval.
+To retry, run `gh workflow run publish.yml --ref "$TAG"` with the exact release tag.
 
 The first versioned release was `ferramenta-family@1.2.0`. Every release uses
 the same release-please tag and GitHub Actions OIDC flow.
