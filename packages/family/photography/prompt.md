@@ -33,3 +33,9 @@ Use the open tool case for the family. Each compartment holds a separate instrum
 ## Ferriki
 
 Follow one three-color press from the first plain and highlighted proofs to a finished stack of documentation. Keep the petrol, vermilion and ochre rollers, cast iron frame and ivory paper from `design/ferra/photography/ferriki/story-family-opening.png`. Move close for the guide wheel and bearing. Show the palette on both light and dark stock, and use the printer’s loupe to inspect registration. The code specimens on the site supply the actual output.
+
+## Ferrigura
+
+Use the drafting board in `design/ferra/photography/ferrigura/story-family-opening.png`. A rubber stamp prints only the frame. Show its hollow rectangular face and a test impression. Letter each step by hand and connect the frames with ruled arrows. Trace every branch before accepting a shot. The error path runs from “Valid?” through “Show error” to “Fix input.”
+
+Move close to the stamp for a cache hit, the straightedge for alignment and the stencil for text measurement. Pair a cyanotype with its paper original for the two color schemes. Inspect the overlay under a magnifier for the comparison with Mermaid.

@@ -1,8 +1,8 @@
 {
-  "master": "design/ferra/photography/ferrigura/story-arm-check.png",
-  "sourceSha256": "8cbc6dff6a6b90f2f3b68f50ef747bff830d8c696069248c3eda3c015a7d6d63",
+  "master": "design/ferra/photography/ferrigura/story-board-check.png",
+  "sourceSha256": "fa0bef9f73bbf81801261f7f6e8a2fb4c26070b5bdfb8d87573a22cd8e5fb1ea",
   "width": 2160,
   "height": 1215,
-  "sha256": "611fd316a91dac064f4aca1446a896e4be47d6d98bbf861e9bcba566996c2801",
+  "sha256": "beb2ac56350569fcc2e1300fc393130a0861bc4093f348720d094b76097efd13",
   "encoder": "cwebp -m 6 -q 87"
 }

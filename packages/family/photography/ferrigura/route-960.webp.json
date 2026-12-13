@@ -1,8 +1,8 @@
 {
-  "master": "design/ferra/photography/ferrigura/story-arm-route.png",
-  "sourceSha256": "5dbc528e4337dd4b7ba01f380e22d1e437e1db9da37ca78b0cbdef6be70ae61b",
+  "master": "design/ferra/photography/ferrigura/story-board-route.png",
+  "sourceSha256": "7bf32a935ee3eb01b146da571f26516770753ee4007c8978c3e1cb9e641b208e",
   "width": 960,
   "height": 540,
-  "sha256": "1773abc85fd62146e43d57568e0ec2230b2508357b4afc73cd3b828706133c74",
+  "sha256": "815ae62cc866cfb44787adf1e1ca0f2705425ac41104acf51e75691f5c3a1968",
   "encoder": "cwebp -m 6 -q 87"
 }

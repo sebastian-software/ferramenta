@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Shoot a new image from the same Ferrigura campaign. Reference is for material, light, handwriting and prop continuity ONLY. Move the camera much closer to a DIFFERENT detail of that 1960s architect's workbench, striking fresh composition filling the frame, readable as a small thumbnail. Never repeat the original wide tableau. Warm directional low sunshine, deep shadows, blackened steel, orange accents, honeyed worn wood and ivory drafting paper tooth. Highly tactile realist editorial photograph, natural precise tools. Ferrigura turns text into a flowchart. Black fine rectangular outlines are rubber stamped, then labeled by hand in neat draftsman's uppercase and connected with precise black ink arrows from edge to edge. Subtle pencil construction marks. Only the specified text. No caption, no CGI, no gadgets. Intimate tabletop macro of a vintage translucent orange lettering stencil with cutout alphabet A through Z, a fine technical ink pen lying at rest. The optical focus is the ink label CHECK CACHE centered inside one long thin black frame on paper next to the lettering stencil. Close enough to see cap height pencil guides, little dots, fibers and ink texture. A cropped incoming arrow touches the left edge.",
+  "references": ["story-family-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "95ad244e56cd4bcd65ed1545b650b3128c887ebac31409e63ce1220571262979"
+}

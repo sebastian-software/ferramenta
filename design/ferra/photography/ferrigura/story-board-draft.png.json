@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Shoot a new image from the same Ferrigura campaign. Reference is for material, light, handwriting and prop continuity ONLY. Move the camera much closer to a DIFFERENT detail of that 1960s architect's workbench, striking fresh composition filling the frame, readable as a small thumbnail. Never repeat the original wide tableau. Warm directional low sunshine, deep shadows, blackened steel, orange accents, honeyed worn wood and ivory drafting paper tooth. Highly tactile realist editorial photograph, natural precise tools. Ferrigura turns text into a flowchart. Black fine rectangular outlines are rubber stamped, then labeled by hand in neat draftsman's uppercase and connected with precise black ink arrows from edge to edge. Subtle pencil construction marks. Only the specified text. No caption, no CGI, no gadgets. Low side-on macro, dramatic morning light. A drafter's fingers lift the same wooden rectangular stamp at a tilt showing its hollow ink-stained red rubber outline after stamping the rectangle around the pencil words SERVE PAGE. To its left a rust-red diamond marked CACHED? has a right-pointing arrow labeled YES leading to SERVE PAGE. Tight focus on the stamp face and the decision. Ink pad out of focus behind, no other boxes.",
+  "references": ["story-family-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "7560a3cd11929b5e55ddcac07af9148ad92c679c79422290e9e463230b6f5656"
+}

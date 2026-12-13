@@ -14,30 +14,30 @@ import type960 from "../../photography/ferrigura/type-960.webp";
 export const opening = {
   src: opening2160,
   small: opening960,
-  alt: "A jointed drafting arm traces the branches of a flowchart in ink.",
+  alt: "A steel T-square and wooden stamps surround a flowchart from reading a file to saving an SVG. A loose stamp shows the rectangular outline used for each step.",
 };
 export const draft = {
   src: draft2160,
   small: draft960,
-  alt: "A hand clips a narrow strip of instructions to the pantograph’s drawing board.",
+  alt: "A hand lifts a rubber stamp above Serve Page on the Yes branch of Cached?",
 };
 export const type = {
   src: type2160,
   small: type960,
-  alt: "A pair of dividers spans the word Review inside a flowchart node.",
+  alt: "A lettering stencil and pen lie beside the words Check Cache inside a frame.",
 };
 export const route = {
   src: route2160,
   small: route960,
-  alt: "The red drafting pen traces the bend of a connector between two boxes.",
+  alt: "A straightedge aligns three connected steps labeled Read, Parse and Draw.",
 };
 export const light = {
   src: light2160,
   small: light960,
-  alt: "A blue print and an ivory print overlap beneath the drafting arm.",
+  alt: "The same arrow connects Input to Output on a blueprint and an ivory print.",
 };
 export const check = {
   src: check2160,
   small: check960,
-  alt: "A hand lifts a translucent tracing of a flowchart above the original.",
+  alt: "A magnifier reveals a slight offset between the red and black outlines of the Review box.",
 };

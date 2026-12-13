@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Shoot a new image from the same Ferrigura campaign. Reference is for material, light, handwriting and prop continuity ONLY. Move the camera much closer to a DIFFERENT detail of that 1960s architect's workbench, striking fresh composition filling the frame, readable as a small thumbnail. Never repeat the original wide tableau. Warm directional low sunshine, deep shadows, blackened steel, orange accents, honeyed worn wood and ivory drafting paper tooth. Highly tactile realist editorial photograph, natural precise tools. Ferrigura turns text into a flowchart. Black fine rectangular outlines are rubber stamped, then labeled by hand in neat draftsman's uppercase and connected with precise black ink arrows from edge to edge. Subtle pencil construction marks. Only the specified text. No caption, no CGI, no gadgets. Extreme close-up angled view through a vintage circular metal rimmed linen tester magnifier on tracing paper overlaying a drawing. The magnified detail is the top right corner of a rectangle labeled REVIEW, its black ink line nearly coincides with a thin vermilion tracing line. A small pencil registration cross outside. At right fingertips lift the translucent vellum edge slightly. Beautiful optical detail in the glass. No other words.",
+  "references": ["story-family-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "fa0bef9f73bbf81801261f7f6e8a2fb4c26070b5bdfb8d87573a22cd8e5fb1ea"
+}
