@@ -140,7 +140,7 @@ test("the workshop's logos ship unchanged", async () => {
 test("each workshop image has both sizes and a traceable master", async () => {
   for (const [product, shots] of Object.entries({
     ferroni: ["opening", "capture", "velocity", "scanner", "limit"],
-    ferromark: ["opening"],
+    ferromark: ["opening", "indent", "motion", "revision", "index", "workshop"],
   })) {
     const root = new URL(`../photography/${product}/`, import.meta.url);
     for (const shot of shots) {

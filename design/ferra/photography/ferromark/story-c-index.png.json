@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Photograph a new moment in the same real print workshop as the reference for an editorial story on Ferromark, a Rust engine that turns Markdown into HTML for authors and software documentation. The machine is a metaphor. Use the reference for continuity of material and light. Recompose freely. Only show the press itself where explicitly requested, retaining its wide type cylinder with narrow letter wheels, dark iron bearings and red lever. Echo Rust in the red iron oxide on fixed cast steel surfaces. Clean bright contact surfaces. A small vermilion detail marks the action. Dark worn steel worktable. Hard slanting warm window light from upper right, deep neutral shadows with readable detail and cool reflected highlights. Tactile editorial photography shot on a real lens. Uncoated warm ivory paper, ink with slight impression. No decorative gears, glossy CGI objects, steampunk, overlays, branding or captions. One continuous landscape photograph. Chapter on extracting a document index. A three-quarter view of an open cream linen-bound technical field manual on the workbench with ONE striking black botanical engraving of a fern on the left page, a small chart on the right page between narrow paragraphs of tiny letterpress text. Three slim, orderly vermilion index tabs step down the right fore edge, no text on tabs. A small off-white index card beside the open book carries a matching tiny fern engraving and fine index lines. Light casts from upper right, dramatic shadow, realistic bookbinding, beautiful physical paper. No hands.",
+  "references": ["story-c-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "2191ddf0027d6d65db403ed6f2bbf7b0fed57de6a043a03db099f2da4509dd95"
+}

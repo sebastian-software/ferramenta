@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Photograph a new moment in the same real print workshop as the reference for an editorial story on Ferromark, a Rust engine that turns Markdown into HTML for authors and software documentation. The machine is a metaphor. Use the reference for continuity of material and light. Recompose freely. Only show the press itself where explicitly requested, retaining its wide type cylinder with narrow letter wheels, dark iron bearings and red lever. Echo Rust in the red iron oxide on fixed cast steel surfaces. Clean bright contact surfaces. A small vermilion detail marks the action. Dark worn steel worktable. Hard slanting warm window light from upper right, deep neutral shadows with readable detail and cool reflected highlights. Tactile editorial photography shot on a real lens. Uncoated warm ivory paper, ink with slight impression. No decorative gears, glossy CGI objects, steampunk, overlays, branding or captions. One continuous landscape photograph. Chapter on editorial insertions. Intimate near-macro from over an editor's shoulder. One real adult hand holds a sharpened vermilion wood pencil, tip just finishing a classic red proofreader's insertion caret below the space between the words 'First' and 'draft' of a single black printed heading 'First draft'. Handwritten above the caret is exactly the word 'revised' in red pencil, clearly legible. Focus on the red insertion mark and grain of paper. Paper at a slight diagonal, soft dark background. Restrained composition. No other words. No type blocks.",
+  "references": ["story-c-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "a330dc6323fac6977794dccfe9d1797eb7148c249d9ec9dd0b6e413be40ede59"
+}

@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferromark/story-c-motion.png",
+  "sourceSha256": "e598204d866784f9fe06ccc2e105a30b0c0147c3f377d1e8be456b6ba0389421",
+  "width": 960,
+  "height": 540,
+  "sha256": "e756e011fa5ea86eeae30e9e314dd2b3be0366f3151b2aa09a22dd00dad948fa",
+  "encoder": "cwebp -m 6 -q 87"
+}

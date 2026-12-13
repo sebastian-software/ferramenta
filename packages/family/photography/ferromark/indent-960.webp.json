@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferromark/story-c-indent.png",
+  "sourceSha256": "b16507b1cd056773a5b98d96c60cd2f7eae321f7179274d2d205a71d8b274bbc",
+  "width": 960,
+  "height": 540,
+  "sha256": "ae216e45e0a623986f88c8b8d6df4720d9fb3803fce1ee32e8bf67ffa192dd3a",
+  "encoder": "cwebp -m 6 -q 87"
+}

@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Photograph a new moment in the same real print workshop as the reference for an editorial story on Ferromark, a Rust engine that turns Markdown into HTML for authors and software documentation. The machine is a metaphor. Use the reference for continuity of material and light. Recompose freely. Only show the press itself where explicitly requested, retaining its wide type cylinder with narrow letter wheels, dark iron bearings and red lever. Echo Rust in the red iron oxide on fixed cast steel surfaces. Clean bright contact surfaces. A small vermilion detail marks the action. Dark worn steel worktable. Hard slanting warm window light from upper right, deep neutral shadows with readable detail and cool reflected highlights. Tactile editorial photography shot on a real lens. Uncoated warm ivory paper, ink with slight impression. No decorative gears, glossy CGI objects, steampunk, overlays, branding or captions. One continuous landscape photograph. Chapter on indentation and nested lists. Overhead closeup of a printer's paper alignment jig. One ivory sheet fills the frame diagonally on a matte black platen. A beautifully simple bulleted list is printed on the paper in crisp ink. EXACTLY these lines with nested indentation: '• Plants' then indented '    • Moss' then indented '    • Ferns' then back at left '• Birds'. Strong clear visual step in the left margin, no other writing. A thin mechanical ruler runs vertically by the margin, a tiny vermilion sliding stop pointing to the inner indent. Gorgeous raking light on cotton fibers. No hands.",
+  "references": ["story-c-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "b16507b1cd056773a5b98d96c60cd2f7eae321f7179274d2d205a71d8b274bbc"
+}
