@@ -35,6 +35,10 @@
       "types": "./dist/photography/*.d.ts",
       "default": "./dist/photography/*.js"
     },
+    "./syntax": {
+      "types": "./dist/syntax.d.ts",
+      "default": "./dist/syntax.js"
+    },
     "./registry": {
       "types": "./dist/family.d.ts",
       "default": "./dist/family.js"

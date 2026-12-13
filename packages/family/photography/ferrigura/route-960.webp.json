@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrigura/story-arm-route.png",
+  "sourceSha256": "5dbc528e4337dd4b7ba01f380e22d1e437e1db9da37ca78b0cbdef6be70ae61b",
+  "width": 960,
+  "height": 540,
+  "sha256": "1773abc85fd62146e43d57568e0ec2230b2508357b4afc73cd3b828706133c74",
+  "encoder": "cwebp -m 6 -q 87"
+}

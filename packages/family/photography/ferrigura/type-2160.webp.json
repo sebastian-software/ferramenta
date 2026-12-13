@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrigura/story-arm-type.png",
+  "sourceSha256": "d4fddc91cc3d61cb77b3d214b4b6b61856661a97302b8447cf54a607ef3dd27a",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "11924d0d641df48631dd9bb6e61992caf5b1091eb3a35f8914664a73d3328b3b",
+  "encoder": "cwebp -m 6 -q 87"
+}
