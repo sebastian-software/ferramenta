@@ -21,6 +21,7 @@ import {
   MonoWide,
   MonoWorkshop,
 } from "ferramenta-family/monografie";
+import { opening } from "ferramenta-family/photography/ferrisma";
 
 import { SAMPLE } from "../../kit/sample";
 import { SpeedChart } from "../../kit/SpeedChart";
@@ -45,7 +46,8 @@ export default function Kit() {
     <>
       <MonoOpening
         product="ferrisma"
-        instrumentLabel="Ferrisma's instrument: an image travels by rail past a crop guillotine, a resizing press and a pixel loupe."
+        photo={opening}
+        instrumentLabel={opening.alt}
         kicker={`${SAMPLE.title} 0.0, an invented engine for the kit`}
         title="One reading column."
         subtitle="Specimens that widen, notes in the margin."

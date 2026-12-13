@@ -25,3 +25,7 @@ The machine reads a strip of already printed text. The optical arch finds a patt
 A press turns Markdown into a typeset page. Feed `# Field Notes` in at the back and print `Field Notes` as a large serif heading at the front. Keep the wide cylinder of individual type wheels, its two iron bearings and the vermilion lever on the right. Use `design/ferra/photography/ferromark/story-c-opening.png` as the reference for later chapters.
 
 Follow the same field guide through the chapters. Let indentation group moss and ferns under plants. Move in close on the sheets leaving the cylinder for speed. Show an editor inserting “revised” into “First draft” with a pencil. Carry a fern from the book to its index card and finally to the proof in the printer’s hands. Keep the press in the background when a person or the paper carries the story.
+
+## Family portraits
+
+Use the open tool case for the family. Each compartment holds a separate instrument. For a new engine, use the Ferroni arch as a reference for the light and materials. Give the tool its own silhouette and show the result of its work. A disconnected plug marks a broken reference, for example. Once a portrait is selected, use that instrument as the reference for the rest of its product story. The exact briefs live with the masters under `design/ferra/photography/<product>/`.

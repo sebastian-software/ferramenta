@@ -13,13 +13,20 @@ export function identity(tool) {
 export function Destinations({ tool, href }) {
     return (_jsxs(_Fragment, { children: [_jsxs(MonoAction, { primary: true, href: href, children: ["Explore ", displayName(tool), " \u2197"] }), href !== tool.repo && _jsx("a", { href: tool.repo, children: "GitHub \u2197" })] }));
 }
-export function MonoFamilyShowcase() {
+function instrumentLabel(photo, tool) {
+    if (photo)
+        return photo.alt;
+    return tool
+        ? `${displayName(tool)} instrument for ${tool.job}`
+        : "Ferramenta’s precision register with independent tools on one rail";
+}
+/** Keep raster imports in the bundler entry so Node consumers can still load Monografie. */
+export function MonoFamilyShowcase({ photos }) {
     const [product, select] = useState("ferramenta");
     const tool = catalog.find((item) => item.name === product);
     const title = displayName(product);
-    return (_jsx(MonoMagazineHero, { product: product, instrumentLabel: tool
-            ? `${title} instrument for ${tool.job}`
-            : "Ferramenta’s precision register with independent tools on one rail", kicker: tool ? `${tool.what} · ${tool.status}` : `Open source by ${WORKSHOP.name}`, title: title, subtitle: tool?.editorial?.subtitle ?? "Independent Rust engines for developer tools.", actions: tool ? (_jsx(Destinations, { tool: tool, href: toolHref(tool) })) : (_jsxs(_Fragment, { children: [_jsxs(MonoAction, { primary: true, href: "#engines", children: ["Explore ", catalog.length, " engines"] }), _jsx("a", { href: "#approach", children: "Our approach \u2193" })] })), picker: _jsx(MonoToolPicker, { label: "Preview a tool", products: ["ferramenta", ...catalog.map((item) => identity(item))], value: product, onChange: (next, pointer) => {
+    const photo = photos?.[product];
+    return (_jsx(MonoMagazineHero, { product: product, photo: photo, instrumentLabel: instrumentLabel(photo, tool), kicker: tool ? `${tool.what} · ${tool.status}` : `Open source by ${WORKSHOP.name}`, title: title, subtitle: tool?.editorial?.subtitle ?? "Independent Rust engines for developer tools.", actions: tool ? (_jsx(Destinations, { tool: tool, href: toolHref(tool) })) : (_jsxs(_Fragment, { children: [_jsxs(MonoAction, { primary: true, href: "#engines", children: ["Explore ", catalog.length, " engines"] }), _jsx("a", { href: "#approach", children: "Our approach \u2193" })] })), picker: _jsx(MonoToolPicker, { label: "Preview a tool", products: ["ferramenta", ...catalog.map((item) => identity(item))], value: product, onChange: (next, pointer) => {
                 select(next);
                 if (pointer)
                     globalThis.scrollTo({ top: 0, behavior: "instant" });

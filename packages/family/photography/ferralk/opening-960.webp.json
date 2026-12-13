@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferralk/story-family-opening.png",
+  "sourceSha256": "42ebe26d57589cea415289fdd874c29fcd17bfb97b71cbbc8d53ce5e8484fb56",
+  "width": 960,
+  "height": 540,
+  "sha256": "3b5a1fe804fc05475832ce720ada6d025e7a43540f55b719aa104f950c7eccc9",
+  "encoder": "cwebp -m 6 -q 87"
+}

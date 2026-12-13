@@ -1,6 +1,7 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { Info } from "ardo/icons";
 import { useId, useState } from "react";
+import { MonoPhotograph } from "./MonoMagazine.js";
 const classes = (base, extra) => extra === undefined || extra.length === 0 ? base : `${base} ${extra}`;
 /** The info glyph of a folded note's toggle, from Ardo's icon set. */
 export function MonoInfoIcon() {
@@ -17,9 +18,9 @@ export function MonoAction({ href, primary = false, variant, detail, children, c
     return (_jsxs("a", { ...props, className: classes("mono-action", className), href: href, "data-primary": rust ? "" : undefined, children: [children, detail !== undefined && _jsx("small", { children: detail })] }));
 }
 /** The instrument as a centered plate, the name and the first actions. */
-export function MonoOpening({ product, instrumentLabel, kicker, title, subtitle, standfirst, actions, facts, }) {
+export function MonoOpening({ photo, product, instrumentLabel, kicker, title, subtitle, standfirst, actions, facts, }) {
     const id = useId();
-    return (_jsxs("section", { className: "mono-opening", "aria-labelledby": id, children: [_jsx("figure", { className: "mono-plate", children: _jsx("span", { className: "ferra-instrument", "data-product": product, role: "img", "aria-label": instrumentLabel }) }), _jsx("p", { className: "mono-kicker", children: kicker }), _jsxs("h1", { id: id, children: [title, subtitle !== undefined && _jsx("span", { className: "mono-second", children: subtitle })] }), _jsx("p", { className: "mono-standfirst", children: standfirst }), _jsx("div", { className: "mono-actions", children: actions }), facts !== undefined && facts.length > 0 && (_jsx("ul", { className: "mono-facts", children: facts.map((fact, index) => (_jsxs("li", { children: [_jsx("strong", { children: fact.value }), fact.label] }, index))) }))] }));
+    return (_jsxs("section", { className: "mono-opening", "aria-labelledby": id, children: [_jsx("figure", { className: "mono-plate", children: photo ? (_jsx(MonoPhotograph, { ...photo, placement: "opening", alt: instrumentLabel })) : (_jsx("span", { className: "ferra-instrument", "data-product": product, role: "img", "aria-label": instrumentLabel })) }), _jsx("p", { className: "mono-kicker", children: kicker }), _jsxs("h1", { id: id, children: [title, subtitle !== undefined && _jsx("span", { className: "mono-second", children: subtitle })] }), _jsx("p", { className: "mono-standfirst", children: standfirst }), _jsx("div", { className: "mono-actions", children: actions }), facts !== undefined && facts.length > 0 && (_jsx("ul", { className: "mono-facts", children: facts.map((fact, index) => (_jsxs("li", { children: [_jsx("strong", { children: fact.value }), fact.label] }, index))) }))] }));
 }
 /** A chapter on the reading axis: heading, standfirst, then its passages. */
 export function MonoSection({ id, title, standfirst, children, className, ...props }) {

@@ -99,6 +99,7 @@ function Instrument({
     <>
       <button
         className="mono-enlarge"
+        data-product={product}
         type="button"
         aria-haspopup="dialog"
         aria-label={`Enlarge: ${instrumentLabel}`}

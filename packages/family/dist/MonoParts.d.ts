@@ -1,5 +1,6 @@
 import { type ComponentPropsWithoutRef, type ReactNode } from "react";
 import type { Identity } from "./identity.js";
+import { type MonoPhotoSource } from "./MonoMagazine.js";
 /** The info glyph of a folded note's toggle, from Ardo's icon set. */
 export declare function MonoInfoIcon(): import("react").JSX.Element;
 export declare function MonoEngraving({ seed }: {
@@ -25,6 +26,7 @@ export type MonoFact = {
     label: ReactNode;
 };
 export type MonoOpeningProps = {
+    photo?: MonoPhotoSource;
     product: Identity;
     /** What the instrument shows, for readers who cannot see it. */
     instrumentLabel: string;
@@ -36,7 +38,7 @@ export type MonoOpeningProps = {
     facts?: MonoFact[];
 };
 /** The instrument as a centered plate, the name and the first actions. */
-export declare function MonoOpening({ product, instrumentLabel, kicker, title, subtitle, standfirst, actions, facts, }: MonoOpeningProps): import("react").JSX.Element;
+export declare function MonoOpening({ photo, product, instrumentLabel, kicker, title, subtitle, standfirst, actions, facts, }: MonoOpeningProps): import("react").JSX.Element;
 export type MonoSectionProps = {
     id?: string;
     title: ReactNode;
