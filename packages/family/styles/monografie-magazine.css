@@ -1,17 +1,23 @@
 @import url("./product-icons.css");
 
 .mono .mono-magazine {
+  /* Leave room for the sticky header and the zoom control in short windows. */
+  --mono-photo-height: max(144px, min(78svh, 100svh - 112px));
+  --mono-photo-width: calc(var(--mono-photo-height) * 16 / 9);
   font-size: clamp(17px, 1.45vw, 22px);
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
 .mono .mono-edition {
-  width: min(90%, 1400px);
+  /* Beyond 1000px, each margin takes 20% of the extra width.
+     Keep the text columns usable even when the picture must shrink further. */
+  width: min(90%, 60% + 300px, 1400px, max(1000px, var(--mono-photo-width)));
+  container-type: inline-size;
   margin: auto;
   padding-block: clamp(56px, 8vw, 130px);
 }
 .mono .mono-magazine > .mono-edition:first-child {
-  padding-top: 2vw;
+  padding-top: min(2vw, 28px);
 }
 .mono .mono-enlarge {
   display: block;
@@ -22,10 +28,15 @@
   padding: 0;
   cursor: zoom-in;
   color: inherit;
-  margin: 0 auto clamp(28px, 4vw, 70px);
+  margin: 0 auto clamp(28px, 4.5cqi, 70px);
+}
+.mono .mono-enlarge:has(.mono-photograph),
+.mono .mono-photograph[data-placement="wide"] {
+  max-width: var(--mono-photo-width);
+  margin-inline: auto;
 }
 .mono .mono-enlarge .ferra-instrument {
-  height: clamp(300px, 37vw, 570px);
+  height: min(41cqi, 570px, var(--mono-photo-height));
   filter: drop-shadow(0 1vw 1vw var(--mono-hair));
 }
 .mono .mono-enlarge span:last-child,
@@ -70,18 +81,18 @@
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   align-items: center;
-  gap: 4vw;
+  gap: 4.5cqi;
 }
 .mono .mono-spread h1,
 .mono .mono-spread h2 {
   margin: 0;
   color: inherit;
-  font: 600 clamp(56px, 8.4vw, 130px)/1 var(--mono-serif);
+  font: 600 clamp(56px, 9.3cqi, 130px)/1 var(--mono-serif);
   letter-spacing: -0.06em;
 }
 .mono .mono-subtitle {
   text-wrap: balance;
-  font: italic 400 clamp(26px, 3.2vw, 52px)/1.15 var(--mono-serif);
+  font: italic 400 clamp(26px, 3.6cqi, 52px)/1.15 var(--mono-serif);
   margin-top: 0.3em;
   letter-spacing: -0.025em;
 }
@@ -126,7 +137,7 @@
   margin-bottom: clamp(36px, 5vw, 80px);
 }
 .mono .mono-spread h2 {
-  font-size: clamp(40px, 6vw, 92px);
+  font-size: clamp(40px, 6.6cqi, 92px);
 }
 :where(.mono, .mono-header, .mono-footer) .mono-product-icon {
   flex-shrink: 0;
@@ -201,7 +212,7 @@
     font-size: 13.6vw;
   }
   .mono .mono-enlarge .ferra-instrument {
-    height: 55vw;
+    height: min(55vw, var(--mono-photo-height));
   }
   .mono .mono-enlarge span:last-child {
     bottom: -20px;
@@ -581,11 +592,11 @@
 .mono .mono-photo-intro {
   display: grid;
   align-items: center;
-  gap: clamp(24px, 4vw, 70px);
+  gap: clamp(24px, 4.5cqi, 70px);
 }
 .mono .mono-photo-intro h2 {
   color: inherit;
-  font: 600 clamp(38px, 4.7vw, 76px)/1.04 var(--mono-serif);
+  font: 600 clamp(38px, 5.3cqi, 76px)/1.04 var(--mono-serif);
   letter-spacing: -0.05em;
   margin: 0 0 0.45em;
   text-wrap: balance;

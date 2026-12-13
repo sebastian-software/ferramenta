@@ -56,7 +56,9 @@ export function MonoPhotograph({ src, small, alt, placement = "wide" }: MonoPhot
       src={src}
       srcSet={`${small} 960w, ${src} 2160w`}
       sizes={
-        placement === "side" ? "(max-width: 760px) 90vw, min(48vw, 760px)" : "min(90vw, 1400px)"
+        placement === "side"
+          ? "(max-width: 760px) 90vw, min(48vw, 760px)"
+          : "min(90vw, 60vw + 300px, 1400px, max(144px, min(78svh, 100svh - 112px)) * 16 / 9)"
       }
       width={2160}
       height={1215}

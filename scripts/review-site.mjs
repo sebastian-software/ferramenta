@@ -92,6 +92,37 @@ async function reviewLayout(page, { name, url, width }) {
     await save(`${name}-${width}-opening`, await page.screenshot());
 }
 
+/** Resize the same page so the picture must respond without a reload. */
+async function reviewSpread(page, origin) {
+  await page.open(`${origin}/kit/product/`);
+  let previous = 0;
+  for (const [width, height] of [
+    [844, 390],
+    [1400, 720],
+    [1400, 900],
+    [1920, 1080],
+  ]) {
+    await page.viewport(width, height);
+    const frame = await page.evaluate(`(() => {
+      const photo = document.querySelector('.mono-enlarge img').getBoundingClientRect();
+      const zoom = document.querySelector('.mono-enlarge span').getBoundingClientRect();
+      const header = document.querySelector('.mono-header').getBoundingClientRect();
+      return { top: photo.top, bottom: Math.max(photo.bottom, zoom.bottom),
+        width: photo.width, height: photo.height, header: header.bottom };
+    })()`);
+    const label = `Opening at ${width} × ${height}`;
+    expect(
+      frame.top >= frame.header && frame.bottom <= height,
+      `${label}: picture or zoom control outside the visible area`,
+    );
+    expect(Math.abs((frame.width * 9) / 16 - frame.height) < 1, `${label}: distorted picture`);
+    expect(frame.width > previous, `${label}: picture did not expand with the window`);
+    if (width === 1400) expect(frame.width <= 1150, `${label}: desktop margins too narrow`);
+    if (width === 1920) expect(frame.width === 1400, `${label}: full spread unavailable`);
+    previous = frame.width;
+  }
+}
+
 async function reviewComponents(page, origin) {
   await page.viewport(390, 844);
   await page.open(`${origin}/kit/components/`);
@@ -376,6 +407,7 @@ try {
   }
   await reviewComponents(page, server.origin);
   await reviewProduct(page, server.origin);
+  await reviewSpread(page, server.origin);
   await reviewMonoDocsMenu(page, server.origin);
   await reviewMonoDocsBar(page, server.origin);
   await reviewMonoDocsPanels(page, server.origin);
