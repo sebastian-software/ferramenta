@@ -140,6 +140,7 @@ test("the workshop's logos ship unchanged", async () => {
 test("each workshop image has both sizes and a traceable master", async () => {
   for (const [product, shots] of Object.entries({
     ...Object.fromEntries(mono.IDENTITIES.map((name) => [name, ["opening"]])),
+    ferrocat: ["opening", "change", "plural", "audit", "edit", "speed"],
     ferriki: ["opening", "proof", "motion", "grammar", "palette", "register", "finished"],
     ferroni: ["opening", "capture", "velocity", "scanner", "limit"],
     ferromark: ["opening", "indent", "motion", "revision", "index", "workshop"],

@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrocat/story-cards-speed.png",
+  "sourceSha256": "d66918bcfacc031d163c4e18d0de5b749f74b166994377018b77cdab17e32fa1",
+  "width": 960,
+  "height": 540,
+  "sha256": "5a5e0a616605f12a6a11aa33f0e2ae1b0406c43a54b1368c1b42e0a0396c8822",
+  "encoder": "cwebp -m 6 -q 87"
+}

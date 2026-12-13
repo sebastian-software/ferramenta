@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Photograph the SAME physical card sorting machine as the reference for an editorial story about Ferrocat, the Rust translation catalog engine. Each card stands for one message in one language. Keep the heavy black cast iron frame, precise dark steel guides, warm ivory index cards, single vermilion lever, trace of reddish oxide on edges, scratched blackened workbench. Warm slanting sunlight from upper right, deep readable shadows and cool reflections. Workshop realism, physical paper fibers, small imperfections. Contemporary high-end still photography. Change perspective and subject radically from the hero frame. No branding, no graphic overlays, no decorative gadgets. Landscape. An editor's hand slides a fresh card bearing the single word 'Save' into a packed row of tabbed ivory cards beside the existing machine. Tight three-quarter macro, camera at card height. Crisp serif type on one card only.",
+  "references": ["story-family-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "69c712c5ea822e815f9aab19f2275a1482a1868d63b37cea4bf7bd29720e6193"
+}
