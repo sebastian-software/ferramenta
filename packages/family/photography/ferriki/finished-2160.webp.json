@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferriki/story-ink-finished.png",
+  "sourceSha256": "b22c39c0260495f9a6132fcb0bbbb966c7efc009a1adf732fa4aecac8f687be1",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "d31afa2e050b51cdd10d54d28e4032cc01c271590b11a9757ff0c2372a7381e0",
+  "encoder": "cwebp -m 6 -q 87"
+}

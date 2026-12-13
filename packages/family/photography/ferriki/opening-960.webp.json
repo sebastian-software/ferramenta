@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferriki/story-family-opening.png",
+  "sourceSha256": "78a6c85f136a8fcb73b486a7a0bae2ea3a2ff0456b0535ccb1eac5747b279a8f",
+  "width": 960,
+  "height": 540,
+  "sha256": "fd0089559eab50f73ab2088c296c4cde58205a122f6e376a7ec35536ebdffa5c",
+  "encoder": "cwebp -m 6 -q 87"
+}

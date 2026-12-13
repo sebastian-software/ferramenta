@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferromark/story-c-workshop.png",
+  "sourceSha256": "0ee1d1d3ba1faa38ad8538e7a28ffc20724fd43a2914cabe6e9f4d7e7be71a02",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "53ae4978a5a9332c8f475b3f10353331306418a133f4fb2522d9772dba194bd4",
+  "encoder": "cwebp -m 6 -q 87"
+}

@@ -6,6 +6,12 @@ export function MonoSegmented({ label, options, value, onChange }) {
                 onChange(option.value);
             }, children: option.label }, option.value))) }));
 }
+export function useChoice(label, options, showSingle = false) {
+    const [selected, setSelected] = useState();
+    const current = options.find((item) => item.value === selected) ?? options.at(0);
+    const controls = current !== undefined && (showSingle || options.length > 1) ? (_jsx(MonoSegmented, { label: label, options: options.map((item) => ({ value: item.value, label: item.label })), value: current.value, onChange: setSelected })) : null;
+    return { current, controls };
+}
 const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 /**
  * Holds the bars at zero (`mono-armed`) until the chart first comes into view,

@@ -3,6 +3,8 @@ import { type ComponentPropsWithoutRef, type ReactNode, useId, useState } from "
 
 import type { Identity } from "./identity.js";
 
+import { MonoPhotograph, type MonoPhotoSource } from "./MonoMagazine.js";
+
 const classes = (base: string, extra?: string) =>
   extra === undefined || extra.length === 0 ? base : `${base} ${extra}`;
 
@@ -76,6 +78,7 @@ export type MonoFact = {
 };
 
 export type MonoOpeningProps = {
+  photo?: MonoPhotoSource;
   product: Identity;
   /** What the instrument shows, for readers who cannot see it. */
   instrumentLabel: string;
@@ -89,6 +92,7 @@ export type MonoOpeningProps = {
 
 /** The instrument as a centered plate, the name and the first actions. */
 export function MonoOpening({
+  photo,
   product,
   instrumentLabel,
   kicker,
@@ -102,12 +106,16 @@ export function MonoOpening({
   return (
     <section className="mono-opening" aria-labelledby={id}>
       <figure className="mono-plate">
-        <span
-          className="ferra-instrument"
-          data-product={product}
-          role="img"
-          aria-label={instrumentLabel}
-        />
+        {photo ? (
+          <MonoPhotograph {...photo} placement="opening" alt={instrumentLabel} />
+        ) : (
+          <span
+            className="ferra-instrument"
+            data-product={product}
+            role="img"
+            aria-label={instrumentLabel}
+          />
+        )}
       </figure>
       <p className="mono-kicker">{kicker}</p>
       <h1 id={id}>

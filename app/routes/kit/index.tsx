@@ -1,11 +1,8 @@
 import type { ArdoMetaFunction as MetaFunction } from "ardo/runtime";
 
-import { useState } from "ardo/react";
 import {
   MonoAction,
   MonoApplications,
-  MonoBarChart,
-  type MonoBarRow,
   MonoCaption,
   MonoCard,
   MonoCards,
@@ -18,16 +15,16 @@ import {
   MonoPassage,
   MonoProofs,
   MonoSection,
-  MonoSegmented,
   MonoSheet,
-  MonoTableView,
   MonoTerms,
   MonoVerdict,
   MonoWide,
   MonoWorkshop,
 } from "ferramenta-family/monografie";
+import { opening } from "ferramenta-family/photography/ferrisma";
 
 import { SAMPLE } from "../../kit/sample";
+import { SpeedChart } from "../../kit/SpeedChart";
 
 export const handle = { layout: "bare" };
 export const meta: MetaFunction = () => [
@@ -39,84 +36,6 @@ export const meta: MetaFunction = () => [
   },
 ];
 
-/* Invented figures for an invented tool: the kit never shows a real member's results. */
-const SPEED: Record<string, MonoBarRow[]> = {
-  convert: [
-    { id: "sample", label: SAMPLE.title, sub: "Rust", value: 1, own: true },
-    { id: "a", label: "Library A", sub: "Rust", value: 2.4 },
-    { id: "b", label: "Library B", sub: "C", value: 0.8 },
-    { id: "c", label: "Library C", sub: "Python", value: 14.2 },
-  ],
-  parse: [
-    { id: "sample", label: SAMPLE.title, sub: "Rust", value: 1, own: true },
-    { id: "a", label: "Library A", sub: "Rust", value: 1.3 },
-    { id: "b", label: "Library B", sub: "C", value: 1.1 },
-    { id: "c", label: "Library C", sub: "Python", value: 6.5 },
-  ],
-};
-
-function describeRow(row: MonoBarRow, cut: boolean) {
-  return `${row.label} takes ${row.value.toFixed(2)}× the time${cut ? ", past the end of the scale" : ""}.`;
-}
-
-function SpeedChart() {
-  const [task, setTask] = useState("convert");
-  const rows = SPEED[task];
-  return (
-    <MonoBarChart
-      label={`Time for the same work, ${task}`}
-      title="Time for the same work"
-      description={`${SAMPLE.title} = 1×, the line through every row. Invented figures.`}
-      toggles={
-        <MonoSegmented
-          label="Task"
-          value={task}
-          onChange={setTask}
-          options={[
-            { value: "convert", label: "Convert" },
-            { value: "parse", label: "Parse" },
-          ]}
-        />
-      }
-      rows={rows}
-      scale={4}
-      ticks={[1, 2, 3, 4]}
-      describe={describeRow}
-      after={
-        <>
-          Every figure on this page is invented.
-          <MonoTableView>
-            <table className="mono-table">
-              <thead>
-                <tr>
-                  <th scope="col">Library</th>
-                  <th scope="col" className="mono-num">
-                    Relative time
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.id}>
-                    <td>{row.label}</td>
-                    <td className="mono-num">{row.value.toFixed(2)}×</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </MonoTableView>
-        </>
-      }
-      conditions={
-        <>
-          <h3>How this was measured</h3>
-          <p>It was not: the kit shows the chart, not a result.</p>
-        </>
-      }
-    />
-  );
-}
-
 /**
  * The kit: every part of a Monografie homepage, rendered from the package with
  * an invented tool. The shell (header, footer, `noindex`) is the root's; the
@@ -127,7 +46,8 @@ export default function Kit() {
     <>
       <MonoOpening
         product="ferrisma"
-        instrumentLabel="Ferrisma's instrument: an image travels by rail past a crop guillotine, a resizing press and a pixel loupe."
+        photo={opening}
+        instrumentLabel={opening.alt}
         kicker={`${SAMPLE.title} 0.0, an invented engine for the kit`}
         title="One reading column."
         subtitle="Specimens that widen, notes in the margin."

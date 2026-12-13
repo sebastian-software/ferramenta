@@ -27,19 +27,23 @@ test("the package exports the registry, the root entry, Monografie and its Ardo 
     "./monografie-docs.css",
     "./monografie.css",
     "./package.json",
+    "./photography/*",
+    "./photography/prompt.md",
     "./registry",
   ]);
   assert.equal(manifest.exports["./registry"].default, "./dist/family.js");
-  for (const directory of ["dist", "styles", "icons", "ferra", "markdown"]) {
+  for (const directory of ["dist", "styles", "icons", "ferra", "markdown", "photography"]) {
     assert.ok(manifest.files.includes(directory), `the package does not ship ${directory}/`);
   }
   // The applications' own logos, which Monografie and the engine sites show on light cards.
   const icons = await readdir(new URL("../icons/", import.meta.url));
   assert.deepEqual(icons.toSorted(), ["ardo.svg", "dalo.svg", "palamedes.svg"]);
-  for (const stylesheet of await readdir(new URL("../styles/", import.meta.url))) {
-    const css = await readFile(new URL(`../styles/${stylesheet}`, import.meta.url), "utf8");
-    for (const [, file] of css.matchAll(/url\("\.\.\/(?<file>[^"]+)"\)/gu))
-      await access(new URL(`../${file}`, import.meta.url));
+  const styles = new URL("../styles/", import.meta.url);
+  for (const stylesheet of await readdir(styles)) {
+    if (!stylesheet.endsWith(".css")) continue;
+    const css = await readFile(new URL(stylesheet, styles), "utf8");
+    for (const [, file] of css.matchAll(/url\("(\.\.?\/[^"]+)"\)/gu))
+      await access(new URL(file, styles));
   }
 });
 
@@ -130,5 +134,41 @@ test("the workshop's logos ship unchanged", async () => {
     const original = await readFile(new URL(`../../../app/assets/logos/${name}`, import.meta.url));
     const shipped = await readFile(new URL(`../ferra/brands/${name}`, import.meta.url));
     assert.deepEqual(shipped, original, name);
+  }
+});
+
+test("each workshop image has both sizes and a traceable master", async () => {
+  for (const [product, shots] of Object.entries({
+    ...Object.fromEntries(mono.IDENTITIES.map((name) => [name, ["opening"]])),
+    ferrocat: ["opening", "change", "plural", "audit", "edit", "speed"],
+    ferriki: ["opening", "proof", "motion", "grammar", "palette", "register", "finished"],
+    ferroni: ["opening", "capture", "velocity", "scanner", "limit"],
+    ferromark: ["opening", "indent", "motion", "revision", "index", "workshop"],
+  })) {
+    const root = new URL(`../photography/${product}/`, import.meta.url);
+    for (const shot of shots) {
+      for (const width of [960, 2160]) {
+        const name = `${shot}-${String(width)}.webp`;
+        const meta = JSON.parse(await readFile(new URL(`${name}.json`, root), "utf8"));
+        assert.equal(meta.width, width);
+        assert.equal(
+          createHash("sha256")
+            .update(await readFile(new URL(name, root)))
+            .digest("hex"),
+          meta.sha256,
+        );
+        const original = new URL(`../../../${meta.master}`, import.meta.url);
+        const request = JSON.parse(await readFile(new URL(`${original.href}.json`), "utf8"));
+        assert.equal(
+          createHash("sha256")
+            .update(await readFile(original))
+            .digest("hex"),
+          meta.sourceSha256,
+        );
+        assert.equal(request.sha256, meta.sourceSha256);
+        assert.ok(request.prompt.length > 0);
+        await Promise.all(request.references.map((ref) => access(new URL(ref, original))));
+      }
+    }
   }
 });

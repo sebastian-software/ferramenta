@@ -35,6 +35,7 @@ export {
   type MonoHeaderProps,
   MonoPage,
 } from "./MonoChrome.js";
+export { MonoCoverage, type MonoCoverageProps } from "./MonoCoverage.js";
 export {
   MonoCode,
   MonoCodePair,
@@ -66,6 +67,27 @@ export {
   type MonoEngineCatalogProps,
   MonoWorkshop,
 } from "./MonoFamily.js";
+export { MonoFeatureMatrix, type MonoFeatureMatrixProps } from "./MonoFeatureMatrix.js";
+export {
+  MonoActions,
+  MonoChapter,
+  type MonoChapterProps,
+  MonoDisclosure,
+  MonoExampleSwitch,
+  type MonoExampleSwitchProps,
+  MonoMagazine,
+  MonoMagazineHero,
+  type MonoMagazineHeroProps,
+  MonoPhotograph,
+  type MonoPhotographProps,
+  type MonoPhotoSource,
+  MonoProductIcon,
+  type MonoProductIconProps,
+  MonoSpread,
+  type MonoSpreadProps,
+  MonoToolPicker,
+  type MonoToolPickerProps,
+} from "./MonoMagazine.js";
 export {
   MonoAction,
   type MonoActionProps,
@@ -85,6 +107,19 @@ export {
   type MonoSectionProps,
 } from "./MonoParts.js";
 export {
+  MonoBenchmark,
+  type MonoBenchmarkProps,
+  MonoCompare,
+  type MonoCompareProps,
+  MonoDemo,
+  type MonoDemoProps,
+  MonoInstall,
+  type MonoInstallProps,
+  MonoProductPage,
+  type MonoProductPageProps,
+} from "./MonoProduct.js";
+
+export {
   MonoBenchmarkTable,
   MonoComparisonTable,
   MonoGuideNavigation,
@@ -97,6 +132,7 @@ export {
   type MonoTableProps,
   MonoTableViewport,
 } from "./MonoReading.js";
+export { MonoFamilyShowcase } from "./MonoShowcase.js";
 export {
   MonoCaption,
   MonoCard,

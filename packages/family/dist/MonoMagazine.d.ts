@@ -1,0 +1,73 @@
+import { type ReactNode } from "react";
+import type { Identity } from "./identity.js";
+export declare function MonoMagazine({ children }: {
+    children: ReactNode;
+}): import("react").JSX.Element;
+export type MonoSpreadProps = {
+    children: ReactNode;
+    layout?: "balanced" | "leading" | "trailing";
+    announce?: boolean;
+};
+export declare function MonoSpread({ children, layout, announce }: MonoSpreadProps): import("react").JSX.Element;
+export declare function MonoActions({ children }: {
+    children: ReactNode;
+}): import("react").JSX.Element;
+export declare function MonoDisclosure({ summary, children }: {
+    summary: ReactNode;
+    children: ReactNode;
+}): import("react").JSX.Element;
+export type MonoPhotoSource = {
+    src: string;
+    small: string;
+};
+export type MonoPhotographProps = {
+    alt: string;
+    placement?: "opening" | "side" | "wide";
+} & MonoPhotoSource;
+export declare function MonoPhotograph({ src, small, alt, placement }: MonoPhotographProps): import("react").JSX.Element;
+export type MonoMagazineHeroProps = {
+    photo?: MonoPhotoSource;
+    product: Identity;
+    instrumentLabel: string;
+    title: string;
+    subtitle: ReactNode;
+    children: ReactNode;
+    kicker?: ReactNode;
+    picker?: ReactNode;
+    actions?: ReactNode;
+};
+export declare function MonoMagazineHero({ product, instrumentLabel, photo, title, subtitle, children, actions, kicker, picker, }: MonoMagazineHeroProps): import("react").JSX.Element;
+export type MonoChapterProps = {
+    photo?: {
+        alt: string;
+        position: "left" | "right";
+    } & MonoPhotoSource;
+    id: string;
+    label: string;
+    title: ReactNode;
+    lead?: ReactNode;
+    tone?: "graphite" | "paper" | "sheet";
+    children: ReactNode;
+};
+export declare function MonoChapter({ id, label, title, lead, photo, tone, children, }: MonoChapterProps): import("react").JSX.Element;
+export type MonoProductIconProps = {
+    product: Identity;
+    size?: number;
+};
+export declare function MonoProductIcon({ product, size }: MonoProductIconProps): import("react").JSX.Element;
+export type MonoToolPickerProps = {
+    label: string;
+    products: readonly Identity[];
+    value: Identity;
+    onChange: (product: Identity, pointer: boolean) => void;
+};
+export declare function MonoToolPicker({ label, products, value, onChange }: MonoToolPickerProps): import("react").JSX.Element;
+export type MonoExampleSwitchProps = {
+    label: string;
+    examples: ReadonlyArray<{
+        label: string;
+        value: string;
+        content: ReactNode;
+    }>;
+};
+export declare function MonoExampleSwitch({ label, examples }: MonoExampleSwitchProps): import("react").JSX.Element | null;

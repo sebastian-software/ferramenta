@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferromark/story-c-revision.png",
+  "sourceSha256": "a330dc6323fac6977794dccfe9d1797eb7148c249d9ec9dd0b6e413be40ede59",
+  "width": 960,
+  "height": 540,
+  "sha256": "465d65326034fdd723c43de36cbcc458c30d37cb8cc0042853735822e4de6da7",
+  "encoder": "cwebp -m 6 -q 87"
+}

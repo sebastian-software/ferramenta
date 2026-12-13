@@ -55,8 +55,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          [[ "$GITHUB_REF_NAME" =~ ^ferramenta-v[0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]
           git merge-base --is-ancestor HEAD origin/main
-          gh release view "$GITHUB_REF_NAME" --json isDraft --jq '.isDraft' | grep -Fx false
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft' | grep -Fx false
 
   publish-npm:
     name: Publish ferramenta-family

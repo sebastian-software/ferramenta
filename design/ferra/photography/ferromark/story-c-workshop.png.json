@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Photograph a new moment in the same real print workshop as the reference for an editorial story on Ferromark, a Rust engine that turns Markdown into HTML for authors and software documentation. The machine is a metaphor. Use the reference for continuity of material and light. Recompose freely. Only show the press itself where explicitly requested, retaining its wide type cylinder with narrow letter wheels, dark iron bearings and red lever. Echo Rust in the red iron oxide on fixed cast steel surfaces. Clean bright contact surfaces. A small vermilion detail marks the action. Dark worn steel worktable. Hard slanting warm window light from upper right, deep neutral shadows with readable detail and cool reflected highlights. Tactile editorial photography shot on a real lens. Uncoated warm ivory paper, ink with slight impression. No decorative gears, glossy CGI objects, steampunk, overlays, branding or captions. One continuous landscape photograph. Final chapter, from the workshop into a reader's hands. Pull back to a cinematic candid side view. Cropped torso of one adult printer in a charcoal canvas workshop apron, face out of frame. Both hands hold opposite edges of a single fresh print up toward the window to inspect it. Warm light glows through the ivory page. We see the printed side, with heading 'Field Notes' and a finely inked engraving of a fern. The same type cylinder press from the reference is slightly out of focus on the bench behind at lower left. Powerful closing image about craft, shallow depth of field, tangible fingertips.",
+  "references": ["story-c-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "0ee1d1d3ba1faa38ad8538e7a28ffc20724fd43a2914cabe6e9f4d7e7be71a02"
+}

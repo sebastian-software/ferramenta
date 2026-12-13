@@ -33,6 +33,8 @@ const KIT_DOCS = "/kit/docs/";
 const PAGES = [
   { name: "home", path: "/" },
   { name: "kit", path: "/kit/" },
+  { name: "kit-product", path: "/kit/product/" },
+  { name: "kit-components", path: "/kit/components/" },
   { name: "kit-docs", path: KIT_DOCS },
 ];
 /**
@@ -90,15 +92,148 @@ async function reviewLayout(page, { name, url, width }) {
     await save(`${name}-${width}-opening`, await page.screenshot());
 }
 
-/** The homepage's engine catalog follows the registry, one plate per engine. */
+/** Resize the same page so the picture must respond without a reload. */
+async function reviewSpread(page, origin) {
+  await page.open(`${origin}/kit/product/`);
+  let previous = 0;
+  for (const [width, height] of [
+    [844, 390],
+    [1400, 720],
+    [1400, 900],
+    [1920, 1080],
+  ]) {
+    await page.viewport(width, height);
+    const frame = await page.evaluate(`(() => {
+      const photo = document.querySelector('.mono-enlarge img').getBoundingClientRect();
+      const zoom = document.querySelector('.mono-enlarge span').getBoundingClientRect();
+      const header = document.querySelector('.mono-header').getBoundingClientRect();
+      return { top: photo.top, bottom: Math.max(photo.bottom, zoom.bottom),
+        width: photo.width, height: photo.height, header: header.bottom };
+    })()`);
+    const label = `Opening at ${width} × ${height}`;
+    expect(
+      frame.top >= frame.header && frame.bottom <= height,
+      `${label}: picture or zoom control outside the visible area`,
+    );
+    expect(Math.abs((frame.width * 9) / 16 - frame.height) < 1, `${label}: distorted picture`);
+    expect(frame.width > previous, `${label}: picture did not expand with the window`);
+    if (width === 1400) expect(frame.width <= 1150, `${label}: desktop margins too narrow`);
+    if (width === 1920) expect(frame.width === 1400, `${label}: full spread unavailable`);
+    previous = frame.width;
+  }
+}
+
+async function reviewComponents(page, origin) {
+  await page.viewport(390, 844);
+  await page.open(`${origin}/kit/components/`);
+  await page.evaluate(`document.querySelector('.mono-enlarge').click()`);
+  expect(await page.evaluate(`document.querySelector('dialog').open`), "Instrument stays closed");
+  await page.press("Escape");
+  expect(
+    await page.evaluate(`!document.querySelector('dialog').open`),
+    "Escape leaves the instrument open",
+  );
+  await page.evaluate(`document.querySelector('.mono-tool-picker button').click()`);
+  expect(
+    await page.evaluate(
+      `document.querySelector('figure .mono-product-icon').dataset.product === document.querySelector('.mono-tool-picker button .mono-product-icon').dataset.product`,
+    ),
+    "Product preview did not change",
+  );
+  await page.evaluate(`document.querySelector('.mono-examples button:last-child').click()`);
+  expect(
+    await page.evaluate(
+      `document.querySelector('.mono-examples [aria-live]').textContent.includes('mass')`,
+    ),
+    "Missing example for incompatible units",
+  );
+  await page.evaluate(
+    `document.querySelectorAll('.mono-magazine details').forEach(item => {item.open = true})`,
+  );
+  expect((await page.evaluate(call(sidewaysScroll))) === 0, "Open MDX examples overflow the page");
+}
+
+async function reviewProduct(page, origin) {
+  await page.viewport(320, 844);
+  await page.open(`${origin}/kit/product/`);
+  await page.evaluate(`document.querySelector('.mono-demo .mono-seg button:last-child').click()`);
+  expect(
+    await page.evaluate(`document.querySelector('.mono-demo code').textContent.includes('cups') &&
+    document.querySelector('.mono-demo .mono-sheet:last-child').textContent.includes('Density')`),
+    "Demo input and result disagree",
+  );
+  await page.evaluate(`document.querySelector('.mono-benchmark summary').click();
+    document.querySelector('.mono-benchmark .mono-seg button:last-child').click()`);
+  expect(
+    await page.evaluate(`document.querySelector('.mono-benchmark table').textContent.includes('1.30×') &&
+    document.querySelector('.mono-bars').textContent.includes('1.30×')`),
+    "Benchmark chart and table disagree",
+  );
+  await page.evaluate(
+    `document.querySelector('.mono-install .mono-seg button:last-child').click()`,
+  );
+  const copied = await page.evaluate(`(async () => {
+    let command;
+    Object.defineProperty(navigator, "clipboard", {configurable:true, value:{writeText:async text => {command=text}}});
+    document.querySelector('.mono-command button').click();
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    return command;
+  })()`);
+  expect(copied === "npm install ferrometro", "Installer copied the wrong command");
+  await page.evaluate(`document.querySelector('.mono-install .mono-seg button').click()`);
+  expect(
+    await page.evaluate(`!document.querySelector('.mono-command [role=status]').textContent`),
+    "Installer retained stale feedback",
+  );
+  const fallback = await page.evaluate(`(async () => {
+    Object.defineProperty(navigator, "clipboard", {value:undefined});
+    document.querySelector('.mono-command button').click();
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    return document.querySelector('.mono-command [role=status]').textContent;
+  })()`);
+  expect(fallback.includes("manually"), "Missing instructions when clipboard is unavailable");
+  expect(
+    (await page.evaluate(call(sidewaysScroll))) === 0,
+    "Product controls overflow at phone width",
+  );
+}
+
+/** Each catalog entry has a matching preview and an accessible disclosure. */
 async function reviewCatalog(page, origin) {
   await page.viewport(1024, 900);
   await page.open(`${origin}/`);
-  const engines = await page.evaluate(`document.querySelectorAll('.mono-engine').length`);
-  const plates = await page.evaluate(
-    `[...document.querySelectorAll('.mono-engine .ferra-instrument')].filter((plate) => getComputedStyle(plate).backgroundImage !== 'none').length`,
+  const products = await page.evaluate(
+    `Array.from(document.querySelectorAll('.mono-catalog-entry'), item => item.id)`,
   );
-  expect(engines > 0 && plates === engines, "catalog: every engine shows its instrument");
+  expect(products.length > 0, "Empty catalog");
+  const previews = new Set([
+    await page.evaluate("document.querySelector('.mono-enlarge img').src"),
+  ]);
+  for (const product of products) {
+    const id = JSON.stringify(product);
+    await page.evaluate(
+      `document.querySelector('.mono-tool-picker [data-product="' + ${id} + '"]').closest('button').click()`,
+    );
+    const preview = await page.evaluate(`(async () => {
+      const button = document.querySelector('.mono-enlarge');
+      const image = button.querySelector('img');
+      await image.decode();
+      return {product: button.dataset.product, src: image.src, alt: image.alt,
+        zoom: document.querySelector('.mono-photo-zoom').src};
+    })()`);
+    expect(
+      preview.product === product && preview.alt && preview.src === preview.zoom,
+      `Missing preview or zoom for ${product}`,
+    );
+    expect(!previews.has(preview.src), `Duplicate photograph for ${product}`);
+    previews.add(preview.src);
+    const entry = await page.evaluate(`(() => {
+      const row = document.getElementById(${id});
+      row.querySelector('summary').click();
+      return row.open && !!row.querySelector('.mono-engine-facts') && !!row.querySelector('a.mono-action');
+    })()`);
+    expect(entry, `Incomplete catalog entry for ${product}`);
+  }
 }
 
 /** On a phone the header's links fold into a menu that opens, fits and closes on Escape. */
@@ -282,6 +417,9 @@ try {
     const url = server.origin + path;
     for (const width of WIDTHS) await reviewLayout(page, { name, url, width });
   }
+  await reviewComponents(page, server.origin);
+  await reviewProduct(page, server.origin);
+  await reviewSpread(page, server.origin);
   await reviewMonoDocsMenu(page, server.origin);
   await reviewMonoDocsBar(page, server.origin);
   await reviewMonoDocsPanels(page, server.origin);

@@ -1,0 +1,266 @@
+---
+title: Homepage components
+description: Live React components for Ferramenta homepages, with examples for MDX.
+layout: bare
+sitemap: false
+llms: false
+---
+
+import {
+  MonoMagazine,
+  MonoPhotograph,
+  MonoCoverage,
+  MonoFeatureMatrix,
+  MonoDisclosure,
+  MonoInstall,
+  MonoCompare,
+  MonoDemo,
+  MonoActions,
+  MonoSpread,
+  MonoMagazineHero,
+  MonoAction,
+  MonoChapter,
+  MonoExampleSwitch,
+} from "ferramenta-family/monografie";
+import { opening as enlarger } from "ferramenta-family/photography/ferrisma";
+import { opening, velocity } from "ferramenta-family/photography/ferroni";
+import prompt from "ferramenta-family/photography/prompt.md?raw";
+import { IconSpecimen } from "../../kit/IconSpecimen";
+import pickerSource from "../../kit/IconSpecimen.tsx?raw";
+import productSource from "../../kit/ProductExample.tsx?raw";
+import chartSource from "../../kit/SpeedChart.tsx?raw";
+import { SpeedChart } from "../../kit/SpeedChart";
+import { SAMPLE } from "../../kit/sample";
+
+export const meta = () => [{ title: "Homepage components — Ferramenta" }];
+
+export default MonoMagazine;
+
+  <MonoMagazineHero product="ferrisma" photo={enlarger} instrumentLabel={enlarger.alt} title={SAMPLE.title} subtitle="A unit converter for Rust." actions={<MonoAction href="#opening" primary>Explore the components ↓</MonoAction>}>
+    A mile goes in. Kilometers come out. Ask for kilograms and Ferrometro tells you why the conversion won’t work.
+  </MonoMagazineHero>
+  <MonoChapter id="opening" label="01 / MonoMagazineHero" title="The opening spread" tone="sheet" lead="Ferrometro is our fictional engine. It borrows Ferrisma’s photographic enlarger to show how the picture, headline and first action fit together. Select the picture above to inspect it.">
+    <nav aria-label="Component examples">
+      <a href="#product">Product template</a> · <a href="#demo">Input and result</a> · <a href="#benchmark">Benchmarks</a> · <a href="#install">Installation</a> ·
+      <a href="#picker">Product icons and tool picker</a> · <a href="#examples">Interactive examples</a> · <a href="#chapters">Chapter layouts</a> · <a href="#photography">Photography</a>
+    </nav>
+    <MonoDisclosure summary="Use the opening in MDX">
+      <pre><code>{`import { MonoMagazine, MonoMagazineHero, MonoAction } from "ferramenta-family/monografie";
+import { opening } from "ferramenta-family/photography/ferrisma";
+
+<MonoMagazine>
+  <MonoMagazineHero
+    product="ferrisma"
+    photo={opening}
+    instrumentLabel={opening.alt}
+    title="Ferrometro"
+    subtitle="A unit converter for Rust."
+    actions={<MonoAction primary href="#examples">Try a conversion</MonoAction>}
+  >
+    A mile goes in. Kilometers come out.
+  </MonoMagazineHero>
+</MonoMagazine>`}</code></pre>
+    </MonoDisclosure>
+  </MonoChapter>
+  <MonoChapter id="picker" label="02 / MonoToolPicker + MonoProductIcon" title="Pick a tool" lead="Choose an icon to compare its two drawings. The header uses the compact drawing at 32 px. The family link and footer use it at 24 px. At 48 px the detailed drawing takes over. Keep the product name beside the icon so the label works at every size.">
+    <IconSpecimen />
+    <MonoDisclosure summary="Show applications using an engine">
+      Pass the registry name as the engine prop to MonoApplications to list direct users. Omit it for the complete application gallery. MonoProductPage also accepts links for runtime guides after installation.
+    </MonoDisclosure>
+    <MonoDisclosure summary="Connect the picker to a homepage">
+      The [family homepage](/) pairs the picker with the hero in `MonoFamilyShowcase`. Pass `portraits` from `ferramenta-family/photography/family` as its `photos` prop. Selecting a tool changes the photograph, zoom view, title and links. The [catalog](/#engines) uses `MonoEngineCatalog` with `collapsible` to show the same tools with their sources and registry facts.
+    </MonoDisclosure>
+    <MonoDisclosure summary="View the React source">
+      <pre><code>{pickerSource}</code></pre>
+    </MonoDisclosure>
+  </MonoChapter>
+  <MonoChapter id="examples" label="03 / MonoExampleSwitch" title="Try the edge case" tone="graphite" lead="Keep the input fixed and change the requested unit. A short example can show both a useful result and the mistake a tool catches.">
+    <MonoExampleSwitch label="Convert one mile to" examples={[
+      {label:"Kilometers",value:"km",content:"1 mi = 1.609344 km"},
+      {label:"Feet",value:"ft",content:"1 mi = 5,280 ft"},
+      {label:"Kilograms",value:"kg",content:"A mile measures distance. A kilogram measures mass."}
+    ]}/>
+    <MonoDisclosure summary="Use the switch in MDX">
+      <pre><code>{`import { MonoExampleSwitch } from "ferramenta-family/monografie";
+
+<MonoExampleSwitch label="Convert one mile to" examples={[
+  {label:"Kilometers", value:"km", content:"1 mi = 1.609344 km"},
+  {label:"Feet", value:"ft", content:"1 mi = 5,280 ft"}
+]}/>`}</code></pre>
+    </MonoDisclosure>
+  </MonoChapter>
+  <MonoChapter id="chapters" label="04 / MonoChapter" title="Give each idea room" lead="Use paper for the main story, sheet for a change of topic and graphite for a demonstration that deserves a pause. Each chapter pairs a headline with a short introduction, then opens the full width for the example.">
+    <MonoDisclosure summary="Use a chapter in MDX">
+      <pre><code>{`import { MonoChapter } from "ferramenta-family/monografie";
+
+<MonoChapter id="examples" label="01 / Conversion" tone="sheet"
+  title="How far is a mile?" lead="Compare two units of distance.">
+  1 mi = 5,280 ft
+</MonoChapter>`}</code></pre>
+    </MonoDisclosure>
+
+    Load <code>ferramenta-family/monografie.css</code> once in your site shell. Place <code>MonoMagazine</code> inside <code>MonoPage</code> and put each chapter after the hero.
+
+    [Browse all homepage parts →](/kit/)
+
+  </MonoChapter>
+
+<MonoChapter id="demo" label="05 / MonoDemo" title="Show what changes." tone="sheet" lead="Pair a literal input with its result. Switch between cases to show the rule and the exception.">
+  <MonoDemo label="Input format" examples={[
+    {label:"Distance",value:"distance",input:"1 mi → ft",output:"5,280 ft"},
+    {label:"Mismatch",value:"mismatch",input:"1 mi → kg",output:"Incompatible units",explanation:"Length and mass measure different things."}
+  ]}/>
+  <h3>Give each example the full width</h3>
+  <MonoCompare label="Conversion preview" before={{label:"Source",meta:"recipe.txt",content:<code>Flour: 1 lb</code>}} after={{label:"Result",meta:"metric.txt",content:<code>Flour: 453.6 g</code>}} />
+  <MonoDisclosure summary="Use MonoCompare in MDX">
+    <pre><code>{`import { MonoCompare } from "ferramenta-family/monografie";
+
+<MonoCompare label="Conversion preview"
+  before={{label:"Source",content:<code>Flour: 1 lb</code>}}
+  after={{label:"Result",content:<code>Flour: 453.6 g</code>}}
+/>`}</code></pre>
+  </MonoDisclosure>
+  <MonoDisclosure summary="Use the demo in MDX">
+    <pre><code>{`import { MonoDemo } from "ferramenta-family/monografie";
+
+<MonoDemo label="Input format" examples={[
+  {label:"Distance",value:"distance",input:"1 mi → ft",output:"5,280 ft"},
+  {label:"Mismatch",value:"mismatch",input:"1 mi → kg",output:"Incompatible units"}
+]}/>`}</code></pre>
+  </MonoDisclosure>
+</MonoChapter>
+
+<MonoChapter
+  id="benchmark"
+  label="06 / MonoBenchmark"
+  title="Compare the same work."
+  lead="Switch the task and open the table. Both views use the same rows. On a product site, include the measurement conditions and link to the source."
+>
+  <SpeedChart />
+  <MonoDisclosure summary="Compare features with MonoFeatureMatrix">
+    <MonoFeatureMatrix
+      caption="Fictional conversion features"
+      exampleLabel="Conversion"
+      columns={[
+        { key: "sample", label: SAMPLE.title, own: true },
+        { key: "other", label: "Library A" },
+      ]}
+      rows={[
+        {
+          id: "metric",
+          label: "Metric units",
+          example: "2 km → 2,000 m",
+          support: { sample: true, other: true },
+        },
+        {
+          id: "fractions",
+          label: "Fractions",
+          example: "½ kg → 500 g",
+          support: { sample: true, other: false },
+        },
+        {
+          id: "negative",
+          label: "Negative values",
+          example: "−1 m → −100 cm",
+          support: { sample: true },
+        },
+      ]}
+    />
+
+    Supply one boolean per check. Omit a key to show an untested case.
+
+  </MonoDisclosure>
+  <MonoDisclosure summary="Compare test coverage with MonoCoverage">
+    <MonoCoverage
+      caption="Fictional unit conversion tests"
+      columns={[
+        { key: "distance", label: "Distance" },
+        { key: "mass", label: "Mass" },
+      ]}
+      rows={[
+        {
+          id: "sample",
+          label: SAMPLE.title,
+          own: true,
+          scores: { distance: { passed: 8, total: 8 }, mass: { passed: 5, total: 5 } },
+        },
+        {
+          id: "other",
+          label: "Library A",
+          scores: { distance: { passed: 7, total: 8 }, mass: null },
+        },
+      ]}
+    />
+    A missing measurement stays distinct from a failed test. Use one column per suite and supply
+    counts for each library.
+  </MonoDisclosure>
+  <MonoDisclosure summary="View the benchmark source">
+    <pre>
+      <code>{chartSource}</code>
+    </pre>
+  </MonoDisclosure>
+</MonoChapter>
+
+<MonoChapter id="install" label="07 / MonoInstall" title="One command at a time." tone="graphite" lead="Use a single command for one runtime. With two or more, visitors can choose which command to copy. These example packages are fictional.">
+  <MonoInstall commands={[
+    {value:"rust",label:"Rust",command:SAMPLE.install},
+    {value:"node",label:"Node.js",command:"npm install ferrometro"}
+  ]}/>
+  <MonoDisclosure summary="Use the installer in MDX">
+    <pre><code>{`import { MonoInstall } from "ferramenta-family/monografie";
+
+<MonoInstall commands={[
+  {value:"rust",label:"Rust",command:"cargo add ferrometro"},
+  {value:"node",label:"Node.js",command:"npm install ferrometro"}
+]}/>`}</code></pre>
+  </MonoDisclosure>
+</MonoChapter>
+
+<MonoChapter
+  id="product"
+  label="08 / MonoProductPage"
+  title="Start with a whole page."
+  lead="The template connects the opening, guide link and installation chapter. Compose the middle from examples, measurements and technical notes."
+>
+  <MonoSpread layout="balanced">
+    <div>
+      Use MonoSpread for two columns, MonoDisclosure for optional detail and MonoActions for related
+      destinations.
+      <MonoActions>
+        <MonoAction primary href="/kit/product/">
+          Open the product example →
+        </MonoAction>
+        <a href="/kit/docs/">Documentation</a>
+      </MonoActions>
+    </div>
+    <MonoDisclosure summary="Choose a column layout">
+      Leading gives the first column more space. Balanced gives both columns equal space. Trailing
+      gives the second column more space. On phones the content keeps its reading order.
+    </MonoDisclosure>
+  </MonoSpread>
+  <MonoDisclosure summary="View the complete React template">
+    <pre>
+      <code>{productSource}</code>
+    </pre>
+  </MonoDisclosure>
+</MonoChapter>
+
+<MonoChapter id="photography" label="Photography / MonoPhotograph" title="One tool, several distances." tone="sheet" lead="The fictional converter borrows Ferroni’s reader for this study. Give the opening a complete view, then show what the instrument does from a new angle." photo={{...opening, alt:"The reader marks an incoming roll of text.", position:"left"}}>
+  <MonoPhotograph {...velocity} alt="The view along the moving paper toward the pointer." />
+
+Resize the [product example](/kit/product/) vertically to see the full photograph stay in view. Above 1,000 pixels, wider windows give more space to the margins. The spread reaches 1,400 pixels when both dimensions allow it. In very short windows the photograph narrows independently of the text.
+
+  <MonoDisclosure summary="Read the family image prompt">
+    <pre><code>{prompt}</code></pre>
+  </MonoDisclosure>
+  <MonoDisclosure summary="Use photographs in React or MDX">
+    <pre><code>{`import { opening, capture, velocity } from "ferramenta-family/photography/ferroni";
+
+// Pass photo: opening and an instrumentLabel in the MonoProductPage hero.
+
+<MonoChapter id="example" label="01 / Matching" title="Read the date."
+  photo={{ ...capture, alt: "The three parts of a date are underlined.", position: "right" }}>
+  <MonoPhotograph {...velocity} alt="A roll of text running past the pointer." />
+</MonoChapter>`}</code></pre>
+  </MonoDisclosure>
+</MonoChapter>

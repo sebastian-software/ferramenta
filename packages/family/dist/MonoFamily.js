@@ -1,11 +1,13 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { displayName, familyTiers, optionalRunsOnTools, plannedRunsOnTools, relationsOf, runsOnTools, STATUS_MEANING, toolHref, WORKSHOP_REFERENCES, } from "./family.js";
 import { hasIdentity } from "./identity.js";
+import { MonoActions, MonoProductIcon, MonoSpread } from "./MonoMagazine.js";
 import { MonoInfoIcon } from "./MonoParts.js";
+import { catalog, Destinations, identity } from "./MonoShowcase.js";
 import { useToolFacts } from "./RegistryFacts.js";
-/* The family site's overview, on the Monografie page: every engine on its own
-   plate, the applications on light cards under their own logos, and the
+/* The family site's overview, on the Monografie page: engines on plates or in a
+   compact catalog, the applications on light cards under their own logos, and the
    workshop's two brands. Everything reads the registry; nothing is hardcoded. */
 const number = new Intl.NumberFormat("en-US");
 const KIND_LABEL = {
@@ -54,19 +56,43 @@ function Engine({ tool, hrefFor }) {
     const href = hrefFor(tool);
     return (_jsxs("article", { className: "mono-engine", id: tool.name, "aria-labelledby": `${tool.name}-title`, children: [_jsx("a", { id: tool.previousName, className: "mono-engine-plate", href: href, tabIndex: -1, "aria-hidden": "true", children: _jsx("span", { className: "ferra-instrument", "data-product": tool.name }) }), _jsxs("div", { className: "mono-engine-text", children: [_jsxs("h3", { id: `${tool.name}-title`, children: [_jsx("a", { href: href, children: name }), _jsx("span", { className: "mono-engine-status", title: STATUS_MEANING[tool.status], children: tool.status })] }), _jsx("p", { className: "mono-engine-subtitle", children: tool.editorial?.subtitle ?? tool.what }), _jsx("p", { children: tool.editorial?.introduction ?? tool.does }), _jsx(Relations, { tool: tool }), _jsx(Facts, { tool: tool }), _jsxs("a", { className: "mono-engine-link", href: href, children: ["Explore ", name, tool.docs === undefined && " on GitHub"] })] }), tool.editorial !== undefined && _jsx(EngineNotes, { name: name, notes: tool.editorial.notes })] }));
 }
-/** Every engine in the registry, in editorial order, each on its own plate. */
-export function MonoEngineCatalog({ hrefFor = toolHref }) {
-    const engines = [...familyTiers().engines].sort((a, b) => (a.editorial?.order ?? 99) - (b.editorial?.order ?? 99));
-    return (_jsx("div", { className: "mono-engines", children: engines.map((tool) => (_jsx(Engine, { tool: tool, hrefFor: hrefFor }, tool.name))) }));
+function CatalogEntry({ tool, href }) {
+    return (_jsxs("details", { className: "mono-catalog-entry", id: tool.name, name: "engines", children: [_jsxs("summary", { id: tool.previousName, children: [_jsx(MonoProductIcon, { product: identity(tool), size: 58 }), _jsx("strong", { children: displayName(tool) }), _jsx("span", { children: tool.editorial?.navigation ?? tool.job }), _jsx("span", { className: "mono-engine-status", title: STATUS_MEANING[tool.status], children: tool.status })] }), _jsxs(MonoSpread, { layout: "balanced", children: [_jsxs("div", { children: [_jsx("h3", { children: tool.what }), _jsx("p", { children: tool.editorial?.introduction ?? tool.does }), _jsx(Relations, { tool: tool }), _jsx(Facts, { tool: tool }), _jsx(MonoActions, { children: _jsx(Destinations, { tool: tool, href: href }) })] }), _jsx("div", { children: tool.editorial?.notes.map((note) => (_jsxs("div", { children: [_jsx("h3", { children: note.title }), _jsxs("p", { children: [note.body, " ", _jsx("a", { href: note.href, children: "Source \u2197" })] })] }, note.title))) })] })] }));
+}
+/** Every engine in the registry, in editorial order, on plates or in a compact list. */
+export function MonoEngineCatalog({ hrefFor = toolHref, collapsible = false, }) {
+    useEffect(() => {
+        if (!collapsible)
+            return;
+        function reveal() {
+            const target = document.getElementById(globalThis.location.hash.slice(1));
+            const entry = target?.closest("details.mono-catalog-entry");
+            if (entry instanceof HTMLDetailsElement) {
+                entry.open = true;
+                entry.scrollIntoView();
+            }
+        }
+        reveal();
+        globalThis.addEventListener("hashchange", reveal);
+        return () => {
+            globalThis.removeEventListener("hashchange", reveal);
+        };
+    }, [collapsible]);
+    if (collapsible)
+        return (_jsx("div", { className: "mono-catalog", children: catalog.map((tool) => (_jsx(CatalogEntry, { tool: tool, href: hrefFor(tool) }, tool.name))) }));
+    return (_jsx("div", { className: "mono-engines", children: catalog.map((tool) => (_jsx(Engine, { tool: tool, hrefFor: hrefFor }, tool.name))) }));
 }
 /** The applications, each on a light card under its own logo, in its own colors. */
-export function MonoApplications() {
-    return (_jsx("div", { className: "mono-applications", children: familyTiers().applications.map((tool) => {
+export function MonoApplications({ engine } = {}) {
+    const applications = familyTiers().applications.filter((tool) => engine === undefined || tool.runsOn?.includes(engine) === true);
+    if (applications.length === 0)
+        return null;
+    return (_jsx("div", { className: "mono-applications", "data-filtered": engine, children: applications.map((tool) => {
             const engines = runsOnTools(tool);
             const optional = optionalRunsOnTools(tool);
             const planned = plannedRunsOnTools(tool);
             const name = displayName(tool);
-            return (_jsxs("article", { className: "mono-application", children: [_jsx("span", { className: "mono-application-logo", "data-brand": tool.name, role: "img", "aria-label": name }), _jsx("h3", { children: name }), _jsxs("p", { children: [tool.what, ". ", tool.does] }), engines.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Runs on ", engines.map((engine) => displayName(engine)).join(", "), "."] })), optional.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Optional integration with ", joined(optional), "."] })), planned.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Planned: ", planned.map((engine) => displayName(engine)).join(", "), "."] })), _jsxs("a", { href: toolHref(tool), children: ["Explore ", name] })] }, tool.name));
+            return (_jsxs("article", { className: "mono-application", children: [_jsx("span", { className: "mono-application-logo", "data-brand": tool.name, role: "img", "aria-label": name }), _jsx("h3", { children: name }), _jsxs("p", { children: [tool.what, ". ", tool.does] }), engines.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Runs on ", engines.map((member) => displayName(member)).join(", "), "."] })), optional.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Optional integration with ", joined(optional), "."] })), planned.length > 0 && (_jsxs("p", { className: "mono-application-runs", children: ["Planned: ", planned.map((member) => displayName(member)).join(", "), "."] })), _jsxs("a", { href: toolHref(tool), children: ["Explore ", name] })] }, tool.name));
         }) }));
 }
 /** The workshop's two brands, unchanged, on a light ground. */

@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrocat/story-cards-change.png",
+  "sourceSha256": "69c712c5ea822e815f9aab19f2275a1482a1868d63b37cea4bf7bd29720e6193",
+  "width": 960,
+  "height": 540,
+  "sha256": "955ebcc72a8031839ad0d37bb992718a93d78a712af6717cb91fb2c2755772fd",
+  "encoder": "cwebp -m 6 -q 87"
+}

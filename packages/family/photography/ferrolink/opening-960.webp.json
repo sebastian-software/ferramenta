@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrolink/story-family-opening.png",
+  "sourceSha256": "e7cdd7c43e2abe6be985200231c2b84d449ba6328aab6f19b6e619c58610b382",
+  "width": 960,
+  "height": 540,
+  "sha256": "a47aa27af2d3c000fe1b5c1ae5b8a05bcc262df2ca8038d04b9aa3fa57edcbc4",
+  "encoder": "cwebp -m 6 -q 87"
+}

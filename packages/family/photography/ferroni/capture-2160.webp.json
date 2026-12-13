@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferroni/story-d-capture.png",
+  "sourceSha256": "957217271fe1bcbd8c46168027955e5412dc55adc5806dd59ea816b5d1c8fab6",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "4d5052885312307ba63aff9d80fc9077f912422b23be9f5438d0c5f60609017d",
+  "encoder": "cwebp -m 6 -q 87"
+}

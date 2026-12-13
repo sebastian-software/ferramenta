@@ -1,4 +1,4 @@
-import { type ReactNode, useId, useState } from "react";
+import { type ReactNode, useEffect, useId, useState } from "react";
 
 import {
   displayName,
@@ -13,12 +13,14 @@ import {
   toolHref,
   WORKSHOP_REFERENCES,
 } from "./family.js";
-import { hasIdentity } from "./identity.js";
+import { hasIdentity, type Identity } from "./identity.js";
+import { MonoActions, MonoProductIcon, MonoSpread } from "./MonoMagazine.js";
 import { MonoInfoIcon } from "./MonoParts.js";
+import { catalog, Destinations, identity } from "./MonoShowcase.js";
 import { useToolFacts } from "./RegistryFacts.js";
 
-/* The family site's overview, on the Monografie page: every engine on its own
-   plate, the applications on light cards under their own logos, and the
+/* The family site's overview, on the Monografie page: engines on plates or in a
+   compact catalog, the applications on light cards under their own logos, and the
    workshop's two brands. Everything reads the registry; nothing is hardcoded. */
 
 const number = new Intl.NumberFormat("en-US");
@@ -156,19 +158,80 @@ function Engine({ tool, hrefFor }: { tool: FamilyTool; hrefFor: (tool: FamilyToo
   );
 }
 
+function CatalogEntry({ tool, href }: { tool: FamilyTool; href: string }) {
+  return (
+    <details className="mono-catalog-entry" id={tool.name} name="engines">
+      <summary id={tool.previousName}>
+        <MonoProductIcon product={identity(tool)} size={58} />
+        <strong>{displayName(tool)}</strong>
+        <span>{tool.editorial?.navigation ?? tool.job}</span>
+        <span className="mono-engine-status" title={STATUS_MEANING[tool.status]}>
+          {tool.status}
+        </span>
+      </summary>
+      <MonoSpread layout="balanced">
+        <div>
+          <h3>{tool.what}</h3>
+          <p>{tool.editorial?.introduction ?? tool.does}</p>
+          <Relations tool={tool} />
+          <Facts tool={tool} />
+          <MonoActions>
+            <Destinations tool={tool} href={href} />
+          </MonoActions>
+        </div>
+        <div>
+          {tool.editorial?.notes.map((note) => (
+            <div key={note.title}>
+              <h3>{note.title}</h3>
+              <p>
+                {note.body} <a href={note.href}>Source ↗</a>
+              </p>
+            </div>
+          ))}
+        </div>
+      </MonoSpread>
+    </details>
+  );
+}
+
 export type MonoEngineCatalogProps = {
   /** Where each engine leads; its own site, else its repository. */
   hrefFor?: (tool: FamilyTool) => string;
+  collapsible?: boolean;
 };
 
-/** Every engine in the registry, in editorial order, each on its own plate. */
-export function MonoEngineCatalog({ hrefFor = toolHref }: MonoEngineCatalogProps) {
-  const engines = [...familyTiers().engines].sort(
-    (a, b) => (a.editorial?.order ?? 99) - (b.editorial?.order ?? 99),
-  );
+/** Every engine in the registry, in editorial order, on plates or in a compact list. */
+export function MonoEngineCatalog({
+  hrefFor = toolHref,
+  collapsible = false,
+}: MonoEngineCatalogProps) {
+  useEffect(() => {
+    if (!collapsible) return;
+    function reveal() {
+      const target = document.getElementById(globalThis.location.hash.slice(1));
+      const entry = target?.closest("details.mono-catalog-entry");
+      if (entry instanceof HTMLDetailsElement) {
+        entry.open = true;
+        entry.scrollIntoView();
+      }
+    }
+    reveal();
+    globalThis.addEventListener("hashchange", reveal);
+    return () => {
+      globalThis.removeEventListener("hashchange", reveal);
+    };
+  }, [collapsible]);
+  if (collapsible)
+    return (
+      <div className="mono-catalog">
+        {catalog.map((tool) => (
+          <CatalogEntry key={tool.name} tool={tool} href={hrefFor(tool)} />
+        ))}
+      </div>
+    );
   return (
     <div className="mono-engines">
-      {engines.map((tool) => (
+      {catalog.map((tool) => (
         <Engine key={tool.name} tool={tool} hrefFor={hrefFor} />
       ))}
     </div>
@@ -176,10 +239,14 @@ export function MonoEngineCatalog({ hrefFor = toolHref }: MonoEngineCatalogProps
 }
 
 /** The applications, each on a light card under its own logo, in its own colors. */
-export function MonoApplications() {
+export function MonoApplications({ engine }: { engine?: Identity } = {}) {
+  const applications = familyTiers().applications.filter(
+    (tool) => engine === undefined || tool.runsOn?.includes(engine) === true,
+  );
+  if (applications.length === 0) return null;
   return (
-    <div className="mono-applications">
-      {familyTiers().applications.map((tool) => {
+    <div className="mono-applications" data-filtered={engine}>
+      {applications.map((tool) => {
         const engines = runsOnTools(tool);
         const optional = optionalRunsOnTools(tool);
         const planned = plannedRunsOnTools(tool);
@@ -198,7 +265,7 @@ export function MonoApplications() {
             </p>
             {engines.length > 0 && (
               <p className="mono-application-runs">
-                Runs on {engines.map((engine) => displayName(engine)).join(", ")}.
+                Runs on {engines.map((member) => displayName(member)).join(", ")}.
               </p>
             )}
             {optional.length > 0 && (
@@ -206,7 +273,7 @@ export function MonoApplications() {
             )}
             {planned.length > 0 && (
               <p className="mono-application-runs">
-                Planned: {planned.map((engine) => displayName(engine)).join(", ")}.
+                Planned: {planned.map((member) => displayName(member)).join(", ")}.
               </p>
             )}
             <a href={toolHref(tool)}>Explore {name}</a>

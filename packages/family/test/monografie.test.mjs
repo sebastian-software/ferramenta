@@ -66,6 +66,11 @@ test("the header folds its links into a menu and names the release", () => {
     links: [createElement("a", { key: "guide", href: "/guide/" }, "Guide")],
   });
   assert.ok(html.includes('class="mono-header"'));
+  for (const product of ["ferroni", "ferramenta"]) {
+    assert.ok(html.includes(`class="mono-product-icon" data-product="${product}" data-art="32"`));
+  }
+  const footer = render(mono.MonoFooter, { product: "ferromark", home: "/" });
+  assert.ok(footer.includes('class="mono-product-icon" data-product="ferromark" data-art="32"'));
   assert.ok(html.includes('aria-expanded="false"'));
   assert.ok(html.includes('<li><a href="/guide/">Guide</a></li>'));
   assert.ok(html.includes("v1.2.3"));
