@@ -1,8 +1,8 @@
 {
   "master": "design/ferra/photography/ferrigura/story-family-opening.png",
-  "sourceSha256": "5783f418bea5adf5e38fe3d11fe132768c9b2a03785eed5606b8b897ba77a783",
+  "sourceSha256": "b8d82303c5dfaaaed1ea1b6280fc3b7a312a31e77230dba08bb32ea4754dfb6f",
   "width": 2160,
   "height": 1215,
-  "sha256": "1f7894bfb30f84b6f3c65e5a2fc2f28c385d1d8dd0e623dfd3a53f48a9514cdf",
+  "sha256": "d0861f261a05ba93d0c11ca01c718c7a76d6a8eb7038530b69468d43426b8521",
   "encoder": "cwebp -m 6 -q 87"
 }

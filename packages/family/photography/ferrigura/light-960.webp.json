@@ -1,8 +1,8 @@
 {
-  "master": "design/ferra/photography/ferrigura/story-arm-light.png",
-  "sourceSha256": "4c7d401c2ff017a837d5e89ac764c5a415891a7333e3a94c92f17ebe74cc69b2",
+  "master": "design/ferra/photography/ferrigura/story-board-light.png",
+  "sourceSha256": "0e1f5d95d2806ddcaac67bf2f5b9c42be6dc9c1b8b4c4ba453c706775ae4bf1a",
   "width": 960,
   "height": 540,
-  "sha256": "f49759919ad0f774cb15e8b58bea476cf60a0033af055f4c08b27fa96563a7ef",
+  "sha256": "a86106e82b5421d32037a4fe35543b7746d37d07c61c77b99aeba6220f1057fa",
   "encoder": "cwebp -m 6 -q 87"
 }

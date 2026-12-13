@@ -1,8 +1,0 @@
-{
-  "model": "gemini-nano-banana-3",
-  "prompt": "Photograph the SAME jointed iron drafting pantograph in the reference for an editorial story on Ferrigura, a Rust engine that turns Mermaid diagram text into SVG diagrams without a browser. Use it as a metaphor. Show this drafting workshop from a completely different angle and crop than the wide reference. Riveted dark steel with subtle orange oxidation on edges, red enamel mechanical pen, cream uncoated paper with tooth, worn charcoal metal workbench. Warm diagonal sunlight, long angular shadows, cool reflected highlights, tactile editorial still photography, realistic proportions and understated precise instruments. No CGI gloss, steampunk, branding, captions, overlays or watermarks. Intimate overhead macro of a typographer measuring a label. A small precise steel divider tool with its two points exactly spanning the word 'Review' in elegant dark sans type centered in a thin outlined flowchart box on ivory paper. Fine pencil layout ticks on the box edges. Red drawing pen resting beyond. No other words.",
-  "references": ["story-family-opening.png"],
-  "size": "2K",
-  "aspect": "16:9",
-  "sha256": "d4fddc91cc3d61cb77b3d214b4b6b61856661a97302b8447cf54a607ef3dd27a"
-}

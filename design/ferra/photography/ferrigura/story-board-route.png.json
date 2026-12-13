@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Shoot a new image from the same Ferrigura campaign. Reference is for material, light, handwriting and prop continuity ONLY. Move the camera much closer to a DIFFERENT detail of that 1960s architect's workbench, striking fresh composition filling the frame, readable as a small thumbnail. Never repeat the original wide tableau. Warm directional low sunshine, deep shadows, blackened steel, orange accents, honeyed worn wood and ivory drafting paper tooth. Highly tactile realist editorial photograph, natural precise tools. Ferrigura turns text into a flowchart. Black fine rectangular outlines are rubber stamped, then labeled by hand in neat draftsman's uppercase and connected with precise black ink arrows from edge to edge. Subtle pencil construction marks. Only the specified text. No caption, no CGI, no gadgets. Top down bold graphic photograph. On a diagonal across the frame a plain dark steel straightedge with totally blank ungraduated surface, NO ruler measurement marks or numbers anywhere, rests exactly parallel to and 4 mm below a single perfectly straight horizontal sequence of three boxes READ → PARSE → DRAW connected by two arrows. Perfect horizontal alignment on a single baseline. Large translucent amber set square sits snugly against the lower edge of ruler and throws a golden shadow. No hand, no other steps.",
+  "references": ["story-family-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "7bf32a935ee3eb01b146da571f26516770753ee4007c8978c3e1cb9e641b208e"
+}
