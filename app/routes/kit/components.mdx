@@ -13,6 +13,7 @@ import {
   MonoFeatureMatrix,
   MonoDisclosure,
   MonoInstall,
+  MonoCompare,
   MonoDemo,
   MonoActions,
   MonoSpread,
@@ -109,6 +110,16 @@ import { opening } from "ferramenta-family/photography/ferrisma";
     {label:"Distance",value:"distance",input:"1 mi → ft",output:"5,280 ft"},
     {label:"Mismatch",value:"mismatch",input:"1 mi → kg",output:"Incompatible units",explanation:"Length and mass measure different things."}
   ]}/>
+  <h3>Give each example the full width</h3>
+  <MonoCompare label="Conversion preview" before={{label:"Source",meta:"recipe.txt",content:<code>Flour: 1 lb</code>}} after={{label:"Result",meta:"metric.txt",content:<code>Flour: 453.6 g</code>}} />
+  <MonoDisclosure summary="Use MonoCompare in MDX">
+    <pre><code>{`import { MonoCompare } from "ferramenta-family/monografie";
+
+<MonoCompare label="Conversion preview"
+  before={{label:"Source",content:<code>Flour: 1 lb</code>}}
+  after={{label:"Result",content:<code>Flour: 453.6 g</code>}}
+/>`}</code></pre>
+  </MonoDisclosure>
   <MonoDisclosure summary="Use the demo in MDX">
     <pre><code>{`import { MonoDemo } from "ferramenta-family/monografie";
 

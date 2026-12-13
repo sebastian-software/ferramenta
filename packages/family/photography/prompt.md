@@ -29,3 +29,7 @@ Follow the same field guide through the chapters. Let indentation group moss and
 ## Family portraits
 
 Use the open tool case for the family. Each compartment holds a separate instrument. For a new engine, use the Ferroni arch as a reference for the light and materials. Give the tool its own silhouette and show the result of its work. A disconnected plug marks a broken reference, for example. Once a portrait is selected, use that instrument as the reference for the rest of its product story. The exact briefs live with the masters under `design/ferra/photography/<product>/`.
+
+## Ferriki
+
+Follow one three-color press from the first plain and highlighted proofs to a finished stack of documentation. Keep the petrol, vermilion and ochre rollers, cast iron frame and ivory paper from `design/ferra/photography/ferriki/story-family-opening.png`. Move close for the guide wheel and bearing. Show the palette on both light and dark stock, and use the printer’s loupe to inspect registration. The code specimens on the site supply the actual output.

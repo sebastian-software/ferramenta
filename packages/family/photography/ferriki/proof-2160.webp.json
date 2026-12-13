@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferriki/story-ink-proof.png",
+  "sourceSha256": "aadda66199fa5877a0eb2cab641744ad0d452774250757a15e1466068b178c46",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "228cd1fbab82ba57229c389d7cc19c5d63ab7896bd308e94efadf57ee06ca241",
+  "encoder": "cwebp -m 6 -q 87"
+}

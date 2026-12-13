@@ -47,6 +47,35 @@ export function MonoDemo({
   );
 }
 
+type ComparisonSide = { label: string; meta?: ReactNode; content: ReactNode };
+export type MonoCompareProps = { label: string; before: ComparisonSide; after: ComparisonSide };
+
+/** Keep both specimens available in static HTML. A single view gives long samples more room. */
+export function MonoCompare({ label, before, after }: MonoCompareProps) {
+  const { current, controls } = useChoice(label, [
+    { value: "both", label: "Both" },
+    { value: "before", label: before.label },
+    { value: "after", label: after.label },
+  ]);
+  return (
+    <div className="mono-compare">
+      {controls}
+      <MonoFacing data-view={current?.value} aria-live="polite">
+        {current?.value !== "after" && (
+          <MonoSheet label={before.label} meta={before.meta}>
+            {before.content}
+          </MonoSheet>
+        )}
+        {current?.value !== "before" && (
+          <MonoSheet label={after.label} meta={after.meta}>
+            {after.content}
+          </MonoSheet>
+        )}
+      </MonoFacing>
+    </div>
+  );
+}
+
 function Command({ command }: { command: string }) {
   const [status, setStatus] = useState("");
   async function copy() {

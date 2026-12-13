@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferriki/story-ink-grammar.png",
+  "sourceSha256": "beb7f7ff8cd733ae590c6454f25a25ee4919a076b2e1c0cd1008c63c3ac3db24",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "2f5eac040fb7a9f248e9f9c162797a3c78596fde294467ceef16d0505891c60d",
+  "encoder": "cwebp -m 6 -q 87"
+}
