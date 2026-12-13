@@ -5,6 +5,7 @@ import {
   MonoProductPage,
   MonoSpread,
 } from "ferramenta-family/monografie";
+import { opening } from "ferramenta-family/photography/ferroni";
 
 import { SAMPLE } from "./sample";
 import { SpeedChart } from "./SpeedChart";
@@ -14,8 +15,9 @@ export function ProductExample() {
     <MonoProductPage
       hero={{
         title: SAMPLE.title,
-        product: "ferrisma",
-        instrumentLabel: "Ferrisma’s instrument, borrowed for this fictional converter",
+        product: "ferroni",
+        photo: opening,
+        instrumentLabel: "Ferroni’s optical reader marking matches on a roll of paper",
         kicker: "Component kit · Fictional product",
         subtitle: "A unit converter for Rust.",
         pitch:
