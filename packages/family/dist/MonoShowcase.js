@@ -11,7 +11,7 @@ export function identity(tool) {
     return tool.name;
 }
 export function Destinations({ tool, href }) {
-    return (_jsxs(_Fragment, { children: [_jsxs(MonoAction, { primary: true, href: href, children: ["Explore ", displayName(tool), " \u2197"] }), href !== tool.repo && _jsx("a", { href: tool.repo, children: "GitHub \u2197" })] }));
+    return (_jsxs(_Fragment, { children: [_jsxs(MonoAction, { primary: true, href: href, children: ["Explore ", displayName(tool), "\u00A0\u2197"] }), href !== tool.repo && _jsx("a", { href: tool.repo, children: "GitHub\u00A0\u2197" })] }));
 }
 function instrumentLabel(photo, tool) {
     if (photo)
@@ -26,7 +26,7 @@ export function MonoFamilyShowcase({ photos }) {
     const tool = catalog.find((item) => item.name === product);
     const title = displayName(product);
     const photo = photos?.[product];
-    return (_jsx(MonoMagazineHero, { product: product, photo: photo, instrumentLabel: instrumentLabel(photo, tool), kicker: tool ? `${tool.what} · ${tool.status}` : `Open source by ${WORKSHOP.name}`, title: title, subtitle: tool?.editorial?.subtitle ?? "Independent Rust engines for developer tools.", actions: tool ? (_jsx(Destinations, { tool: tool, href: toolHref(tool) })) : (_jsxs(_Fragment, { children: [_jsxs(MonoAction, { primary: true, href: "#engines", children: ["Explore ", catalog.length, " engines"] }), _jsx("a", { href: "#approach", children: "Our approach \u2193" })] })), picker: _jsx(MonoToolPicker, { label: "Preview a tool", products: ["ferramenta", ...catalog.map((item) => identity(item))], value: product, onChange: (next, pointer) => {
+    return (_jsx(MonoMagazineHero, { product: product, photo: photo, instrumentLabel: instrumentLabel(photo, tool), kicker: tool ? `${tool.what} · ${tool.status}` : `Open source by ${WORKSHOP.name}`, title: title, subtitle: tool?.editorial?.subtitle ?? "Independent Rust engines for developer tools.", actions: tool ? (_jsx(Destinations, { tool: tool, href: toolHref(tool) })) : (_jsxs(_Fragment, { children: [_jsxs(MonoAction, { primary: true, href: "#engines", children: ["Explore ", catalog.length, " engines"] }), _jsx("a", { href: "#approach", children: "Our approach\u00A0\u2193" })] })), picker: _jsx(MonoToolPicker, { label: "Preview a tool", products: ["ferramenta", ...catalog.map((item) => identity(item))], value: product, onChange: (next, pointer) => {
                 select(next);
                 if (pointer)
                     globalThis.scrollTo({ top: 0, behavior: "instant" });

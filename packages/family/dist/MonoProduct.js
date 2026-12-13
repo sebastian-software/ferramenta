@@ -56,5 +56,5 @@ export function MonoProductPage({ hero, guide, install, children, links }) {
     const { pitch, ...opening } = hero;
     const { commands, label, ...closing } = install;
     const hasCommands = commands.length > 0;
-    return (_jsxs(MonoMagazine, { children: [_jsx(MonoMagazineHero, { ...opening, actions: _jsxs(_Fragment, { children: [_jsx(MonoAction, { primary: true, href: hasCommands ? "#install" : guide, children: "Get started" }), hasCommands && _jsx("a", { href: guide, children: "Read the guide \u2192" })] }), children: pitch }), children, hasCommands && (_jsxs(MonoChapter, { ...closing, id: "install", label: label, children: [_jsx(MonoInstall, { commands: commands }), links ?? _jsx("a", { href: guide, children: "Read the guide \u2192" })] }))] }));
+    return (_jsxs(MonoMagazine, { children: [_jsx(MonoMagazineHero, { ...opening, actions: _jsxs(_Fragment, { children: [_jsx(MonoAction, { primary: true, href: hasCommands ? "#install" : guide, children: "Get started" }), hasCommands && _jsx("a", { href: guide, children: "Read the guide\u00A0\u2192" })] }), children: pitch }), children, hasCommands && (_jsxs(MonoChapter, { ...closing, id: "install", label: label, children: [_jsx(MonoInstall, { commands: commands }), links ?? _jsx("a", { href: guide, children: "Read the guide\u00A0\u2192" })] }))] }));
 }

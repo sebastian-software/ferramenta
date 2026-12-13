@@ -68,7 +68,7 @@ function Approach() {
           {note && (
             <MonoDisclosure summary="How do you trace a failed match?">
               <p>
-                {note.body} <a href={note.href}>Read the decision ↗</a>
+                {note.body} <a href={note.href}>Read the decision&nbsp;↗</a>
               </p>
             </MonoDisclosure>
           )}
@@ -120,7 +120,7 @@ function DiagramExample() {
           <p>
             {displayName(tool)} · {tool.job}
           </p>
-          <a href={toolHref(tool)}>Explore {displayName(tool)} ↗</a>
+          <a href={toolHref(tool)}>Explore {displayName(tool)}&nbsp;↗</a>
         </>
       }
     >
@@ -174,9 +174,9 @@ export default function HomePage() {
               </p>
               <MonoActions>
                 <MonoAction primary href={WORKSHOP.consulting}>
-                  Work with us ↗
+                  Work with us&nbsp;↗
                 </MonoAction>
-                <a href={WORKSHOP.openSource}>Open source ↗</a>
+                <a href={WORKSHOP.openSource}>Open source&nbsp;↗</a>
               </MonoActions>
             </>
           }
