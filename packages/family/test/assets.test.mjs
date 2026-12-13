@@ -1,4 +1,4 @@
-// cspell:words ferrixel
+// cspell:words ferrixel ferrigura
 /**
  * What the package ships: its entries and stylesheets, the line-icon sprite,
  * and the members' identity pictures with their provenance.
@@ -30,6 +30,7 @@ test("the package exports the registry, the root entry, Monografie and its Ardo 
     "./photography/*",
     "./photography/prompt.md",
     "./registry",
+    "./syntax",
   ]);
   assert.equal(manifest.exports["./registry"].default, "./dist/family.js");
   for (const directory of ["dist", "styles", "icons", "ferra", "markdown", "photography"]) {
@@ -140,6 +141,7 @@ test("the workshop's logos ship unchanged", async () => {
 test("each workshop image has both sizes and a traceable master", async () => {
   for (const [product, shots] of Object.entries({
     ...Object.fromEntries(mono.IDENTITIES.map((name) => [name, ["opening"]])),
+    ferrigura: ["opening", "draft", "type", "route", "light", "check"],
     ferrocat: ["opening", "change", "plural", "audit", "edit", "speed"],
     ferriki: ["opening", "proof", "motion", "grammar", "palette", "register", "finished"],
     ferroni: ["opening", "capture", "velocity", "scanner", "limit"],

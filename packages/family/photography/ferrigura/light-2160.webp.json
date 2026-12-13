@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrigura/story-arm-light.png",
+  "sourceSha256": "4c7d401c2ff017a837d5e89ac764c5a415891a7333e3a94c92f17ebe74cc69b2",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "98e4936f0dbaf855bb7042c1457008f2df1ac20353727640bbc7a0afbce60567",
+  "encoder": "cwebp -m 6 -q 87"
+}
