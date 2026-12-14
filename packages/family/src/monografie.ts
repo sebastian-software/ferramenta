@@ -76,6 +76,8 @@ export {
   MonoDisclosure,
   MonoExampleSwitch,
   type MonoExampleSwitchProps,
+  MonoImageCompare,
+  type MonoImageCompareProps,
   MonoMagazine,
   MonoMagazineHero,
   type MonoMagazineHeroProps,

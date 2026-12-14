@@ -71,3 +71,17 @@ export type MonoExampleSwitchProps = {
     }>;
 };
 export declare function MonoExampleSwitch({ label, examples }: MonoExampleSwitchProps): import("react").JSX.Element | null;
+type ImageSide = {
+    src: string;
+    label: string;
+};
+export type MonoImageCompareProps = {
+    alt: string;
+    left: ImageSide;
+    right: ImageSide;
+    width: number;
+    height: number;
+};
+/** Compare registered images with the same dimensions, including by keyboard. */
+export declare function MonoImageCompare({ alt, left, right, width, height }: MonoImageCompareProps): import("react").JSX.Element;
+export {};

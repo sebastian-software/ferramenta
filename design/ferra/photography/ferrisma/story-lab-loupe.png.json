@@ -1,0 +1,9 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Macro still life at the same dark steel bench as the reference. Old black brass photographers loupe upright sitting on a black and white contact sheet strip of small mountain photographs. Looking obliquely down through the glass we see the fine grain of one enlarged mountain peak. Shallow focus on glass, brass, paper fibre and the single sharp crag. Place loupe left of center, a tiny orange grease pencil in the far background. No enlarger, no hands. Match the reference lighting and materials exactly. Authentic analog photographic workshop, warm shaft of sunlight from upper right, inky shadows, quiet editorial realism. No text or branding.",
+  "references": ["story-family-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "5075709a41d60ffec4857469b73944f0e70134192a16a7808cd5c523d58948cf",
+  "originalJpegSha256": "05a8d7d0fd5893b15d5d9d367a7f815eb4e782cfc7f50ea6708fa6882db764dc"
+}

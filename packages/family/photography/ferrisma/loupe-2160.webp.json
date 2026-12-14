@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrisma/story-lab-loupe.png",
+  "sourceSha256": "5075709a41d60ffec4857469b73944f0e70134192a16a7808cd5c523d58948cf",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "e4d658a2d732d1bc0db1ccfb4a8a1ac5ccb40b9a755dec47d384061eb4d68813",
+  "encoder": "cwebp -m 6 -q 87"
+}

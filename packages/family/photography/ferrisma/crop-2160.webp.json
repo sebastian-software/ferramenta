@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrisma/story-lab-crop.png",
+  "sourceSha256": "c1de9798a0cdcdf93e0c6902719d3b6ba67a975c349ef1d06a9f152615dddffb",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "0a66eba74cf6ca4f1f2e28c9bd149d478fd2b1ab4db4b295753e337e01fe54bb",
+  "encoder": "cwebp -m 6 -q 87"
+}
