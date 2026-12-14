@@ -1,4 +1,4 @@
-// cspell:words ferrixel ferrigura
+// cspell:words ferrixel ferrigura ferrolink
 /**
  * What the package ships: its entries and stylesheets, the line-icon sprite,
  * and the members' identity pictures with their provenance.
@@ -146,6 +146,7 @@ test("each workshop image has both sizes and a traceable master", async () => {
     ferrocat: ["opening", "change", "plural", "audit", "edit", "speed"],
     ferriki: ["opening", "proof", "motion", "grammar", "palette", "register", "finished"],
     ferroni: ["opening", "capture", "velocity", "scanner", "limit"],
+    ferrolink: ["opening", "repair", "paths", "versions", "audit", "scan"],
     ferromark: ["opening", "indent", "motion", "revision", "index", "workshop"],
   })) {
     const root = new URL(`../photography/${product}/`, import.meta.url);

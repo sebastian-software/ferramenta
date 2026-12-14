@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Take a new editorial photograph at this SAME vintage telephone switchboard in the same workshop. Ferrolink checks internal links, fragments and assets in a static HTML build offline. Connecting patch cords stand for the paths. Keep rust freckles, blackened cast iron, solid brass jacks, short woven black cords, a single vermilion red cord, cream typed cards in clips. Low warm oblique window light, deep shadows, raking texture, cool rim light. Believable analog equipment. Each shot a fresh detail, never a full view of the reference. No fantasy machinery, CGI, overlays, captions, logos, screens or extra lettering. Macro action shot from a low oblique angle. An adult technician's thumb and forefinger hold the insulated red plug, steel tip halfway into its brass jack. Red cable trails down from handle. The tiny typewritten paper label alongside clearly reads \"#install\". Focus on where the tip meets the hole.",
+  "references": ["story-family-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "af59bc1bc996466bd09850971a10783fc8d7fd555eb18d1df2aeafefda133ecf"
+}

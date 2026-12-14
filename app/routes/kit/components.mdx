@@ -16,6 +16,7 @@ import {
   MonoInstall,
   MonoCompare,
   MonoFileTree,
+  MonoSourceLines,
   MonoRenderedCode,
   MonoDemo,
   MonoActions,
@@ -118,6 +119,14 @@ import { opening } from "ferramenta-family/photography/ferrisma";
   <MonoDisclosure summary="Highlight source with the shared paper theme">
     Use <code>paperTheme</code> from <code>ferramenta-family/syntax</code> with Ardo’s <code>highlightCode</code> at build time. The same theme works with Ferriki directly.
     <MonoRenderedCode caption="Mermaid · paperTheme" html={mermaidExample.html} />
+  </MonoDisclosure>
+  <MonoDisclosure summary="Mark a reported line with MonoSourceLines">
+    <MonoSourceLines marked={[2]} lines={[
+      {tokens:[{text:"flour = 250 g"}]},
+      {tokens:[{text:"milk = 1 cup"}]},
+      {tokens:[{text:"salt = 5 g"}]}
+    ]} />
+    <p>The second line needs a volume conversion. Pass one-based report numbers in <code>marked</code>. Each token supplies its text and an optional color from the syntax theme.</p>
   </MonoDisclosure>
   <MonoDisclosure summary="Show file results with MonoFileTree">
     <MonoFileTree label="Recipe files" files={[

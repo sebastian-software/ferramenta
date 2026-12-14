@@ -18,6 +18,7 @@ import {
   MonoMagazineHero,
   MonoProductIcon,
   MonoProductPage,
+  MonoSourceLines,
 } from "../dist/monografie.js";
 import { assertInOrder, render } from "./helpers.mjs";
 
@@ -208,4 +209,13 @@ test("the file tree groups shared folders and names each outcome", () => {
     ],
     "file results",
   );
+});
+
+test("numbered source escapes HTML and marks one-based diagnostic lines", () => {
+  const html = render(MonoSourceLines, {
+    marked: [2],
+    lines: [{ tokens: [{ text: "first" }] }, { tokens: [{ text: "<img>" }] }],
+  });
+  assert.equal(html.split("data-marked").length, 2);
+  assertInOrder(html, ["first", "data-marked", "&lt;img&gt;"], "reported line");
 });

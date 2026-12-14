@@ -13,5 +13,6 @@ export { MonoAction, MonoClosing, MonoColophon, MonoEngraving, MonoInfoIcon, Mon
 export { MonoBenchmark, MonoCompare, MonoDemo, MonoInstall, MonoProductPage, } from "./MonoProduct.js";
 export { MonoBenchmarkTable, MonoComparisonTable, MonoGuideNavigation, MonoReadingLayout, MonoReadingTable, MonoSectionRail, MonoTable, MonoTableViewport, } from "./MonoReading.js";
 export { MonoFamilyShowcase } from "./MonoShowcase.js";
+export { MonoSourceLines, } from "./MonoSourceLines.js";
 export { MonoCaption, MonoCard, MonoCards, MonoCredit, MonoFacing, MonoProofs, MonoSheet, MonoTerms, MonoVerdict, MonoWide, } from "./MonoSpecimens.js";
 export { RegistryFacts, useToolFacts } from "./RegistryFacts.js";

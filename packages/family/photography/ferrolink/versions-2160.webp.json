@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrolink/story-cord-versions.png",
+  "sourceSha256": "342ff35bc6ff3201cf2a1e981edaef1d5d2b2a4fd4e50bce417293ef46dbb8bd",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "f1fb757afd835389e167de3787be6f8148fc4c2f0aab8d73d7de23ac945d4402",
+  "encoder": "cwebp -m 6 -q 87"
+}
