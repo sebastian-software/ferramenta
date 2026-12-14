@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Photograph a new close-up for Ferralk, a Rust file search engine, in the same real archive as the reference. Keep the heavy dark steel drawer, worn warm wooden desk, orange tabs, cream edge-notched paper cards with round holes along all edges and occasional V notches, black typewriter text and long needle with turned wooden handle as appropriate. Material and color continuity ONLY: every shot must be a dramatically different angle and crop than the wide reference. Strong graphic composition legible on mobile. Directional warm raking window light, tactile paper grain, natural long shadows, editorial photographic realism. No extra lettering, fantasy machines, logos or overlays. Intimate macro of sorting. A person's hand holds one wooden-handled long steel sorting needle horizontally, threading it through an aligned round hole in the top left corner of a small stack of punched cards hanging vertically from the needle. The front card reads \"src/main.ts\" only. Clearly show the needle emerging towards camera. Dark background, no drawers in view.",
+  "references": ["story-family-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "4980226b3dbe1538ad24dc1e832c366736b13638d91ee25358eecc4aefb92d9d"
+}

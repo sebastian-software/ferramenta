@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferralk/story-archive-proof.png",
+  "sourceSha256": "66947ffd3f0c50bd3a4fe4a522a4817f47fcd4b5aa1ce5827233d9427054d868",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "0360d4357dafab8719ac89eeb2606451e4065712d17384b00975765bca91c193",
+  "encoder": "cwebp -m 6 -q 87"
+}

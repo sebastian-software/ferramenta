@@ -68,6 +68,7 @@ export {
   MonoWorkshop,
 } from "./MonoFamily.js";
 export { MonoFeatureMatrix, type MonoFeatureMatrixProps } from "./MonoFeatureMatrix.js";
+export { type MonoFileEntry, MonoFileTree, type MonoFileTreeProps } from "./MonoFileTree.js";
 export {
   MonoActions,
   MonoChapter,
@@ -106,6 +107,7 @@ export {
   MonoSection,
   type MonoSectionProps,
 } from "./MonoParts.js";
+
 export {
   MonoBenchmark,
   type MonoBenchmarkProps,
@@ -118,7 +120,6 @@ export {
   MonoProductPage,
   type MonoProductPageProps,
 } from "./MonoProduct.js";
-
 export {
   MonoBenchmarkTable,
   MonoComparisonTable,

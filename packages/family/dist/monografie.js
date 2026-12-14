@@ -7,6 +7,7 @@ export { MonoCode, MonoCodePair, MonoDiagram, MonoRenderedCode, } from "./MonoDo
 export { MonoArticle, MonoBars, MonoChoices, MonoColumns, MonoExample, MonoFeatureGrid, MonoMeasured, MonoMedia, MonoSelect, MonoSteps, MonoTabs, MonoToggle, } from "./MonoDocsParts.js";
 export { MonoApplications, MonoEngineCatalog, MonoWorkshop, } from "./MonoFamily.js";
 export { MonoFeatureMatrix } from "./MonoFeatureMatrix.js";
+export { MonoFileTree } from "./MonoFileTree.js";
 export { MonoActions, MonoChapter, MonoDisclosure, MonoExampleSwitch, MonoMagazine, MonoMagazineHero, MonoPhotograph, MonoProductIcon, MonoSpread, MonoToolPicker, } from "./MonoMagazine.js";
 export { MonoAction, MonoClosing, MonoColophon, MonoEngraving, MonoInfoIcon, MonoLeadIn, MonoOpening, MonoPassage, MonoSection, } from "./MonoParts.js";
 export { MonoBenchmark, MonoCompare, MonoDemo, MonoInstall, MonoProductPage, } from "./MonoProduct.js";

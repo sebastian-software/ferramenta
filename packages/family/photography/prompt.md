@@ -39,3 +39,7 @@ Follow one three-color press from the first plain and highlighted proofs to a fi
 Use the drafting board in `design/ferra/photography/ferrigura/story-family-opening.png`. A rubber stamp prints only the frame. Show its hollow rectangular face and a test impression. Letter each step by hand and connect the frames with ruled arrows. Trace every branch before accepting a shot. The error path runs from “Valid?” through “Show error” to “Fix input.”
 
 Move close to the stamp for a cache hit, the straightedge for alignment and the stencil for text measurement. Pair a cyanotype with its paper original for the two color schemes. Inspect the overlay under a magnifier for the comparison with Mermaid.
+
+## Ferralk
+
+Start with the steel card file in `design/ferra/photography/ferralk/story-family-opening.png`. Leave one drawer closed. Show the orange dividers for the folders a query names. Follow the sorting needle through the aligned holes in the cards and pull back to see several trays searched in parallel. Put two nearly identical byte sequences side by side, then inspect the notches under a folding magnifier.
