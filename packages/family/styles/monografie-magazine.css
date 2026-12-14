@@ -622,3 +622,42 @@
     order: -1;
   }
 }
+
+.mono .mono-file-tree,
+.mono .mono-file-tree ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font: 400 14px/1.55 var(--mono-mono);
+  color: var(--mono-ink);
+}
+.mono .mono-file-tree ul {
+  margin-inline-start: 0.4em;
+  padding-inline-start: 1.2em;
+  border-inline-start: 1px solid var(--mono-hair);
+}
+.mono .mono-file-tree li {
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+}
+.mono .mono-file-tree li:has(> code) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1em;
+  color: var(--mono-ink-2);
+}
+.mono .mono-file-tree code {
+  font: inherit;
+}
+.mono .mono-file-tree span {
+  font: 400 13px/1.5 var(--mono-sans);
+}
+.mono .mono-file-tree li[data-selected] :is(code, span) {
+  color: var(--mono-oxide);
+  font-weight: 600;
+}
+.mono .mono-file-tree li[data-selected] span::before {
+  content: "✓ ";
+}

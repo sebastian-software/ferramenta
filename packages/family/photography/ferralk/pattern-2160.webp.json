@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferralk/story-archive-pattern.png",
+  "sourceSha256": "4980226b3dbe1538ad24dc1e832c366736b13638d91ee25358eecc4aefb92d9d",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "d8969ec8a98aa3f734ec3199f2d70e0d13a7425632ffac73781e6ced9640412c",
+  "encoder": "cwebp -m 6 -q 87"
+}

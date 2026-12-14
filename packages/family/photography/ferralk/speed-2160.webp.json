@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferralk/story-archive-speed.png",
+  "sourceSha256": "1430935f304d294a76af3c440edcdcf5f6f899556f1371969dd68cd32e0599e2",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "4b604bece17cdbfe4d28c919a9f6813c69a8ebc48ed7c84867692d38f30d7a5b",
+  "encoder": "cwebp -m 6 -q 87"
+}

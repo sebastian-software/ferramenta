@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferralk/story-archive-roots.png",
+  "sourceSha256": "a8cbe84a2eda44a282cd38cb86e5f280eb6d46a03df2a73a834017eee503bb9a",
+  "width": 960,
+  "height": 540,
+  "sha256": "5a34bea79f818fe211291f652e497754a471e3acc30a85d717afa1e28ced8df0",
+  "encoder": "cwebp -m 6 -q 87"
+}

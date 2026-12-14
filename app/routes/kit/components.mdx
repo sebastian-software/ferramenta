@@ -15,6 +15,7 @@ import {
   MonoDisclosure,
   MonoInstall,
   MonoCompare,
+  MonoFileTree,
   MonoRenderedCode,
   MonoDemo,
   MonoActions,
@@ -117,6 +118,13 @@ import { opening } from "ferramenta-family/photography/ferrisma";
   <MonoDisclosure summary="Highlight source with the shared paper theme">
     Use <code>paperTheme</code> from <code>ferramenta-family/syntax</code> with Ardo’s <code>highlightCode</code> at build time. The same theme works with Ferriki directly.
     <MonoRenderedCode caption="Mermaid · paperTheme" html={mermaidExample.html} />
+  </MonoDisclosure>
+  <MonoDisclosure summary="Show file results with MonoFileTree">
+    <MonoFileTree label="Recipe files" files={[
+      {path:"recipes/bread.txt",status:"Converted",selected:true},
+      {path:"recipes/drafts/pie.txt",status:"Skipped"},
+      {path:"recipes/soup.txt",status:"Converted",selected:true}
+    ]} />
   </MonoDisclosure>
   <MonoDisclosure summary="Use MonoCompare in MDX">
     <pre><code>{`import { MonoCompare } from "ferramenta-family/monografie";

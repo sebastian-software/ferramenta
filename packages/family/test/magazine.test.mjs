@@ -13,6 +13,7 @@ import {
   MonoExampleSwitch,
   MonoFamilyShowcase,
   MonoFeatureMatrix,
+  MonoFileTree,
   MonoInstall,
   MonoMagazineHero,
   MonoProductIcon,
@@ -182,4 +183,29 @@ test("a photo replaces the opening cutout and keeps zoom available", () => {
   assert.match(html, /fetchPriority="high"/iu);
   assert.match(html, /mono-photo-zoom/u);
   assert.doesNotMatch(html, /ferra-instrument/u);
+});
+
+test("the file tree groups shared folders and names each outcome", () => {
+  const html = render(MonoFileTree, {
+    label: "Conversions",
+    files: [
+      { path: "recipes/bread.txt", status: "Converted", selected: true },
+      { path: "recipes/drafts/bread.txt", status: "Skipped" },
+    ],
+  });
+  assert.equal(html.split("recipes/").length, 2);
+  assertInOrder(
+    html,
+    [
+      'aria-label="Conversions"',
+      "recipes/",
+      "data-selected",
+      "bread.txt",
+      "Converted",
+      "drafts/",
+      "bread.txt",
+      "Skipped",
+    ],
+    "file results",
+  );
 });

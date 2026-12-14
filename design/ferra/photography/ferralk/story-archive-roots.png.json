@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Photograph a new close-up for Ferralk, a Rust file search engine, in the same real archive as the reference. Keep the heavy dark steel drawer, worn warm wooden desk, orange tabs, cream edge-notched paper cards with round holes along all edges and occasional V notches, black typewriter text and long needle with turned wooden handle as appropriate. Material and color continuity ONLY: every shot must be a dramatically different angle and crop than the wide reference. Strong graphic composition legible on mobile. Directional warm raking window light, tactile paper grain, natural long shadows, editorial photographic realism. No extra lettering, fantasy machines, logos or overlays. Looking straight down INSIDE an open drawer, frame filled with tightly packed hundreds of upright cream card edges, just two staggered orange divider tabs standing up, one marked \"src\" and the second \"packages\". A human thumb and index finger gently part the cards at the src divider. Focus on the labels.",
+  "references": ["story-family-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "a8cbe84a2eda44a282cd38cb86e5f280eb6d46a03df2a73a834017eee503bb9a"
+}

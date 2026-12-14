@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Photograph a new close-up for Ferralk, a Rust file search engine, in the same real archive as the reference. Keep the heavy dark steel drawer, worn warm wooden desk, orange tabs, cream edge-notched paper cards with round holes along all edges and occasional V notches, black typewriter text and long needle with turned wooden handle as appropriate. Material and color continuity ONLY: every shot must be a dramatically different angle and crop than the wide reference. Strong graphic composition legible on mobile. Directional warm raking window light, tactile paper grain, natural long shadows, editorial photographic realism. No extra lettering, fantasy machines, logos or overlays. Close-up looking across a wooden bench. A round black archival linen tester magnifying glass in sharp focus magnifies a pair of exactly aligned round holes at the punched edges of two stacked ivory cards. One edge has a triangular notch. Orange light and strong shadow, no typography. No other objects.",
+  "references": ["story-family-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "66947ffd3f0c50bd3a4fe4a522a4817f47fcd4b5aa1ce5827233d9427054d868"
+}
