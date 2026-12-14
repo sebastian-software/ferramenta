@@ -43,3 +43,7 @@ Move close to the stamp for a cache hit, the straightedge for alignment and the 
 ## Ferralk
 
 Start with the steel card file in `design/ferra/photography/ferralk/story-family-opening.png`. Leave one drawer closed. Show the orange dividers for the folders a query names. Follow the sorting needle through the aligned holes in the cards and pull back to see several trays searched in parallel. Put two nearly identical byte sequences side by side, then inspect the notches under a folding magnifier.
+
+## Ferrolink
+
+Keep the cast iron switchboard, brass sockets, cream labels and one loose red cord from `design/ferra/photography/ferrolink/story-family-opening.png`. Plug it into the socket marked `#install` as the example fixes the broken anchor. Show the paths on the panel, the three versions on cards and the search audit on a checklist. Turn the board around to reveal the wiring for the scanner chapter.

@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrolink/story-cord-paths.png",
+  "sourceSha256": "793db83733a09077c223ef418282ae5a337cfb13810bb3cf96770466387a3843",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "7d9e35247a3917b2300f2b2578becd573072363681b9d7a34900d9446c925c3d",
+  "encoder": "cwebp -m 6 -q 87"
+}

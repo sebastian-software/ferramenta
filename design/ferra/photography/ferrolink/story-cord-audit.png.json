@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Take a new editorial photograph at this SAME vintage telephone switchboard in the same workshop. Ferrolink checks internal links, fragments and assets in a static HTML build offline. Connecting patch cords stand for the paths. Keep rust freckles, blackened cast iron, solid brass jacks, short woven black cords, a single vermilion red cord, cream typed cards in clips. Low warm oblique window light, deep shadows, raking texture, cool rim light. Believable analog equipment. Each shot a fresh detail, never a full view of the reference. No fantasy machinery, CGI, overlays, captions, logos, screens or extra lettering. Dramatic near overhead close-up of a technician's hands holding a typed paper checklist with three single-word entries \"SITEMAP\", \"CANONICAL\", \"NOINDEX\" each on its own line. Two small graphite checkmarks on the left. Short orange pencil poised at the last box. Patch cables and side of cabinet softly blurred in background.",
+  "references": ["story-family-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "ed1ba46824106f40074bb92880d87b156c8cf0d6914b35168de26a7338ac3aa0"
+}

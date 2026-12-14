@@ -661,3 +661,35 @@
 .mono .mono-file-tree li[data-selected] span::before {
   content: "✓ ";
 }
+
+.mono .mono-source-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: source-line;
+  font: 400 13px/1.7 var(--mono-mono);
+  color: var(--mono-ink);
+}
+.mono .mono-source-lines li {
+  counter-increment: source-line;
+  display: grid;
+  grid-template-columns: 2.5ch minmax(0, 1fr);
+  gap: 12px;
+  padding: 3px 6px;
+  border-inline-start: 2px solid transparent;
+}
+.mono .mono-source-lines li::before {
+  content: counter(source-line);
+  text-align: right;
+  color: var(--mono-ink-2);
+  user-select: none;
+}
+.mono .mono-source-lines code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+.mono .mono-source-lines li[data-marked] {
+  border-inline-start-color: var(--mono-oxide);
+  background: var(--mono-oxide-wash);
+}

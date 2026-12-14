@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrolink/story-cord-scan.png",
+  "sourceSha256": "547c974ccfa5ad4cf10b3efe3bc256bf950502b1bb5eb11cb4f1ba038dce53dd",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "3c9e370eb5aea98e30055a72c2862d227836d3695ebd84b90552ab60bc1f03bb",
+  "encoder": "cwebp -m 6 -q 87"
+}

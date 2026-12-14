@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrolink/story-cord-repair.png",
+  "sourceSha256": "af59bc1bc996466bd09850971a10783fc8d7fd555eb18d1df2aeafefda133ecf",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "1bb98ab80e53fdacbaa60b5671dc30aa24bd0d0874880625f367a58f1709b2b9",
+  "encoder": "cwebp -m 6 -q 87"
+}

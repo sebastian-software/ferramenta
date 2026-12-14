@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Take a new editorial photograph at this SAME vintage telephone switchboard in the same workshop. Ferrolink checks internal links, fragments and assets in a static HTML build offline. Connecting patch cords stand for the paths. Keep rust freckles, blackened cast iron, solid brass jacks, short woven black cords, a single vermilion red cord, cream typed cards in clips. Low warm oblique window light, deep shadows, raking texture, cool rim light. Believable analog equipment. Each shot a fresh detail, never a full view of the reference. No fantasy machinery, CGI, overlays, captions, logos, screens or extra lettering. Overhead detail of three small loose index cards fanned over the worn steel work surface marked \"v0\", \"v1\", \"v2\" in large black typewriter characters, each fully visible. A black fabric cable is plugged into the edge of a cropped patch panel along top, another red cord leads across the dark table past the v2 card.",
+  "references": ["story-family-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "342ff35bc6ff3201cf2a1e981edaef1d5d2b2a4fd4e50bce417293ef46dbb8bd"
+}

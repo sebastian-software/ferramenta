@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrolink/story-cord-audit.png",
+  "sourceSha256": "ed1ba46824106f40074bb92880d87b156c8cf0d6914b35168de26a7338ac3aa0",
+  "width": 2160,
+  "height": 1215,
+  "sha256": "971a451f997ed7048f5110448180deee7c2269becab50a09a1153c78507daaba",
+  "encoder": "cwebp -m 6 -q 87"
+}
