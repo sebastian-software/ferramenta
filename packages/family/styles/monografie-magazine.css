@@ -1,17 +1,21 @@
 @import url("./product-icons.css");
 
+.mono-header,
 .mono .mono-magazine {
   /* Leave room for the sticky header and the zoom control in short windows. */
   --mono-photo-height: max(144px, min(78svh, 100svh - 112px));
   --mono-photo-width: calc(var(--mono-photo-height) * 16 / 9);
+  /* Beyond 1000px, each margin takes 20% of the extra width.
+     Keep the text columns usable even when the picture must shrink further. */
+  --mono-spread-width: min(90%, 60% + 300px, 1400px, max(1000px, var(--mono-photo-width)));
+}
+.mono .mono-magazine {
   font-size: clamp(17px, 1.45vw, 22px);
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
 .mono .mono-edition {
-  /* Beyond 1000px, each margin takes 20% of the extra width.
-     Keep the text columns usable even when the picture must shrink further. */
-  width: min(90%, 60% + 300px, 1400px, max(1000px, var(--mono-photo-width)));
+  width: var(--mono-spread-width);
   container-type: inline-size;
   margin: auto;
   padding-block: clamp(56px, 8vw, 130px);

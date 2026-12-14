@@ -92,6 +92,36 @@ async function reviewLayout(page, { name, url, width }) {
     await save(`${name}-${width}-opening`, await page.screenshot());
 }
 
+/** The steel band fills the viewport. Only its contents follow the spread. */
+async function reviewHeaderAlignment(page, origin) {
+  for (const [width, height] of [
+    [390, 844],
+    [1400, 720],
+    [1400, 900],
+    [1920, 1080],
+  ]) {
+    await page.viewport(width, height);
+    await page.open(`${origin}/kit/product/`);
+    const edges = await page.evaluate(`(() => {
+      const column = document.querySelector(".mono-edition").getBoundingClientRect();
+      return [column.left, column.right];
+    })()`);
+    const measure = `(() => {
+      const bar = document.querySelector(".mono-header-in").getBoundingClientRect();
+      const band = document.querySelector(".mono-header").getBoundingClientRect();
+      return [bar.left, bar.right, band.width === document.documentElement.clientWidth];
+    })()`;
+    for (const view of ["homepage", "documentation"]) {
+      if (view === "documentation") await page.open(origin + KIT_DOCS);
+      const [left, right, full] = await page.evaluate(measure);
+      expect(
+        full && left === edges[0] && right === edges[1],
+        `${view} at ${width} × ${height}: header misaligned with the magazine`,
+      );
+    }
+  }
+}
+
 /** Resize the same page so the picture must respond without a reload. */
 async function reviewSpread(page, origin) {
   await page.open(`${origin}/kit/product/`);
@@ -420,6 +450,7 @@ try {
   await reviewComponents(page, server.origin);
   await reviewProduct(page, server.origin);
   await reviewSpread(page, server.origin);
+  await reviewHeaderAlignment(page, server.origin);
   await reviewMonoDocsMenu(page, server.origin);
   await reviewMonoDocsBar(page, server.origin);
   await reviewMonoDocsPanels(page, server.origin);
