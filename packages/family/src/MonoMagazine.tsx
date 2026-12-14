@@ -1,4 +1,4 @@
-import { type ReactNode, useRef } from "react";
+import { type ReactNode, useRef, useState } from "react";
 
 import type { Identity } from "./identity.js";
 
@@ -259,5 +259,50 @@ export function MonoExampleSwitch({ label, examples }: MonoExampleSwitchProps) {
         {current.content}
       </div>
     </div>
+  );
+}
+
+type ImageSide = { src: string; label: string };
+export type MonoImageCompareProps = {
+  alt: string;
+  left: ImageSide;
+  right: ImageSide;
+  width: number;
+  height: number;
+};
+
+/** Compare registered images with the same dimensions, including by keyboard. */
+export function MonoImageCompare({ alt, left, right, width, height }: MonoImageCompareProps) {
+  const [split, setSplit] = useState(50);
+  return (
+    <figure className="mono-image-compare">
+      <div>
+        <img src={right.src} alt={alt} loading="lazy" width={width} height={height} />
+        <img
+          src={left.src}
+          alt=""
+          loading="lazy"
+          width={width}
+          height={height}
+          style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
+        />
+        <span aria-hidden="true" style={{ left: `${split}%` }} />
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value={split}
+          aria-label={`Compare ${left.label} with ${right.label}`}
+          aria-valuetext={`${split}% ${left.label}, ${100 - split}% ${right.label}`}
+          onChange={(event) => {
+            setSplit(event.currentTarget.valueAsNumber);
+          }}
+        />
+      </div>
+      <figcaption>
+        <a href={left.src}>{left.label}</a>
+        <a href={right.src}>{right.label}</a>
+      </figcaption>
+    </figure>
   );
 }

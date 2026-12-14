@@ -10,6 +10,7 @@ import mermaidExample from "../../data/review.mmd";
 import {
   MonoMagazine,
   MonoPhotograph,
+  MonoImageCompare,
   MonoCoverage,
   MonoFeatureMatrix,
   MonoDisclosure,
@@ -264,6 +265,28 @@ import { opening } from "ferramenta-family/photography/ferrisma";
   <MonoDisclosure summary="View the complete React template">
     <pre>
       <code>{productSource}</code>
+    </pre>
+  </MonoDisclosure>
+</MonoChapter>
+
+<MonoChapter
+  id="image-compare"
+  label="Photography / MonoImageCompare"
+  title="Inspect a detail"
+  lead="Drag the divider or use the arrow keys. The labels open both images at their original size. Use two views with matching dimensions."
+>
+  <MonoImageCompare
+    alt="The same enlarger at two export resolutions."
+    width={2160}
+    height={1215}
+    left={{ src: enlarger.small, label: "960 pixels" }}
+    right={{ src: enlarger.src, label: "2160 pixels" }}
+  />
+  <MonoDisclosure summary="Show JSX">
+    <pre>
+      <code>{`<MonoImageCompare alt="Two exports of the same view" width={2160} height={1215}
+  left={{src: photo.small, label: "960 pixels"}}
+  right={{src: photo.src, label: "2160 pixels"}} />`}</code>
     </pre>
   </MonoDisclosure>
 </MonoChapter>

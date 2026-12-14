@@ -316,7 +316,7 @@ export const family = [
             order: 10,
             navigation: "Image processing",
             subtitle: "A Rust pipeline for decoding, cropping, resizing and encoding images.",
-            introduction: "Decode supported standard-dynamic-range images, apply their orientation, then crop and resize them in linear light. Ferrisma reads JPEG, WebP, JPEG XL and AVIF and writes AVIF, still WebP or JPEG XL. It reports the intermediate buffers it creates.",
+            introduction: "Describe crops, widths and formats in one recipe. Ferrisma decodes the shared region once and resizes each output in linear light. Ferrisma reads JPEG, WebP, JPEG XL and AVIF and writes AVIF, still WebP or JPEG XL. It reports the intermediate buffers it creates.",
             notes: [
                 {
                     title: "Four codecs in one workspace",
@@ -342,7 +342,7 @@ export const family = [
         buildsOn: "JPEG / WebP / JPEG XL / AVIF",
         proof: "JPEG, WebP, JPEG XL and AVIF carry the images of the web, and their reference libraries are written in C and C++. Ferrisma ports those libraries to Rust and reports how its image pipeline handles color, orientation and memory.",
         evidence: "Differential checks against the C and C++ codecs · explicit color failures",
-        version: "0.1.0",
+        version: "0.2.0",
         status: "early",
         repo: "https://github.com/sebastian-software/ferrisma",
         docs: "https://ferrisma.dev",

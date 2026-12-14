@@ -1,5 +1,5 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { displayName } from "./family.js";
 import { useChoice } from "./MonoChart.js";
 export function MonoMagazine({ children }) {
@@ -44,4 +44,11 @@ export function MonoExampleSwitch({ label, examples }) {
     if (current === undefined)
         return null;
     return (_jsxs("div", { className: "mono-examples", children: [controls, _jsx("div", { "aria-live": "polite", "aria-atomic": "true", children: current.content })] }));
+}
+/** Compare registered images with the same dimensions, including by keyboard. */
+export function MonoImageCompare({ alt, left, right, width, height }) {
+    const [split, setSplit] = useState(50);
+    return (_jsxs("figure", { className: "mono-image-compare", children: [_jsxs("div", { children: [_jsx("img", { src: right.src, alt: alt, loading: "lazy", width: width, height: height }), _jsx("img", { src: left.src, alt: "", loading: "lazy", width: width, height: height, style: { clipPath: `inset(0 ${100 - split}% 0 0)` } }), _jsx("span", { "aria-hidden": "true", style: { left: `${split}%` } }), _jsx("input", { type: "range", min: "0", max: "100", value: split, "aria-label": `Compare ${left.label} with ${right.label}`, "aria-valuetext": `${split}% ${left.label}, ${100 - split}% ${right.label}`, onChange: (event) => {
+                            setSplit(event.currentTarget.valueAsNumber);
+                        } })] }), _jsxs("figcaption", { children: [_jsx("a", { href: left.src, children: left.label }), _jsx("a", { href: right.src, children: right.label })] })] }));
 }

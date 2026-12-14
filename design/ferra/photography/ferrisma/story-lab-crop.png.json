@@ -1,0 +1,9 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Tight overhead detail view of the photographic print easel from the attached photograph, one strong hand entering from the right adjusts the orange knob on the steel masking blade to crop a mountain print, include the paper edges and black sliding rails, spend the full frame on these details. The enlarger itself is out of frame. Match the reference lighting and materials exactly. Authentic analog photographic workshop, warm shaft of sunlight from upper right, inky shadows, quiet editorial realism. No text or branding.",
+  "references": ["story-family-opening.png"],
+  "size": "2K",
+  "aspect": "16:9",
+  "sha256": "c1de9798a0cdcdf93e0c6902719d3b6ba67a975c349ef1d06a9f152615dddffb",
+  "originalJpegSha256": "7f6212757cfc76ee08f9cc0058a8cdbfb13b7123b1f6ca7a437f62940671770c"
+}
