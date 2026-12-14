@@ -1,5 +1,5 @@
-import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
-import { useRef, useState } from "react";
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { useState } from "react";
 import { displayName } from "./family.js";
 import { useChoice } from "./MonoChart.js";
 export function MonoMagazine({ children }) {
@@ -20,13 +20,8 @@ export function MonoPhotograph({ src, small, alt, placement = "wide" }) {
             ? "(max-width: 760px) 90vw, min(48vw, 760px)"
             : "min(90vw, 60vw + 300px, 1400px, max(144px, min(78svh, 100svh - 112px)) * 16 / 9)", width: 2160, height: 1215, alt: alt, loading: opening ? "eager" : "lazy", fetchPriority: opening ? "high" : "auto" }));
 }
-function Instrument({ product, instrumentLabel, photo, }) {
-    const dialogRef = useRef(null);
-    const art = (_jsx("span", { className: "ferra-instrument", "data-product": product, role: "img", "aria-label": instrumentLabel }));
-    return (_jsxs(_Fragment, { children: [_jsxs("button", { className: "mono-enlarge", "data-product": product, type: "button", "aria-haspopup": "dialog", "aria-label": `Enlarge: ${instrumentLabel}`, onClick: () => dialogRef.current?.showModal(), children: [photo ? _jsx(MonoPhotograph, { ...photo, alt: instrumentLabel, placement: "opening" }) : art, _jsx("span", { "aria-hidden": "true", children: "+" })] }), _jsxs("dialog", { "aria-label": instrumentLabel, ref: dialogRef, children: [_jsx("form", { method: "dialog", children: _jsx("button", { type: "submit", children: "Close \u00D7" }) }), _jsx("div", { role: "region", "aria-label": "Enlarged instrument", tabIndex: 0, children: photo ? (_jsx("img", { className: "mono-photo-zoom", loading: "lazy", src: photo.src, alt: instrumentLabel, width: 2160, height: 1215 })) : (art) })] })] }));
-}
 export function MonoMagazineHero({ product, instrumentLabel, photo, title, subtitle, children, actions, kicker, picker, }) {
-    return (_jsxs("div", { className: "mono-edition", children: [_jsx(Instrument, { photo: photo, product: product, instrumentLabel: instrumentLabel }), _jsxs(MonoSpread, { announce: true, children: [_jsxs("div", { children: [kicker != null && _jsx("div", { className: "mono-folio", children: kicker }), _jsx("h1", { children: title }), _jsx("div", { className: "mono-subtitle", children: subtitle })] }), _jsxs("div", { children: [children, actions != null && _jsx(MonoActions, { children: actions })] })] }), picker] }));
+    return (_jsxs("div", { className: "mono-edition", children: [_jsx("div", { className: "mono-hero-art", "data-product": product, children: photo ? (_jsx(MonoPhotograph, { ...photo, alt: instrumentLabel, placement: "opening" })) : (_jsx("span", { className: "ferra-instrument", "data-product": product, role: "img", "aria-label": instrumentLabel })) }), _jsxs(MonoSpread, { announce: true, children: [_jsxs("div", { children: [kicker != null && _jsx("div", { className: "mono-folio", children: kicker }), _jsx("h1", { children: title }), _jsx("div", { className: "mono-subtitle", children: subtitle })] }), _jsxs("div", { children: [children, actions != null && _jsx(MonoActions, { children: actions })] })] }), picker] }));
 }
 export function MonoChapter({ id, label, title, lead, photo, tone = "paper", children, }) {
     return (_jsx("section", { className: "mono-chapter", id: id, "data-tone": tone, children: _jsxs("div", { className: "mono-edition", children: [_jsx("div", { className: "mono-folio", children: label }), photo ? (_jsxs("div", { className: "mono-photo-intro", "data-position": photo.position, children: [_jsxs("div", { children: [_jsx("h2", { children: title }), lead] }), _jsx(MonoPhotograph, { src: photo.src, small: photo.small, alt: photo.alt, placement: "side" })] })) : (_jsxs(MonoSpread, { children: [_jsx("h2", { children: title }), _jsx("div", { children: lead })] })), children] }) }));

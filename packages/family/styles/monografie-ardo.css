@@ -105,6 +105,48 @@ html:has(.mono .mono-ardo-shell) {
   color: var(--mono-ink);
   text-shadow: none;
 }
+/* The panel begins after Ardo's 2.25rem tab rail and 1.125rem inset. */
+@media (width >= 1024px) {
+  .mono-docs:has(.ardo-sidebar) .mono-header-in {
+    --mono-nav-inset: 1.125rem;
+    width: calc(100% - 2 * var(--mono-nav-inset));
+  }
+  .mono-docs:has(.ardo-sidebar-tabs) .mono-header-in {
+    --mono-nav-inset: 3.375rem;
+  }
+}
+
+/* Separate documents share the stationary band. Move the controls as groups
+   so text and marks keep their proportions as the page changes. */
+@media (width >= 1024px) and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  .mono-header .mono-brand {
+    view-transition-name: mono-brand;
+  }
+  .mono-header .mono-menu > nav {
+    view-transition-name: mono-links;
+  }
+  .mono-header .mono-header-end {
+    view-transition-name: mono-release;
+  }
+  .mono-header .mono-header-actions {
+    view-transition-name: mono-actions;
+  }
+  :root.mono-ardo::view-transition-group(mono-brand),
+  :root.mono-ardo::view-transition-group(mono-links),
+  :root.mono-ardo::view-transition-group(mono-release),
+  :root.mono-ardo::view-transition-group(mono-actions) {
+    animation-duration: 280ms;
+    animation-timing-function: cubic-bezier(0.22, 0.65, 0.3, 1);
+  }
+  :root.mono-ardo::view-transition-old(root),
+  :root.mono-ardo::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
+}
+
 @media (width < 1024px) {
   /* Once Ardo's sidebar folds away, Ardo's menu carries the documentation and
      the header's links, and the brand leads home: the Monografie menu and its

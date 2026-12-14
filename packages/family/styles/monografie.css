@@ -122,8 +122,7 @@
     0 6px 14px -12px rgba(38, 35, 31, 0.5);
   color: var(--mono-ink);
 }
-/* Keep the same reading edges on the homepage and in the docs.
-   Only the steel band and the open mobile menu span the window. */
+/* The band spans the window. Ardo aligns the row to its visible sidebar. */
 .mono-header-in {
   width: var(--mono-spread-width);
   margin-inline: auto;

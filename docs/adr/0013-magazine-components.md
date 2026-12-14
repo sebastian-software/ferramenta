@@ -4,8 +4,7 @@ Accepted for the family homepage and kit, 2026-12-12. Amends [0012](0012-monogra
 for pages that opt in through `MonoMagazine`.
 
 The December studies put the instrument between navigation and title. Give
-the image the full spread on open paper and reserve the second view for
-deliberate enlargement. Pair a short headline and explanation across a
+the static image the full spread on open paper. Pair a short headline and explanation across a
 1,400 px spread. At phone widths, read down the page in source order.
 
 The illustrated product icons carry orange enamel. Repeat that accent in
@@ -28,7 +27,8 @@ the tool picker identify each engine with the same drawing.
 ## Shared header alignment · 2026-12-14
 
 The steel band continues across the window. Center its contents on the same
-responsive measure as the magazine spread, including the height limit. Apply
-this measure to documentation headers too so the brand and controls stay put
-when readers change pages. Ardo's sidebar and outline still sit at the edges
+responsive measure as the magazine spread, including the height limit. On desktop documentation pages,
+align the header with the sidebar menu and mirror its inset on the right.
+A cross-document view transition moves the controls over 280ms while the page
+fades over 180ms. Use the normal page change for reduced motion and small screens. Ardo's sidebar and outline still sit at the edges
 of the viewport. The opening photograph can shrink further in short windows.

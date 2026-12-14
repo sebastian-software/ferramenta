@@ -1,4 +1,4 @@
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useState } from "react";
 
 import type { Identity } from "./identity.js";
 
@@ -81,55 +81,6 @@ export type MonoMagazineHeroProps = {
   actions?: ReactNode;
 };
 
-function Instrument({
-  product,
-  instrumentLabel,
-  photo,
-}: Pick<MonoMagazineHeroProps, "instrumentLabel" | "photo" | "product">) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const art = (
-    <span
-      className="ferra-instrument"
-      data-product={product}
-      role="img"
-      aria-label={instrumentLabel}
-    />
-  );
-  return (
-    <>
-      <button
-        className="mono-enlarge"
-        data-product={product}
-        type="button"
-        aria-haspopup="dialog"
-        aria-label={`Enlarge: ${instrumentLabel}`}
-        onClick={() => dialogRef.current?.showModal()}
-      >
-        {photo ? <MonoPhotograph {...photo} alt={instrumentLabel} placement="opening" /> : art}
-        <span aria-hidden="true">+</span>
-      </button>
-      <dialog aria-label={instrumentLabel} ref={dialogRef}>
-        <form method="dialog">
-          <button type="submit">Close ×</button>
-        </form>
-        <div role="region" aria-label="Enlarged instrument" tabIndex={0}>
-          {photo ? (
-            <img
-              className="mono-photo-zoom"
-              loading="lazy"
-              src={photo.src}
-              alt={instrumentLabel}
-              width={2160}
-              height={1215}
-            />
-          ) : (
-            art
-          )}
-        </div>
-      </dialog>
-    </>
-  );
-}
 export function MonoMagazineHero({
   product,
   instrumentLabel,
@@ -143,7 +94,18 @@ export function MonoMagazineHero({
 }: MonoMagazineHeroProps) {
   return (
     <div className="mono-edition">
-      <Instrument photo={photo} product={product} instrumentLabel={instrumentLabel} />
+      <div className="mono-hero-art" data-product={product}>
+        {photo ? (
+          <MonoPhotograph {...photo} alt={instrumentLabel} placement="opening" />
+        ) : (
+          <span
+            className="ferra-instrument"
+            data-product={product}
+            role="img"
+            aria-label={instrumentLabel}
+          />
+        )}
+      </div>
       <MonoSpread announce>
         <div>
           {kicker != null && <div className="mono-folio">{kicker}</div>}
