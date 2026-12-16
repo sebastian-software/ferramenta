@@ -16,9 +16,13 @@ export function MonoDisclosure({ summary, children }) {
 }
 export function MonoPhotograph({ src, small, alt, placement = "wide" }) {
     const opening = placement === "opening";
-    return (_jsx("img", { className: "mono-photograph", "data-placement": placement, src: src, srcSet: `${small} 960w, ${src} 2160w`, sizes: placement === "side"
-            ? "(max-width: 760px) 90vw, min(48vw, 760px)"
-            : "min(90vw, 60vw + 300px, 1400px, max(144px, min(78svh, 100svh - 112px)) * 16 / 9)", width: 2160, height: 1215, alt: alt, loading: opening ? "eager" : "lazy", fetchPriority: opening ? "high" : "auto" }));
+    const wide = "min(90vw, 60vw + 300px, 1400px, max(144px, min(78svh, 100svh - 112px)) * 16 / 9)";
+    const sizes = {
+        side: "(max-width: 760px) 90vw, min(48vw, 760px)",
+        wide,
+        opening: `(min-width: 961px) calc(min(90vw, 60vw + 300px, 1400px, max(1000px, 150svh)) * 0.4775), ${wide}`,
+    };
+    return (_jsx("img", { className: "mono-photograph", "data-placement": placement, src: src, srcSet: `${small} 960w, ${src} 2160w`, sizes: sizes[placement], width: 2160, height: 1215, alt: alt, loading: opening ? "eager" : "lazy", fetchPriority: opening ? "high" : "auto" }));
 }
 export function MonoMagazineHero({ product, instrumentLabel, photo, title, subtitle, children, actions, kicker, picker, }) {
     return (_jsxs("div", { className: "mono-edition", children: [_jsx("div", { className: "mono-hero-art", "data-product": product, children: photo ? (_jsx(MonoPhotograph, { ...photo, alt: instrumentLabel, placement: "opening" })) : (_jsx("span", { className: "ferra-instrument", "data-product": product, role: "img", "aria-label": instrumentLabel })) }), _jsxs(MonoSpread, { announce: true, children: [_jsxs("div", { children: [kicker != null && _jsx("div", { className: "mono-folio", children: kicker }), _jsx("h1", { children: title }), _jsx("div", { className: "mono-subtitle", children: subtitle })] }), _jsxs("div", { children: [children, actions != null && _jsx(MonoActions, { children: actions })] })] }), picker] }));

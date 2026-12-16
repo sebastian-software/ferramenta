@@ -34,6 +34,14 @@ function instrumentLabel(photo: Portrait | undefined, tool: FamilyTool | undefin
     : "Ferramenta’s precision register with independent tools on one rail";
 }
 
+function preview(tool: FamilyTool | undefined) {
+  return (
+    tool?.editorial?.preview ??
+    tool?.does ??
+    "What would make your tools feel faster? A Markdown preview that keeps up as you type, or a build that skips whole folders? Pick an engine to see how it works. Each one stands on its own."
+  );
+}
+
 /** Keep raster imports in the bundler entry so Node consumers can still load Monografie. */
 export function MonoFamilyShowcase({ photos }: { photos?: Partial<Record<Identity, Portrait>> }) {
   const [product, select] = useState<Identity>("ferramenta");
@@ -47,7 +55,7 @@ export function MonoFamilyShowcase({ photos }: { photos?: Partial<Record<Identit
       instrumentLabel={instrumentLabel(photo, tool)}
       kicker={tool ? `${tool.what} · ${tool.status}` : `Open source by ${WORKSHOP.name}`}
       title={title}
-      subtitle={tool?.editorial?.subtitle ?? "Independent Rust engines for developer tools."}
+      subtitle={tool?.editorial?.subtitle ?? "Rust engines for the work behind every edit."}
       actions={
         tool ? (
           <Destinations tool={tool} href={toolHref(tool)} />
@@ -72,8 +80,7 @@ export function MonoFamilyShowcase({ photos }: { photos?: Partial<Record<Identit
         />
       }
     >
-      {tool?.does ??
-        "Building an editor, a documentation site or a translation tool? Choose the engine for the job. Each has its own releases, tests and documentation."}
+      {preview(tool)}
     </MonoMagazineHero>
   );
 }

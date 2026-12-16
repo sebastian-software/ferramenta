@@ -85,6 +85,8 @@ export type FamilyEditorial = {
   order: number;
   navigation: string;
   subtitle: string;
+  /** Short, task-specific copy for the tool picker. */
+  preview?: string;
   introduction: string;
   notes: [FamilyEditorialNote, ...FamilyEditorialNote[]];
 };
@@ -169,7 +171,9 @@ export const family: FamilyTool[] = [
     editorial: {
       order: 1,
       navigation: "Regular expressions",
-      subtitle: "Oniguruma-compatible regular expressions in Rust.",
+      subtitle: "Keep your patterns. Search faster.",
+      preview:
+        "Bring your Oniguruma patterns to Rust, lookbehind and all. Ferroni scans for several patterns at once and outpaced the original C engine overall in our repeated searches.",
       introduction:
         "Use lookbehind, backreferences and Unicode matching in native Rust. Ferroni also provides the multi-pattern scanner used by editors and highlighters. Its compatibility work stays tied to the original engine.",
       notes: [
@@ -204,7 +208,9 @@ export const family: FamilyTool[] = [
     editorial: {
       order: 3,
       navigation: "Syntax highlighting",
-      subtitle: "TextMate highlighting for Rust, Node and your build.",
+      subtitle: "Give your docs the colors of your editor.",
+      preview:
+        "Keep your TextMate grammars and VS Code themes. Ferriki turned code into HTML faster than both Shiki engines in our benchmark. With Vite, you can ship that HTML without sending a highlighter to the browser.",
       introduction:
         "Highlight code with the TextMate grammars and themes you already know. Ferriki runs in Rust and offers familiar Shiki-style HTML calls for Node. Standard language packages include prepared static patterns and scanners, with source fallback when needed.",
       notes: [
@@ -241,7 +247,9 @@ export const family: FamilyTool[] = [
     editorial: {
       order: 4,
       navigation: "Markdown rendering",
-      subtitle: "CommonMark and GFM, rendered in Rust.",
+      subtitle: "Keep up with the next edit.",
+      preview:
+        "A quick Markdown preview makes it easier to get a sentence right. Ferromark brings the same fast Rust renderer to Node.js, with optional captions, footnotes and smart punctuation.",
       introduction:
         "Turn CommonMark and GitHub Flavored Markdown into HTML. By default, the Rust renderer preserves raw HTML. The Node.js HTML renderer escapes raw HTML and filters unsafe URL schemes. Ferromark also supports opt-in publishing features for richer documents.",
       notes: [
@@ -275,7 +283,9 @@ export const family: FamilyTool[] = [
     editorial: {
       order: 5,
       navigation: "Spell checking",
-      subtitle: "Hunspell dictionaries, with a Rust engine.",
+      subtitle: "Keep the dictionary you trust.",
+      preview:
+        "Use your Hunspell dictionaries to check prose and code in Rust. When a word needs a second look, Ferrolex gives you the same suggestions on every run.",
       introduction:
         "Check words and produce deterministic suggestions with existing Hunspell dictionaries. Ferrolex implements the engine in Rust without linking the native Hunspell library. Format-aware applications choose the text to check; the project documents its compatibility boundaries.",
       notes: [
@@ -309,7 +319,9 @@ export const family: FamilyTool[] = [
     editorial: {
       order: 2,
       navigation: "Translation catalogs",
-      subtitle: "Translation catalogs for Git and application tooling.",
+      subtitle: "Keep the words your reviewers chose.",
+      preview:
+        "A translator polishes a line of copy. Ferrocat can flag that edit before the next machine translation run, so your team can keep the better wording.",
       introduction:
         "Keep translations in PO, ICU MessageFormat or FCL catalogs. Ferrocat handles updates, review, validation and compilation. Machine-managed values carry a fingerprint so later human edits can be recognized.",
       notes: [
@@ -343,7 +355,9 @@ export const family: FamilyTool[] = [
     editorial: {
       order: 6,
       navigation: "Files and glob patterns",
-      subtitle: "Glob matching and parallel filesystem walking.",
+      subtitle: "Give your build a head start.",
+      preview:
+        "A search for source files can skip entire directories. Ferralk reads the folder names in your glob, starts there and walks the matching trees in parallel.",
       introduction:
         "Find files with glob patterns and parallel filesystem walking. Ferralk keeps matching byte-based and preserves native path data. Its recorded reference cases make the chosen matching behavior reviewable.",
       notes: [
@@ -377,7 +391,9 @@ export const family: FamilyTool[] = [
     editorial: {
       order: 7,
       navigation: "PDF previews",
-      subtitle: "Bounded PDF previews for server-side workflows.",
+      subtitle: "A first look at an unfamiliar PDF.",
+      preview:
+        "Show a preview while keeping a limit on the time and memory each upload can use. Ferrugo renders in Rust without a separate PDFium runtime.",
       introduction:
         "Render bounded previews of untrusted PDFs in Rust, without a PDFium runtime. Ferrugo focuses on server-side document intake and automation. Its documented resource budgets and unsupported outcomes make that scope explicit.",
       notes: [
@@ -411,7 +427,9 @@ export const family: FamilyTool[] = [
     editorial: {
       order: 8,
       navigation: "Static-site link checks",
-      subtitle: "Links, assets and anchors checked against the finished build.",
+      subtitle: "Take readers to the right paragraph.",
+      preview:
+        "Renaming a heading can break a link even when the page still opens. Ferrolink checks anchors across your built site and points to the source line, all offline.",
       introduction:
         "Check links, assets and anchors in the HTML your build actually produced. Ferrolink works directly on the output directory, without a server or network. It accounts for static-host paths and deployment metadata before the files go online.",
       notes: [
@@ -446,7 +464,9 @@ export const family: FamilyTool[] = [
     editorial: {
       order: 9,
       navigation: "Mermaid diagrams",
-      subtitle: "Mermaid diagrams to SVG, without a browser.",
+      subtitle: "Take the lettering with the drawing.",
+      preview:
+        "Keep Mermaid diagrams in version control. Ferrigura turns them into standalone SVG with embedded fonts and selectable labels, without launching a browser.",
       introduction:
         "Render diagram text as SVG in Rust. Ferrigura measures labels with bundled fonts and embeds the glyphs a diagram uses. The labels remain text, keeping the words selectable.",
       notes: [
@@ -484,7 +504,9 @@ export const family: FamilyTool[] = [
     editorial: {
       order: 10,
       navigation: "Image processing",
-      subtitle: "A Rust pipeline for decoding, cropping, resizing and encoding images.",
+      subtitle: "One photo, every size you need.",
+      preview:
+        "Give Ferrisma a list of widths and formats. It decodes the shared source once, then resizes each version in linear light from the original pixels.",
       introduction:
         "Describe crops, widths and formats in one recipe. Ferrisma decodes the shared region once and resizes each output in linear light. Ferrisma reads JPEG, WebP, JPEG XL and AVIF and writes AVIF, still WebP or JPEG XL. It reports the intermediate buffers it creates.",
       notes: [

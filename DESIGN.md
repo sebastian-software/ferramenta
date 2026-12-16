@@ -230,7 +230,7 @@ each decorative `MonoProductIcon`. Rebuild both SVG sizes with
 `node design/ferra/build-product-icons.mjs` after editing the drawings.
 
 The family homepage uses `MonoFamilyShowcase` for the opening. It places
-the selected instrument above the title. Pair it with `MonoEngineCatalog`
+the selected instrument on the left and the title, pitch and actions on the right from 961px. At smaller widths the instrument comes first, with at least 28px of space above and below it. The tool picker spans both columns. Pair it with `MonoEngineCatalog`
 in `collapsible` mode to keep the catalog compact and retain direct links
 to each engine. Default catalogs on other sites keep the instrument plates.
 

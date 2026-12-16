@@ -20,16 +20,20 @@ function instrumentLabel(photo, tool) {
         ? `${displayName(tool)} instrument for ${tool.job}`
         : "Ferramenta’s precision register with independent tools on one rail";
 }
+function preview(tool) {
+    return (tool?.editorial?.preview ??
+        tool?.does ??
+        "What would make your tools feel faster? A Markdown preview that keeps up as you type, or a build that skips whole folders? Pick an engine to see how it works. Each one stands on its own.");
+}
 /** Keep raster imports in the bundler entry so Node consumers can still load Monografie. */
 export function MonoFamilyShowcase({ photos }) {
     const [product, select] = useState("ferramenta");
     const tool = catalog.find((item) => item.name === product);
     const title = displayName(product);
     const photo = photos?.[product];
-    return (_jsx(MonoMagazineHero, { product: product, photo: photo, instrumentLabel: instrumentLabel(photo, tool), kicker: tool ? `${tool.what} · ${tool.status}` : `Open source by ${WORKSHOP.name}`, title: title, subtitle: tool?.editorial?.subtitle ?? "Independent Rust engines for developer tools.", actions: tool ? (_jsx(Destinations, { tool: tool, href: toolHref(tool) })) : (_jsxs(_Fragment, { children: [_jsxs(MonoAction, { primary: true, href: "#engines", children: ["Explore ", catalog.length, " engines"] }), _jsx("a", { href: "#approach", children: "Our approach\u00A0\u2193" })] })), picker: _jsx(MonoToolPicker, { label: "Preview a tool", products: ["ferramenta", ...catalog.map((item) => identity(item))], value: product, onChange: (next, pointer) => {
+    return (_jsx(MonoMagazineHero, { product: product, photo: photo, instrumentLabel: instrumentLabel(photo, tool), kicker: tool ? `${tool.what} · ${tool.status}` : `Open source by ${WORKSHOP.name}`, title: title, subtitle: tool?.editorial?.subtitle ?? "Rust engines for the work behind every edit.", actions: tool ? (_jsx(Destinations, { tool: tool, href: toolHref(tool) })) : (_jsxs(_Fragment, { children: [_jsxs(MonoAction, { primary: true, href: "#engines", children: ["Explore ", catalog.length, " engines"] }), _jsx("a", { href: "#approach", children: "Our approach\u00A0\u2193" })] })), picker: _jsx(MonoToolPicker, { label: "Preview a tool", products: ["ferramenta", ...catalog.map((item) => identity(item))], value: product, onChange: (next, pointer) => {
                 select(next);
                 if (pointer)
                     globalThis.scrollTo({ top: 0, behavior: "instant" });
-            } }), children: tool?.does ??
-            "Building an editor, a documentation site or a translation tool? Choose the engine for the job. Each has its own releases, tests and documentation." }));
+            } }), children: preview(tool) }));
 }
