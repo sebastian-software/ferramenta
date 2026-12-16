@@ -30,7 +30,7 @@ for (const product of readdirSync("design/ferra/photography", { withFileTypes: t
         "87",
         "-resize",
         String(width),
-        "0",
+        String((width * 9) / 16),
         master,
         "-o",
         dest,
