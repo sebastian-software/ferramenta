@@ -33,7 +33,7 @@ test("the magazine opens with an instrument before the title and pitch", () => {
   assertInOrder(
     html,
     [
-      'aria-haspopup="dialog"',
+      'class="mono-hero-art"',
       'class="ferra-instrument"',
       "<h1>Sample</h1>",
       "Units",
@@ -43,7 +43,7 @@ test("the magazine opens with an instrument before the title and pitch", () => {
   );
 });
 
-test("the family showcase renders just the selected photograph and its zoom", () => {
+test("the family showcase renders just the selected photograph", () => {
   const html = render(MonoFamilyShowcase, {
     photos: {
       ferramenta: { src: "case-large.webp", small: "case-small.webp", alt: "Tool case" },
@@ -171,7 +171,7 @@ test("the feature matrix distinguishes failed checks from missing results", () =
   assertInOrder(html, ["Precision", "0.5", "Yes", "No", "Untested"]);
 });
 
-test("a photo replaces the opening cutout and keeps zoom available", () => {
+test("a photo replaces the opening cutout without a dialog", () => {
   const html = render(MonoMagazineHero, {
     product: IDENTITIES[0],
     instrumentLabel: "A reader",
@@ -182,7 +182,8 @@ test("a photo replaces the opening cutout and keeps zoom available", () => {
   });
   assert.match(html, /small\.webp 960w, large\.webp 2160w/u);
   assert.match(html, /fetchPriority="high"/iu);
-  assert.match(html, /mono-photo-zoom/u);
+  assert.doesNotMatch(html, /<button|<dialog|aria-haspopup/u);
+  assert.match(html, /alt="A reader"/u);
   assert.doesNotMatch(html, /ferra-instrument/u);
 });
 

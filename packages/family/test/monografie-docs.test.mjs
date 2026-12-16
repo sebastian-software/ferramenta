@@ -312,10 +312,10 @@ test("documentation pages take Ardo's layout across the whole window", () => {
     /@media \(width < 1024px\) \{[^}]*\.mono-docs:has\(\.ardo-sidebar\) \.mono-header :is\(\.mono-menu, \.mono-menu-button\) \{\s+display: none;/u,
     "Ardo's menu carries the documentation once the header folds",
   );
-  assert.doesNotMatch(
+  assert.match(
     css,
-    /\.mono-header-in \{[^}]*max-width/u,
-    "the header spans the window on every page, so it does not move between them",
+    /\.mono-header-in \{[^}]*width: var\(--mono-spread-width\);/u,
+    "the default header follows the magazine measure",
   );
   assert.match(ardoCss, /--ardo-layout-contentMaxWidth: 680px;/u, "prose keeps the 680px measure");
   assert.match(

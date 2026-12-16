@@ -92,6 +92,40 @@ async function reviewLayout(page, { name, url, width }) {
     await save(`${name}-${width}-opening`, await page.screenshot());
 }
 
+/** Align with the spread or, on desktop documentation, the sidebar links. */
+async function reviewHeaderAlignment(page, origin) {
+  for (const [width, height] of [
+    [390, 844],
+    [1400, 720],
+    [1400, 900],
+    [1920, 1080],
+  ]) {
+    await page.viewport(width, height);
+    await page.open(`${origin}/kit/product/`);
+    const column = await page.evaluate(
+      `document.querySelector(".mono-edition").getBoundingClientRect().left`,
+    );
+    const measure = `(() => {
+      const bar = document.querySelector(".mono-header-in").getBoundingClientRect();
+      const band = document.querySelector(".mono-header").getBoundingClientRect();
+      const item = document.querySelector(".ardo-sidebar-nav a");
+      return {left:bar.left, right:band.width-bar.right, full:band.width===document.documentElement.clientWidth, item:item?.getBoundingClientRect().left};
+    })()`;
+    const home = await page.evaluate(measure);
+    expect(
+      home.full && home.left === column && Math.abs(home.right - column) < 1,
+      `Homepage at ${width} × ${height}: header misaligned`,
+    );
+    await page.open(origin + KIT_DOCS);
+    const docs = await page.evaluate(measure);
+    const inset = width >= 1024 ? docs.item : column;
+    expect(
+      docs.full && docs.left === inset && Math.abs(docs.right - inset) < 1,
+      `Documentation at ${width} × ${height}: header misaligned`,
+    );
+  }
+}
+
 /** Resize the same page so the picture must respond without a reload. */
 async function reviewSpread(page, origin) {
   await page.open(`${origin}/kit/product/`);
@@ -104,16 +138,15 @@ async function reviewSpread(page, origin) {
   ]) {
     await page.viewport(width, height);
     const frame = await page.evaluate(`(() => {
-      const photo = document.querySelector('.mono-enlarge img').getBoundingClientRect();
-      const zoom = document.querySelector('.mono-enlarge span').getBoundingClientRect();
+      const photo = document.querySelector('.mono-hero-art img').getBoundingClientRect();
       const header = document.querySelector('.mono-header').getBoundingClientRect();
-      return { top: photo.top, bottom: Math.max(photo.bottom, zoom.bottom),
+      return { top: photo.top, bottom: photo.bottom,
         width: photo.width, height: photo.height, header: header.bottom };
     })()`);
     const label = `Opening at ${width} × ${height}`;
     expect(
       frame.top >= frame.header && frame.bottom <= height,
-      `${label}: picture or zoom control outside the visible area`,
+      `${label}: picture outside the visible area`,
     );
     expect(Math.abs((frame.width * 9) / 16 - frame.height) < 1, `${label}: distorted picture`);
     expect(frame.width > previous, `${label}: picture did not expand with the window`);
@@ -126,12 +159,11 @@ async function reviewSpread(page, origin) {
 async function reviewComponents(page, origin) {
   await page.viewport(390, 844);
   await page.open(`${origin}/kit/components/`);
-  await page.evaluate(`document.querySelector('.mono-enlarge').click()`);
-  expect(await page.evaluate(`document.querySelector('dialog').open`), "Instrument stays closed");
-  await page.press("Escape");
   expect(
-    await page.evaluate(`!document.querySelector('dialog').open`),
-    "Escape leaves the instrument open",
+    await page.evaluate(
+      `document.querySelector('.mono-hero-art img').closest('button, a') === null`,
+    ),
+    "The opening photograph should be static",
   );
   await page.evaluate(`document.querySelector('.mono-tool-picker button').click()`);
   expect(
@@ -207,7 +239,7 @@ async function reviewCatalog(page, origin) {
   );
   expect(products.length > 0, "Empty catalog");
   const previews = new Set([
-    await page.evaluate("document.querySelector('.mono-enlarge img').src"),
+    await page.evaluate("document.querySelector('.mono-hero-art img').src"),
   ]);
   for (const product of products) {
     const id = JSON.stringify(product);
@@ -215,15 +247,14 @@ async function reviewCatalog(page, origin) {
       `document.querySelector('.mono-tool-picker [data-product="' + ${id} + '"]').closest('button').click()`,
     );
     const preview = await page.evaluate(`(async () => {
-      const button = document.querySelector('.mono-enlarge');
-      const image = button.querySelector('img');
+      const art = document.querySelector('.mono-hero-art');
+      const image = art.querySelector('img');
       await image.decode();
-      return {product: button.dataset.product, src: image.src, alt: image.alt,
-        zoom: document.querySelector('.mono-photo-zoom').src};
+      return {product: art.dataset.product, src: image.src, alt: image.alt};
     })()`);
     expect(
-      preview.product === product && preview.alt && preview.src === preview.zoom,
-      `Missing preview or zoom for ${product}`,
+      preview.product === product && preview.alt && preview.src,
+      `Missing preview for ${product}`,
     );
     expect(!previews.has(preview.src), `Duplicate photograph for ${product}`);
     previews.add(preview.src);
@@ -420,6 +451,7 @@ try {
   await reviewComponents(page, server.origin);
   await reviewProduct(page, server.origin);
   await reviewSpread(page, server.origin);
+  await reviewHeaderAlignment(page, server.origin);
   await reviewMonoDocsMenu(page, server.origin);
   await reviewMonoDocsBar(page, server.origin);
   await reviewMonoDocsPanels(page, server.origin);

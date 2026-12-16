@@ -137,8 +137,10 @@ is a token there, not a literal in a site's stylesheet.
 
 - The reading column is centered; margin notes stand beside their passage from 1181px and move
   into the text below.
-- The header is 60px, sticky and spans the window on every page, so it does not move between a
-  homepage and its documentation. Its links lead to pages, never to anchors on the homepage, and
+- The sticky 60px steel band spans the window. Its contents follow the magazine spread
+  (up to 1,400px, narrower in short windows). On desktop documentation pages, align the
+  controls with the sidebar links and mirror the inset on the right. The opening photograph
+  is static. Header links lead to pages, never to anchors on the homepage, and
   fold into a menu below 961px; GitHub is its mark at the end of the row, beside search. Just
   above 961px the header's spacing tightens so the links, the release, the family link, search
   and GitHub keep one row.

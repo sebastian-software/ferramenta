@@ -44,7 +44,8 @@ export default MonoMagazine;
   <MonoMagazineHero product="ferrisma" photo={enlarger} instrumentLabel={enlarger.alt} title={SAMPLE.title} subtitle="A unit converter for Rust." actions={<MonoAction href="#opening" primary>Explore the components ↓</MonoAction>}>
     A mile goes in. Kilometers come out. Ask for kilograms and Ferrometro tells you why the conversion won’t work.
   </MonoMagazineHero>
-  <MonoChapter id="opening" label="01 / MonoMagazineHero" title="The opening spread" tone="sheet" lead="Ferrometro is our fictional engine. It borrows Ferrisma’s photographic enlarger to show how the picture, headline and first action fit together. Select the picture above to inspect it.">
+  <MonoChapter id="opening" label="01 / MonoMagazineHero" title="The opening spread" tone="sheet" lead="Ferrometro is our fictional engine. It borrows Ferrisma’s photographic enlarger to show how the picture, headline and first action fit together. The picture is a static, responsive image.">
+    The steel header spans the window. Its controls follow the magazine columns here and line up with the sidebar in the <a href="/kit/docs/">documentation example</a>.
     <nav aria-label="Component examples">
       <a href="#product">Product template</a> · <a href="#demo">Input and result</a> · <a href="#benchmark">Benchmarks</a> · <a href="#install">Installation</a> ·
       <a href="#picker">Product icons and tool picker</a> · <a href="#examples">Interactive examples</a> · <a href="#chapters">Chapter layouts</a> · <a href="#photography">Photography</a>
@@ -73,7 +74,7 @@ import { opening } from "ferramenta-family/photography/ferrisma";
       Pass the registry name as the engine prop to MonoApplications to list direct users. Omit it for the complete application gallery. MonoProductPage also accepts links for runtime guides after installation.
     </MonoDisclosure>
     <MonoDisclosure summary="Connect the picker to a homepage">
-      The [family homepage](/) pairs the picker with the hero in `MonoFamilyShowcase`. Pass `portraits` from `ferramenta-family/photography/family` as its `photos` prop. Selecting a tool changes the photograph, zoom view, title and links. The [catalog](/#engines) uses `MonoEngineCatalog` with `collapsible` to show the same tools with their sources and registry facts.
+      The [family homepage](/) pairs the picker with the hero in `MonoFamilyShowcase`. Pass `portraits` from `ferramenta-family/photography/family` as its `photos` prop. Selecting a tool changes the photograph, title and links. The [catalog](/#engines) uses `MonoEngineCatalog` with `collapsible` to show the same tools with their sources and registry facts.
     </MonoDisclosure>
     <MonoDisclosure summary="View the React source">
       <pre><code>{pickerSource}</code></pre>
