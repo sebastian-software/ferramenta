@@ -43,6 +43,7 @@ export {
   MonoDiagram,
   MonoRenderedCode,
   type MonoRenderedCodeProps,
+  MonoSyntax,
 } from "./MonoDocsCode.js";
 export {
   MonoArticle,

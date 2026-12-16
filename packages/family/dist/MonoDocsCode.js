@@ -7,6 +7,11 @@ import { protectRenderedHtml } from "./ReadingSupport.js";
  * Styled by `monografie-docs.css`.
  */
 const classes = (base, extra) => extra === undefined || extra.length === 0 ? base : `${base} ${extra}`;
+/** Escaped token spans inside a code block. Only pass trusted build-time highlighter output. */
+export function MonoSyntax({ html }) {
+    // oxlint-disable-next-line react/no-danger -- Fixed Ferriki output, never visitor input.
+    return _jsx("span", { dangerouslySetInnerHTML: { __html: html } });
+}
 /** Source on a light sheet, its caption and file name in the sheet's head. */
 export function MonoCode({ caption, file, children }) {
     return (_jsxs("figure", { className: "mono-code", children: [_jsxs("figcaption", { children: [_jsx("span", { children: caption }), file !== undefined && file.length > 0 && _jsx("span", { className: "mono-code-file", children: file })] }), _jsx("pre", { tabIndex: 0, children: _jsx("code", { children: children }) })] }));

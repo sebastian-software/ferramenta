@@ -1,0 +1,3 @@
+<MonoImageCompare alt="Two exports of the same view" width={2160} height={1215}
+  left={{src: photo.small, label: "960 pixels"}}
+  right={{src: photo.src, label: "2160 pixels"}} />

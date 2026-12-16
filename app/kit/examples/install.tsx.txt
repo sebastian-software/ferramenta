@@ -1,0 +1,6 @@
+import { MonoInstall } from "ferramenta-family/monografie";
+
+<MonoInstall commands={[
+  {value:"rust",label:"Rust",command:"cargo add ferrometro"},
+  {value:"node",label:"Node.js",command:"npm install ferrometro"}
+]}/>

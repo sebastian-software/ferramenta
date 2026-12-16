@@ -1,4 +1,8 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+/** Escaped token spans inside a code block. Only pass trusted build-time highlighter output. */
+export declare function MonoSyntax({ html }: {
+    html: string;
+}): import("react").JSX.Element;
 export type MonoCodeProps = {
     caption: string;
     file?: string;

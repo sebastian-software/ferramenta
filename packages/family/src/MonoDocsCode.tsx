@@ -13,6 +13,12 @@ import { protectRenderedHtml } from "./ReadingSupport.js";
 const classes = (base: string, extra?: string) =>
   extra === undefined || extra.length === 0 ? base : `${base} ${extra}`;
 
+/** Escaped token spans inside a code block. Only pass trusted build-time highlighter output. */
+export function MonoSyntax({ html }: { html: string }) {
+  // oxlint-disable-next-line react/no-danger -- Fixed Ferriki output, never visitor input.
+  return <span dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
 export type MonoCodeProps = {
   caption: string;
   file?: string;

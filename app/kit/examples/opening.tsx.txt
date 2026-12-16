@@ -1,0 +1,15 @@
+import { MonoMagazine, MonoMagazineHero, MonoAction } from "ferramenta-family/monografie";
+import { opening } from "ferramenta-family/photography/ferrisma";
+
+<MonoMagazine>
+  <MonoMagazineHero
+    product="ferrisma"
+    photo={opening}
+    instrumentLabel={opening.alt}
+    title="Ferrometro"
+    subtitle="A unit converter for Rust."
+    actions={<MonoAction primary href="#examples">Try a conversion</MonoAction>}
+  >
+    A mile goes in. Kilometers come out.
+  </MonoMagazineHero>
+</MonoMagazine>

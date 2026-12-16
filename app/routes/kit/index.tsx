@@ -16,12 +16,14 @@ import {
   MonoProofs,
   MonoSection,
   MonoSheet,
+  MonoSyntax,
   MonoTerms,
   MonoVerdict,
   MonoWide,
   MonoWorkshop,
 } from "ferramenta-family/monografie";
 import { opening } from "ferramenta-family/photography/ferrisma";
+import examples from "virtual:examples";
 
 import { SAMPLE } from "../../kit/sample";
 import { SpeedChart } from "../../kit/SpeedChart";
@@ -101,7 +103,7 @@ export default function Kit() {
         <MonoWide>
           <MonoFacing>
             <MonoSheet label="As typed" meta="input.txt">
-              <pre>{"3 ft 4 in\n12 km/h"}</pre>
+              <pre data-quantity="">{"3 ft 4 in\n12 km/h"}</pre>
             </MonoSheet>
             <MonoSheet label="As converted" meta="convert()">
               <p>1.016 m</p>
@@ -151,11 +153,15 @@ export default function Kit() {
         <MonoWide>
           <MonoCards>
             <MonoCard title="A card" api="convert()">
-              <pre>convert("3 ft", "m")</pre>
+              <pre>
+                <MonoSyntax html={examples.convert} />
+              </pre>
               <MonoVerdict>A verdict line under the code.</MonoVerdict>
             </MonoCard>
             <MonoCard title="Another card" api="parse()">
-              <pre>parse("12 km/h")</pre>
+              <pre>
+                <MonoSyntax html={examples.parse} />
+              </pre>
             </MonoCard>
             <MonoCard title="A third card">
               <MonoVerdict>Cards hold short, real examples on a member&rsquo;s page.</MonoVerdict>
