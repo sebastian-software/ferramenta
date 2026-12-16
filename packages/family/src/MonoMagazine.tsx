@@ -49,17 +49,19 @@ export type MonoPhotographProps = {
 
 export function MonoPhotograph({ src, small, alt, placement = "wide" }: MonoPhotographProps) {
   const opening = placement === "opening";
+  const wide = "min(90vw, 60vw + 300px, 1400px, max(144px, min(78svh, 100svh - 112px)) * 16 / 9)";
+  const sizes = {
+    side: "(max-width: 760px) 90vw, min(48vw, 760px)",
+    wide,
+    opening: `(min-width: 961px) calc(min(90vw, 60vw + 300px, 1400px, max(1000px, 150svh)) * 0.4775), ${wide}`,
+  };
   return (
     <img
       className="mono-photograph"
       data-placement={placement}
       src={src}
       srcSet={`${small} 960w, ${src} 2160w`}
-      sizes={
-        placement === "side"
-          ? "(max-width: 760px) 90vw, min(48vw, 760px)"
-          : "min(90vw, 60vw + 300px, 1400px, max(144px, min(78svh, 100svh - 112px)) * 16 / 9)"
-      }
+      sizes={sizes[placement]}
       width={2160}
       height={1215}
       alt={alt}

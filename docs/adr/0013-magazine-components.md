@@ -32,3 +32,7 @@ align the header with the sidebar menu and mirror its inset on the right.
 A cross-document view transition moves the controls over 280ms while the page
 fades over 180ms. Use the normal page change for reduced motion and small screens. Ardo's sidebar and outline still sit at the edges
 of the viewport. The opening photograph can shrink further in short windows.
+
+## Opening spread · 2026-12-16
+
+A full-width photograph pushed the product name and first action below the fold on a 1,440 × 800 display. At 961 px and up, give the complete photograph and the introduction equal columns. Keep the tool picker below both. The header and page share a 1,400 px maximum and narrow together in short windows. Keep the original reading order at smaller widths.

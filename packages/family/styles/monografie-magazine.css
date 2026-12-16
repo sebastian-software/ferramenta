@@ -7,7 +7,7 @@
   --mono-photo-width: calc(var(--mono-photo-height) * 16 / 9);
   /* Beyond 1000px, each margin takes 20% of the extra width.
      Keep the text columns usable even when the picture must shrink further. */
-  --mono-spread-width: min(90%, 60% + 300px, 1400px, max(1000px, var(--mono-photo-width)));
+  --mono-spread-width: min(90%, 60% + 300px, 1400px, max(1000px, 150svh));
 }
 .mono .mono-magazine {
   font-size: clamp(17px, 1.45vw, 22px);
@@ -21,7 +21,7 @@
   padding-block: clamp(56px, 8vw, 130px);
 }
 .mono .mono-magazine > .mono-edition:first-child {
-  padding-top: min(2vw, 28px);
+  padding-top: max(28px, 4.05vw);
 }
 .mono .mono-hero-art {
   margin: 0 auto clamp(28px, 4.5cqi, 70px);
@@ -174,6 +174,42 @@
   }
 }
 
+/* Leave the entire instrument in frame alongside the reason to use it. */
+@media (min-width: 961px) {
+  .mono .mono-magazine > .mono-edition:first-child:has(> .mono-hero-art) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 4.5%;
+    align-items: center;
+    padding-block: clamp(40px, 8svh, 96px);
+  }
+  .mono .mono-edition > .mono-hero-art {
+    width: 100%;
+    margin: 0;
+  }
+  .mono .mono-hero-art + .mono-spread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(18px, 2cqi, 26px);
+    font-size: clamp(17px, 1.7cqi, 22px);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .mono .mono-hero-art + .mono-spread h1 {
+    font-size: 8.1cqi;
+  }
+  .mono .mono-hero-art + .mono-spread .mono-folio {
+    margin-bottom: 14px;
+  }
+  .mono .mono-hero-art + .mono-spread .mono-subtitle {
+    font-size: clamp(26px, 2.95cqi, 42px);
+  }
+  .mono .mono-hero-art ~ .mono-tool-picker {
+    grid-column: 1/-1;
+  }
+  .mono .mono-magazine > .mono-edition:first-child + .mono-chapter > .mono-edition {
+    padding-top: clamp(44px, 6svh, 78px);
+  }
+}
 .mono .mono-magazine .mono-actions {
   justify-content: flex-start;
   align-items: center;

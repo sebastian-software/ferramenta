@@ -131,6 +131,7 @@ async function reviewSpread(page, origin) {
   await page.open(`${origin}/kit/product/`);
   let previous = 0;
   for (const [width, height] of [
+    [390, 844],
     [844, 390],
     [1400, 720],
     [1400, 900],
@@ -140,18 +141,24 @@ async function reviewSpread(page, origin) {
     const frame = await page.evaluate(`(() => {
       const photo = document.querySelector('.mono-hero-art img').getBoundingClientRect();
       const header = document.querySelector('.mono-header').getBoundingClientRect();
-      return { top: photo.top, bottom: photo.bottom,
+      const title = document.querySelector("h1").getBoundingClientRect();
+      const actions = document.querySelector(".mono-hero-art + .mono-spread .mono-actions").getBoundingClientRect();
+      return { titleLeft:title.left, right: photo.right, actionsBottom:actions.bottom, spread:document.querySelector(".mono-edition").getBoundingClientRect().width, top: photo.top, bottom: photo.bottom,
         width: photo.width, height: photo.height, header: header.bottom };
     })()`);
     const label = `Opening at ${width} × ${height}`;
     expect(
-      frame.top >= frame.header && frame.bottom <= height,
-      `${label}: picture outside the visible area`,
+      frame.top >= frame.header + 28 && frame.bottom <= height,
+      `${label}: picture too close to the header or outside the visible area`,
     );
     expect(Math.abs((frame.width * 9) / 16 - frame.height) < 1, `${label}: distorted picture`);
     expect(frame.width > previous, `${label}: picture did not expand with the window`);
-    if (width === 1400) expect(frame.width <= 1150, `${label}: desktop margins too narrow`);
-    if (width === 1920) expect(frame.width === 1400, `${label}: full spread unavailable`);
+    if (width >= 961) {
+      expect(frame.right < frame.titleLeft, `${label}: title must sit beside the picture`);
+      expect(frame.actionsBottom <= height, `${label}: opening links below the fold`);
+    }
+    if (width === 1400) expect(frame.spread <= 1150, `${label}: desktop margins too narrow`);
+    if (width === 1920) expect(frame.spread === 1400, `${label}: full spread unavailable`);
     previous = frame.width;
   }
 }

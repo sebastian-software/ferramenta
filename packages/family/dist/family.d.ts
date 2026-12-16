@@ -78,6 +78,8 @@ export type FamilyEditorial = {
     order: number;
     navigation: string;
     subtitle: string;
+    /** Short, task-specific copy for the tool picker. */
+    preview?: string;
     introduction: string;
     notes: [FamilyEditorialNote, ...FamilyEditorialNote[]];
 };
