@@ -1,0 +1,6 @@
+import { MonoCompare } from "ferramenta-family/monografie";
+
+<MonoCompare label="Conversion preview"
+  before={{label:"Source",content:<code>Flour: 1 lb</code>}}
+  after={{label:"Result",content:<code>Flour: 453.6 g</code>}}
+/>

@@ -1,0 +1,8 @@
+import { opening, capture, velocity } from "ferramenta-family/photography/ferroni";
+
+// Pass photo: opening and an instrumentLabel in the MonoProductPage hero.
+
+<MonoChapter id="example" label="01 / Matching" title="Read the date."
+  photo={{ ...capture, alt: "The three parts of a date are underlined.", position: "right" }}>
+  <MonoPhotograph {...velocity} alt="A roll of text running past the pointer." />
+</MonoChapter>

@@ -14,11 +14,13 @@ import {
   MonoMagazine,
   MonoRenderedCode,
   MonoSpread,
+  MonoSyntax,
   MonoWorkshop,
   RegistryFacts,
 } from "ferramenta-family/monografie";
 import { portraits } from "ferramenta-family/photography/family";
 import { displayName, familyTiers, toolHref, WORKSHOP } from "ferramenta-family/registry";
+import examples from "virtual:examples";
 
 import registryStats from "../data/registry-stats.json";
 import mermaidExample from "../data/review.mmd";
@@ -81,7 +83,7 @@ function Approach() {
               value: "missing",
               content: (
                 <pre>
-                  <em>{"/* Set the page size *\nlet size = 24;"}</em>
+                  <MonoSyntax html={examples.missing} />
                 </pre>
               ),
             },
@@ -90,10 +92,7 @@ function Approach() {
               value: "closed",
               content: (
                 <pre>
-                  <em>{"/* Set the page size *"}</em>
-                  <mark>/</mark>
-                  {"\n"}
-                  <b>let</b> size = <b>24;</b>
+                  <MonoSyntax html={examples.closed} />
                 </pre>
               ),
             },

@@ -41,7 +41,7 @@ export declare function MonoSelect({ label, options, ...props }: SelectProps): i
 type ExampleProps = {
     title: ReactNode;
     introduction?: ReactNode;
-    source: string;
+    source: ReactNode;
     controls?: ReactNode;
     footer?: ReactNode;
     children: ReactNode;

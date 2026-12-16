@@ -1,0 +1,6 @@
+import { MonoExampleSwitch } from "ferramenta-family/monografie";
+
+<MonoExampleSwitch label="Convert one mile to" examples={[
+  {label:"Kilometers", value:"km", content:"1 mi = 1.609344 km"},
+  {label:"Feet", value:"ft", content:"1 mi = 5,280 ft"}
+]}/>

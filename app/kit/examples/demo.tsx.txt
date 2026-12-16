@@ -1,0 +1,6 @@
+import { MonoDemo } from "ferramenta-family/monografie";
+
+<MonoDemo label="Input format" examples={[
+  {label:"Distance",value:"distance",input:"1 mi → ft",output:"5,280 ft"},
+  {label:"Mismatch",value:"mismatch",input:"1 mi → kg",output:"Incompatible units"}
+]}/>

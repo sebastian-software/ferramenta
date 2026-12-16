@@ -19,10 +19,12 @@ import {
   MonoRenderedCode,
   MonoSelect,
   MonoSteps,
+  MonoSyntax,
   MonoTable,
   MonoTabs,
   MonoToggle,
 } from "ferramenta-family/monografie";
+import examples from "virtual:examples";
 
 import { SAMPLE } from "./sample";
 
@@ -46,10 +48,9 @@ export function RuntimeTabs() {
 }
 
 const SAMPLES = {
-  length: { source: 'convert("3 ft 4 in", "m")', plain: "1.016 m", exact: "1.016 m (exact)" },
-  speed: { source: 'convert("12 km/h", "m/s")', plain: "3.333 m/s", exact: "10/3 m/s" },
+  length: { plain: "1.016 m", exact: "1.016 m (exact)" },
+  speed: { plain: "3.333 m/s", exact: "10/3 m/s" },
   long: {
-    source: 'convert("a deliberately long fictional quantity of 3 ft 4 in", "m")',
     plain: "1.016 m",
     exact: "1.016 m (exact)",
   },
@@ -154,7 +155,7 @@ export function ConvertExample() {
       <MonoExample
         title="Convert a quantity"
         introduction="The source on the left, the result on the right; the option changes how the result is written."
-        source={chosen.source}
+        source={<MonoSyntax html={examples[sample]} />}
         controls={
           <MonoToggle
             label="Exact fractions"
@@ -178,10 +179,6 @@ export function ConvertExample() {
   );
 }
 
-const RENDERED_INPUT =
-  '<pre class="shiki" style="background-color:#fbfaf7;color:#3a3631"><code><span class="line"><span style="color:#7a3a22">let</span> q = ferrometro::parse(<span style="color:#3f6b4f">"12 km/h"</span>)?;</span>\n<span class="line"><span style="color:#7a3a22">let</span> v = q.to(<span style="color:#3f6b4f">"m/s"</span>)?;</span></code></pre>';
-const RENDERED_OUTPUT =
-  '<pre class="shiki" style="background-color:#f4f6f8;color:#24323f"><code><span class="line">Quantity { value: <span style="color:#1d5e8c">3.333</span>, unit: <span style="color:#7a3a22">"m/s"</span> }</span></code></pre>';
 const DIAGRAM =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 110"><g fill="#fcfbf9" stroke="#8d897f"><rect x="10" y="25" width="140" height="60" rx="2"/><rect x="190" y="25" width="140" height="60" rx="2"/><rect x="370" y="25" width="140" height="60" rx="2"/></g><path d="M150 55h34m-8-6 8 6-8 6M330 55h34m-8-6 8 6-8 6" fill="none" stroke="#7a3a22"/><g fill="#26231f" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle"><text x="80" y="60">Parse</text><text x="260" y="60">Check</text><text x="440" y="60">Convert</text></g></svg>';
 
@@ -196,16 +193,26 @@ export function ModelSpecimens() {
               Your code<span>Highlighted at build time</span>
             </>
           }
-          html={RENDERED_INPUT}
-        />
+        >
+          <pre tabIndex={0}>
+            <code>
+              <MonoSyntax html={examples.input} />
+            </code>
+          </pre>
+        </MonoRenderedCode>
         <MonoRenderedCode
           caption={
             <>
               What it prints<span>Invented output</span>
             </>
           }
-          html={RENDERED_OUTPUT}
-        />
+        >
+          <pre tabIndex={0}>
+            <code>
+              <MonoSyntax html={examples.output} />
+            </code>
+          </pre>
+        </MonoRenderedCode>
       </MonoCodePair>
       <MonoDiagram
         caption="One conversion, three steps · selectable labels"
@@ -265,7 +272,7 @@ export function ConfigurationSpecimens() {
         </tbody>
       </MonoTable>
       <MonoCode caption="A project-wide default" file="ferrometro.toml">
-        {'[convert]\nexact = true\nprecision = 6\n\n[units]\nextra = ["furlong", "fortnight"]'}
+        <MonoSyntax html={examples.config} />
       </MonoCode>
       <MonoColumns>
         <MonoArticle
