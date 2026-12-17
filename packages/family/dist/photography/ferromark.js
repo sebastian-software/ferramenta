@@ -1,3 +1,5 @@
+import banner1280 from "../../photography/ferromark/banner-1280.webp";
+import banner2880 from "../../photography/ferromark/banner-2880.webp";
 import indent2160 from "../../photography/ferromark/indent-2160.webp";
 import indent960 from "../../photography/ferromark/indent-960.webp";
 import index2160 from "../../photography/ferromark/index-2160.webp";
@@ -16,3 +18,5 @@ export const motion = { src: motion2160, small: motion960 };
 export const revision = { src: revision2160, small: revision960 };
 export const index = { src: index2160, small: index960 };
 export const workshop = { src: workshop2160, small: workshop960 };
+/** The opening recomposed as a 21:9 banner: the instrument on the right, dark calm space on the left. */
+export const banner = { src: banner2880, small: banner1280 };

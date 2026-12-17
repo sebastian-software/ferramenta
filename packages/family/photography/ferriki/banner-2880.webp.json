@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferriki/story-family-banner.png",
+  "sourceSha256": "6de30af7c2154ddf31bc351cbb53d421b48b0cb72fb2e45f1ad9fff75b24c099",
+  "width": 2880,
+  "height": 1234,
+  "sha256": "c9cc1e6c15f6edfc3572aab28afc4ee5eb66d8afad0889ab61b44caae5d5528b",
+  "encoder": "cwebp -m 6 -q 87"
+}

@@ -6,7 +6,7 @@ import { MonoActions, type MonoPhotoSource, MonoSpread } from "./MonoMagazine.js
 
 /**
  * The opening photograph recomposed as a 21:9 banner: the instrument in the
- * right half, a calm washed-out left side that carries the headline. Encoded
+ * right half, a calm dark left side that carries the headline. Encoded
  * at 2880 and 1280 pixels wide.
  */
 export type MonoBannerSource = MonoPhotoSource;
@@ -20,7 +20,7 @@ export type MonoHeroFigure = {
 
 export type MonoMagazineHeroProps = {
   photo?: MonoPhotoSource;
-  /** The banner version of the photograph. Without it the photograph fades in from the right. */
+  /** The banner version of the photograph. Without it the photograph darkens toward its left edge. */
   banner?: MonoBannerSource;
   product: Identity;
   instrumentLabel: string;
@@ -67,7 +67,7 @@ function BannerPhoto({
       className="mono-banner-photo"
       src={source.src}
       srcSet={source.set}
-      sizes={banner ? "100vw" : "(min-width: 761px) 66vw, 100vw"}
+      sizes="100vw"
       width={source.width}
       height={source.height}
       alt={alt}
@@ -83,7 +83,7 @@ type BannerHeroProps = { photo: MonoPhotoSource } & Omit<
 
 /**
  * A photograph opens as a banner across the window: the promise is the page's
- * heading, set in ink on the photograph's light left side, and the product's
+ * heading, set in light letters on the photograph's dark left side, and the product's
  * name leads the line above it.
  */
 function BannerHero({

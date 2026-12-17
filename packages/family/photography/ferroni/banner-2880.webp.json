@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferroni/story-d-banner.png",
+  "sourceSha256": "698a561eb5ec34680da08b6c0ab82f053784342a63016d0a493b4713b8d00bff",
+  "width": 2880,
+  "height": 1234,
+  "sha256": "57e3662a149200df3988f76447296b5b0684c45aa8ab828a734834bc5634e065",
+  "encoder": "cwebp -m 6 -q 87"
+}

@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrisma/story-family-banner.png",
+  "sourceSha256": "94e5660da1ae893507914b21cab3c1a835dbc95e8a050b2e6d8384db46452cd6",
+  "width": 1280,
+  "height": 549,
+  "sha256": "da9092ab43b8b92e532bd182b67950122f07380d9c75c8cf1aef05008f2309db",
+  "encoder": "cwebp -m 6 -q 87"
+}

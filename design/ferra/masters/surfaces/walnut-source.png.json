@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Top-down photograph of a flat oiled American black walnut workbench board that fills the entire wide frame edge to edge. Long straight grain running horizontally across the frame, rich chocolate-brown heartwood with subtle lighter and darker streaks, closed pores, a satin hand-rubbed oil finish with a faint sheen. A few honest traces of use: fine shallow scratches along the grain. Even soft overhead studio light with no hotspot and no falloff toward the edges, uniform exposure across the frame. No knots, no joints, no board edges, no objects. Tactile material photography, sharp throughout.",
+  "references": [],
+  "size": "4K",
+  "aspect": "16:9",
+  "sha256": "dfe05bba226325b13bd3bb37ea645ecd6ec43e6287f982e128c7cd6fefcd42d0"
+}

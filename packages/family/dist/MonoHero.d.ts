@@ -3,7 +3,7 @@ import type { Identity } from "./identity.js";
 import { type MonoPhotoSource } from "./MonoMagazine.js";
 /**
  * The opening photograph recomposed as a 21:9 banner: the instrument in the
- * right half, a calm washed-out left side that carries the headline. Encoded
+ * right half, a calm dark left side that carries the headline. Encoded
  * at 2880 and 1280 pixels wide.
  */
 export type MonoBannerSource = MonoPhotoSource;
@@ -15,7 +15,7 @@ export type MonoHeroFigure = {
 };
 export type MonoMagazineHeroProps = {
     photo?: MonoPhotoSource;
-    /** The banner version of the photograph. Without it the photograph fades in from the right. */
+    /** The banner version of the photograph. Without it the photograph darkens toward its left edge. */
     banner?: MonoBannerSource;
     product: Identity;
     instrumentLabel: string;

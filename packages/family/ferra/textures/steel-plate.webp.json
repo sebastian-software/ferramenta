@@ -1,0 +1,10 @@
+{
+  "generatedWith": "ImageMagick export of Nano Banana 3 (gemini-nano-banana-3) photograph, light evened by design/ferra/surface-even.py master",
+  "construction": "design/ferra/surface-even.py",
+  "role": "Pale brushed steel plate for chapters set on tone=\"steel\": one large photograph stretched over the whole chapter (cover, no repeat), light enough for ink.",
+  "source": "design/ferra/masters/surfaces/steel-plate.png",
+  "sourceSha256": "84cdd54b5e2cf44ca7a66986f9e3a7824fad0d708cc1420a322317329db609c9",
+  "prompt": "Top-down photograph of a flat satin-brushed stainless steel plate that fills the entire frame edge to edge, 16:9. Very fine, dense, straight brushing running horizontally across the whole width, a light neutral warm grey like weathered aluminum, low contrast but clearly metallic. The surface is perfectly clean and uniform: no fingerprints, no smudges, no stains, no spots, no blotches, no circles, no patches of different tone. Only the brushing grain and a very few hairline scratches. Even diffuse overhead studio light with no hotspot, no reflection of the room and no falloff toward the edges, identical exposure in every corner. No holes, no edges, no rivets, no objects. Tactile material photography, sharp throughout.",
+  "geometry": "2400x1350",
+  "sha256": "4f23b083ce16fb988ddd0682064827cf7f9343df246f6f9f60114471b18536c1"
+}

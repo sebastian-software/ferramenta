@@ -34,7 +34,7 @@ test("every file the stylesheet points at ships with its provenance", async () =
       );
       const bytes = await readFile(new URL(`../${file}`, import.meta.url));
       assert.equal(createHash("sha256").update(bytes).digest("hex"), record.sha256, file);
-      assert.match(record.generatedWith, /Blender/u);
+      assert.match(record.generatedWith, /Blender|Nano Banana 3/u);
     }
   }
   const fonts = JSON.parse(

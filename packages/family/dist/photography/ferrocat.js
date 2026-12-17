@@ -1,5 +1,7 @@
 import audit2160 from "../../photography/ferrocat/audit-2160.webp";
 import audit960 from "../../photography/ferrocat/audit-960.webp";
+import banner1280 from "../../photography/ferrocat/banner-1280.webp";
+import banner2880 from "../../photography/ferrocat/banner-2880.webp";
 import change2160 from "../../photography/ferrocat/change-2160.webp";
 import change960 from "../../photography/ferrocat/change-960.webp";
 import edit2160 from "../../photography/ferrocat/edit-2160.webp";
@@ -40,3 +42,5 @@ export const speed = {
     small: speed960,
     alt: "Cards fly through the rollers into the output tray.",
 };
+/** The opening recomposed as a 21:9 banner: the instrument on the right, dark calm space on the left. */
+export const banner = { src: banner2880, small: banner1280 };

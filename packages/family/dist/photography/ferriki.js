@@ -1,3 +1,5 @@
+import banner1280 from "../../photography/ferriki/banner-1280.webp";
+import banner2880 from "../../photography/ferriki/banner-2880.webp";
 import finished2160 from "../../photography/ferriki/finished-2160.webp";
 import finished960 from "../../photography/ferriki/finished-960.webp";
 import grammar2160 from "../../photography/ferriki/grammar-2160.webp";
@@ -47,3 +49,5 @@ export const finished = {
     small: finished960,
     alt: "A printer lays a freshly highlighted page on a stack of proofs.",
 };
+/** The opening recomposed as a 21:9 banner: the instrument on the right, dark calm space on the left. */
+export const banner = { src: banner2880, small: banner1280 };

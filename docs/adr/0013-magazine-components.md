@@ -76,8 +76,9 @@ header with a steel edge, a banner opening and material instead of inversion.
   "Get started" button through `start`.
 - The opening photograph runs across the window as a 21:9 banner. Each product
   gets a banner master from Nano Banana 3, recomposed from its opening master:
-  the instrument in the right half and a light, calm left side for the words, so
-  no text and no overlay lies on the instrument. The promise is the page's
+  the instrument in the right half and a dark, quiet left side where the words
+  stand in light letters, so no text and no overlay lies on the instrument. A
+  photograph that fades out toward the paper was tried and rejected. The promise is the page's
   heading; the product's name leads the line above it. This supersedes "the
   product name stays the largest line on the page" above.
 - Up to four proven figures follow the banner, each linked to its chapter.

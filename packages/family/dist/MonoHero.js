@@ -8,11 +8,11 @@ function BannerPhoto({ photo, banner, alt, }) {
     const source = banner
         ? { ...banner, set: `${banner.small} 1280w, ${banner.src} 2880w`, width: 2880, height: 1234 }
         : { ...photo, set: `${photo.small} 960w, ${photo.src} 2160w`, width: 2160, height: 1215 };
-    return (_jsx("img", { className: "mono-banner-photo", src: source.src, srcSet: source.set, sizes: banner ? "100vw" : "(min-width: 761px) 66vw, 100vw", width: source.width, height: source.height, alt: alt, fetchPriority: "high" }));
+    return (_jsx("img", { className: "mono-banner-photo", src: source.src, srcSet: source.set, sizes: "100vw", width: source.width, height: source.height, alt: alt, fetchPriority: "high" }));
 }
 /**
  * A photograph opens as a banner across the window: the promise is the page's
- * heading, set in ink on the photograph's light left side, and the product's
+ * heading, set in light letters on the photograph's dark left side, and the product's
  * name leads the line above it.
  */
 function BannerHero({ photo, banner, instrumentLabel, title, subtitle, children, actions, kicker, picker, figures, }) {

@@ -928,34 +928,42 @@
 }
 
 /* ---------- The opening banner ---------- */
-/* The photograph runs across the window. A banner master leaves its left side
-   light and calm for the headline; without one the opening photograph fades in
-   from the right, so no text ever lies on the instrument. */
+/* The photograph runs across the window. A banner master keeps its left side
+   dark and calm for the words, so nothing is laid over the instrument; without
+   one, the opening photograph darkens toward its left edge instead. The words
+   are light on the photograph and return to ink on paper below 761px. */
 .mono .mono-banner {
   position: relative;
   display: grid;
   overflow: hidden;
-  background: var(--mono-paper);
+  /* The banner keeps its 21:9 shape and grows only when the words need more. */
+  min-height: min(100vw * 9 / 21, max(440px, 100svh - 150px));
+  background: #1c1a17;
 }
 .mono .mono-banner-photo {
-  grid-area: 1 / 1;
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 21 / 9;
-  max-height: max(440px, calc(100svh - 150px));
+  height: 100%;
   object-fit: cover;
-  object-position: 70% 50%;
+  object-position: 62% 55%;
 }
-.mono .mono-banner[data-source="photo"] .mono-banner-photo {
-  justify-self: end;
-  width: 66%;
-  aspect-ratio: 16 / 9;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%);
-  mask-image: linear-gradient(90deg, transparent, #000 32%);
+.mono .mono-banner[data-source="photo"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(24, 22, 19, 0.88) 0%,
+    rgba(24, 22, 19, 0.66) 36%,
+    rgba(24, 22, 19, 0) 64%
+  );
 }
 .mono .mono-banner-in {
   grid-area: 1 / 1;
+  z-index: 2;
   position: relative;
   width: var(--mono-spread-width);
   margin-inline: auto;
@@ -964,23 +972,17 @@
   padding-block: clamp(32px, 4vw, 64px);
 }
 .mono .mono-banner-copy {
-  max-width: min(39%, 600px);
-}
-.mono .mono-banner .mono-folio strong {
-  font-weight: inherit;
-  color: var(--mono-ink);
+  max-width: min(36%, 560px);
 }
 .mono .mono-banner h1 {
   margin: 0 0 0.42em;
-  font: 600 clamp(40px, 4.4vw, 68px)/1.03 var(--mono-serif);
+  font: 600 clamp(38px, 4.2vw, 66px)/1.03 var(--mono-serif);
   letter-spacing: -0.022em;
   text-wrap: balance;
-  color: var(--mono-ink);
 }
 .mono .mono-banner-pitch {
   max-width: 34em;
-  color: var(--mono-ink-2);
-  font-size: clamp(17px, 1.3vw, 19.5px);
+  font-size: clamp(16.5px, 1.25vw, 19px);
 }
 .mono .mono-banner-pitch > p {
   margin: 0 0 0.6em;
@@ -990,25 +992,62 @@
   align-items: center;
   margin-top: clamp(20px, 2vw, 30px);
 }
+@media (min-width: 761px) {
+  .mono .mono-banner-copy {
+    color: var(--mono-paper);
+    /* A soft halo keeps the words clear of the grain behind them. */
+    text-shadow: 0 1px 14px rgba(20, 18, 16, 0.45);
+  }
+  .mono .mono-banner .mono-folio {
+    color: var(--mono-enamel-light);
+  }
+  .mono .mono-banner .mono-folio strong {
+    font-weight: inherit;
+    color: var(--mono-paper);
+  }
+  .mono .mono-banner h1 {
+    color: #fff;
+  }
+  .mono .mono-banner-pitch {
+    color: color-mix(in srgb, var(--mono-paper) 86%, transparent);
+  }
+  .mono .mono-banner-copy a:not(.mono-action) {
+    color: var(--mono-enamel-light);
+  }
+  .mono .mono-banner-copy a:not(.mono-action):hover {
+    color: #fff;
+  }
+  .mono .mono-banner .mono-action {
+    text-shadow: none;
+  }
+  .mono .mono-banner :focus-visible {
+    outline-color: var(--mono-enamel-light);
+  }
+}
 /* The figures and the tool picker follow the banner on paper. */
 .mono .mono-magazine > .mono-hero-after {
   padding-block: clamp(20px, 2.4vw, 36px) clamp(8px, 1vw, 16px);
 }
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .mono .mono-banner-copy {
-    max-width: min(48%, 520px);
+    max-width: min(42%, 480px);
   }
 }
 /* On narrow screens the photograph leads and the words follow on paper. */
 @media (max-width: 760px) {
-  .mono .mono-banner-photo,
-  .mono .mono-banner[data-source="photo"] .mono-banner-photo {
-    width: 100%;
+  .mono .mono-banner {
+    min-height: 0;
+    background: var(--mono-paper);
+  }
+  .mono .mono-banner-photo {
+    position: static;
+    grid-area: 1 / 1;
+    height: auto;
     aspect-ratio: 4 / 3;
-    max-height: none;
-    object-position: 82% 50%;
-    -webkit-mask-image: none;
-    mask-image: none;
+    object-position: 76% 50%;
+  }
+  .mono .mono-banner[data-source="photo"]::before {
+    display: none;
   }
   .mono .mono-banner-in {
     grid-area: 2 / 1;
@@ -1016,6 +1055,16 @@
   }
   .mono .mono-banner-copy {
     max-width: none;
+  }
+  .mono .mono-banner .mono-folio strong {
+    font-weight: inherit;
+    color: var(--mono-ink);
+  }
+  .mono .mono-banner h1 {
+    color: var(--mono-ink);
+  }
+  .mono .mono-banner-pitch {
+    color: var(--mono-ink-2);
   }
   .mono .mono-banner .mono-actions {
     align-items: flex-start;
@@ -1128,8 +1177,8 @@
    instruments' pale brushed steel, and its specimens stay on paper. */
 .mono .mono-chapter[data-tone="steel"] {
   background:
-    var(--mono-steel-plate, none) center / 1200px auto repeat,
-    linear-gradient(180deg, #e4e1dc, #dedad4);
+    var(--mono-steel-plate) center / cover no-repeat,
+    #e2dfd9;
   border-top-color: rgba(38, 35, 31, 0.2);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
@@ -1150,8 +1199,8 @@
   padding: clamp(20px, 3.4cqi, 52px);
   border-radius: 6px;
   background:
-    var(--mono-walnut, none) center / 1400px auto repeat,
-    linear-gradient(180deg, #5a3d2b, #47301f);
+    var(--mono-walnut) center / cover no-repeat,
+    #4f3626;
   box-shadow:
     inset 0 1px 0 rgba(255, 226, 196, 0.22),
     inset 0 0 0 1px rgba(28, 16, 8, 0.4),

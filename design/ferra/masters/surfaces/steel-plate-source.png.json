@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Top-down photograph of a flat satin-brushed stainless steel plate that fills the entire frame edge to edge, 16:9. Very fine, dense, straight brushing running horizontally across the whole width, a light neutral warm grey like weathered aluminum, low contrast but clearly metallic. The surface is perfectly clean and uniform: no fingerprints, no smudges, no stains, no spots, no blotches, no circles, no patches of different tone. Only the brushing grain and a very few hairline scratches. Even diffuse overhead studio light with no hotspot, no reflection of the room and no falloff toward the edges, identical exposure in every corner. No holes, no edges, no rivets, no objects. Tactile material photography, sharp throughout.",
+  "references": [],
+  "size": "4K",
+  "aspect": "16:9",
+  "sha256": "8ea69eb7ac05395bf0ffd6b2f9a0fb6772d434b91d730145f494393f7c3ea96c"
+}

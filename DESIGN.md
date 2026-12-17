@@ -116,8 +116,8 @@ the `--mono-` tokens; the prose says where each goes.
 **Creative North Star: "The monograph"**
 
 A page reads like a well-made monograph about one instrument. On product homepages the
-instrument's photograph opens as a banner across the window, the promise set in ink on its
-light left side; one reading column follows, narrow enough for comfortable lines, with notes
+instrument's photograph opens as a banner across the window, the promise set in light
+letters on its dark, quiet left side; one reading column follows, narrow enough for comfortable lines, with notes
 in the margins beside the passage they explain. Specimens of real output widen the column;
 the navigation runs along the top on paper, edged in the instrument's own brushed steel. The serif speaks for the brand; the visitor's system face carries the reading.
 
@@ -128,7 +128,9 @@ the navigation runs along the top on paper, edged in the instrument's own brushe
   to 1040px for specimens and 1240px for full-width drawings.
 - Textures are materials, each with one job: the brushed steel edge of the navigation, the
   pale steel plate under a pausing chapter, the walnut workbench under the installation, and
-  the rust patina on the engine's own bar. The page never inverts into a dark chapter.
+  the rust patina on the engine's own bar. The steel plate and the walnut are one large
+  photograph each, laid once over their whole area; a tiled texture shows its repeat as
+  patches. The page never inverts into a dark chapter.
 - Every demo shows real output of the published package; every comparison names the two to
   four best-known alternatives and links the full field.
 - What a thing is comes first; where it comes from comes second.
@@ -297,11 +299,14 @@ and exercise it in the gallery before adding site-specific CSS.
   the guide.
 - The hero's `photo` opens as a 21:9 banner across the window. Give it the
   product's `banner` master: the instrument in the right half and a calm,
-  light left side for the promise, so no text lies on the instrument. Without
-  one the opening photograph fades in from the right. The `subtitle` is the
+  dark left side for the promise in light letters, so no text and no overlay
+  lies on the instrument. Never fade the photograph out toward the paper.
+  Without a master the opening photograph darkens toward its left edge. The
+  `subtitle` is the
   page's heading; `title` and `kicker` lead the line above it. Up to four
   `figures` follow the banner, each a proven number that links to the chapter
-  that shows it. Below 761px the photograph leads and the words follow.
+  that shows it. Below 761px the photograph leads and the words follow in ink
+  on paper.
 - `MonoSpread` lays out two children. Use `leading`, `balanced` or
   `trailing` to change the measure. Keep the mobile reading order in JSX.
   Use `MonoActions` for destinations and `MonoDisclosure` for optional detail.
