@@ -1,0 +1,10 @@
+{
+  "generatedWith": "ImageMagick export of Nano Banana 3 (gemini-nano-banana-3) photograph, light evened by design/ferra/surface-even.py master",
+  "construction": "design/ferra/surface-even.py",
+  "role": "Hand-scraped cast iron surface plate, the measuring room reference surface, under the install commands: one large photograph laid over the whole bench (cover, no repeat), warm mid graphite with a calmed scraping pattern so paper sheets sit softly and paper-colored notes read on it.",
+  "source": "design/ferra/masters/surfaces/cast-iron.png",
+  "sourceSha256": "7535cbb6864f07241e73cecddabe126c389a1548b07c75cd006fb4ae2c9f0088",
+  "prompt": "Top-down close photograph of the perfectly flat, smooth, machined top of a cast iron precision surface plate, filling the entire wide frame edge to edge. The surface is dead flat and smooth like a machine tool's ways, not rough, not hammered, not embossed, no raised pattern. Its only texture is the machinist's \"frosting\" or flaking: a very shallow, even, regular field of small half-moon marks, visible only as slightly different satin sheen, like a faint fish-scale shimmer on smooth ground metal, low contrast. Warm mid-dark graphite grey iron with a faint brown warmth, never blue. Clean, no rust, no stains, no scratches, no holes, no tools, no edges. Even diffuse overhead studio light with no hotspot, no reflection of the room and no falloff toward the edges. Quiet, calm precision material photography, sharp throughout.",
+  "geometry": "1800x1013",
+  "sha256": "be50eea27993d1fd2f1f4cbdf9f3f05da873e365be8ec4b5ac51ee5f14d1e4df"
+}

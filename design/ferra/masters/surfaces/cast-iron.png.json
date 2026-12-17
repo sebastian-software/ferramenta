@@ -1,0 +1,13 @@
+{
+  "generatedWith": "Nano Banana 3 (gemini-nano-banana-3) photograph, light evened by design/ferra/surface-even.py",
+  "construction": "design/ferra/surface-even.py",
+  "constructionSha256": "3f98bc03abb6c0f587251d8bae0a8c4ebac8c4a0a9a3c3c21345f75ec1d489a4",
+  "arguments": "2400 104,100,93 0.6",
+  "role": "Hand-scraped cast iron surface plate, the measuring room reference surface, under the install commands: one large photograph laid over the whole bench (cover, no repeat), warm mid graphite with a calmed scraping pattern so paper sheets sit softly and paper-colored notes read on it.",
+  "source": "design/ferra/masters/surfaces/cast-iron-source.png",
+  "sourceSha256": "39ff41e2d961130b02e2b5e026d0cfd2c9949b98e8809f81d2bd1aaceb9cabe9",
+  "geometry": "2400x1350",
+  "sha256": "7535cbb6864f07241e73cecddabe126c389a1548b07c75cd006fb4ae2c9f0088",
+  "createdAt": "2026-12-17",
+  "prompt": "Top-down close photograph of the perfectly flat, smooth, machined top of a cast iron precision surface plate, filling the entire wide frame edge to edge. The surface is dead flat and smooth like a machine tool's ways, not rough, not hammered, not embossed, no raised pattern. Its only texture is the machinist's \"frosting\" or flaking: a very shallow, even, regular field of small half-moon marks, visible only as slightly different satin sheen, like a faint fish-scale shimmer on smooth ground metal, low contrast. Warm mid-dark graphite grey iron with a faint brown warmth, never blue. Clean, no rust, no stains, no scratches, no holes, no tools, no edges. Even diffuse overhead studio light with no hotspot, no reflection of the room and no falloff toward the edges. Quiet, calm precision material photography, sharp throughout."
+}

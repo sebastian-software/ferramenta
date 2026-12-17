@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Top-down close photograph of the perfectly flat, smooth, machined top of a cast iron precision surface plate, filling the entire wide frame edge to edge. The surface is dead flat and smooth like a machine tool's ways, not rough, not hammered, not embossed, no raised pattern. Its only texture is the machinist's \"frosting\" or flaking: a very shallow, even, regular field of small half-moon marks, visible only as slightly different satin sheen, like a faint fish-scale shimmer on smooth ground metal, low contrast. Warm mid-dark graphite grey iron with a faint brown warmth, never blue. Clean, no rust, no stains, no scratches, no holes, no tools, no edges. Even diffuse overhead studio light with no hotspot, no reflection of the room and no falloff toward the edges. Quiet, calm precision material photography, sharp throughout.",
+  "references": [],
+  "size": "4K",
+  "aspect": "16:9",
+  "sha256": "39ff41e2d961130b02e2b5e026d0cfd2c9949b98e8809f81d2bd1aaceb9cabe9"
+}

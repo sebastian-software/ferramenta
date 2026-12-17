@@ -56,7 +56,7 @@ export function MonoBenchmark({ title, description, conditions, source, tasks, s
 function ClosingLine({ line, text, guide, }) {
     return (_jsx("section", { className: "mono-close", children: _jsxs("div", { className: "mono-edition", children: [_jsx("p", { className: "mono-close-line", children: line }), _jsxs("div", { children: [text != null && _jsx("p", { children: text }), _jsx(MonoActions, { children: _jsx(MonoAction, { primary: true, href: guide, children: "Read the guide" }) })] })] }) }));
 }
-/** The installation chapter: the commands and the first call lie on a warm oak workbench. */
+/** The installation chapter: the commands and the first call lie on a scraped cast iron surface plate. */
 function InstallChapter({ install, guide, links, }) {
     const { commands, label, after, ...chapter } = install;
     return (_jsxs(MonoChapter, { ...chapter, id: "install", label: label, children: [_jsxs("div", { className: "mono-bench", children: [_jsx(MonoInstall, { commands: commands }), after] }), links ?? _jsx("a", { href: guide, children: "Read the guide\u00A0\u2192" })] }));

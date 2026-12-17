@@ -228,7 +228,7 @@ function ClosingLine({
   );
 }
 
-/** The installation chapter: the commands and the first call lie on a warm oak workbench. */
+/** The installation chapter: the commands and the first call lie on a scraped cast iron surface plate. */
 function InstallChapter({
   install,
   guide,

@@ -86,8 +86,8 @@ header with a steel edge, a banner opening and material instead of inversion.
   the lead in the other.
 - The page never inverts. `tone="steel"` lays a chapter on a pale brushed steel
   plate, and `graphite` renders as steel. The installation's commands lie on a
-  warm oak workbench. The questions chapter rests on a sheet, and `close` ends the
-  page with one large line and the way into the guide.
+  scraped cast iron surface plate. The questions chapter rests on a sheet, and
+  `close` ends the page with one large line and the way into the guide.
 - The primary action is an enamel plate with a dark rim, a glazed top light and
   ink lettering; the secondary action is a paper plate in a steel rim. The rust
   patina stays on the engine's own bar.

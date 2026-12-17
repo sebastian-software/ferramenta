@@ -1192,28 +1192,31 @@
   box-shadow: var(--mono-sheet-ring);
 }
 
-/* ---------- The workbench: warm oak under the first commands ---------- */
+/* ---------- The workbench: a scraped cast iron surface plate ---------- */
+/* The measuring room's reference surface under the first commands: warm mid
+   graphite, so the paper sheets on it sit softly and nothing competes with
+   the enamel. */
 .mono .mono-bench {
   display: grid;
   gap: clamp(20px, 2.4cqi, 32px);
   padding: clamp(20px, 3.4cqi, 52px);
   border-radius: 6px;
   background:
-    var(--mono-oak) center / cover no-repeat,
-    #b98a5c;
+    var(--mono-cast-iron) center / cover no-repeat,
+    #68645d;
   box-shadow:
-    inset 0 1px 0 rgba(255, 240, 216, 0.45),
-    inset 0 0 0 1px rgba(92, 58, 28, 0.32),
-    0 22px 40px -28px rgba(72, 46, 22, 0.5);
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 0 0 1px rgba(20, 18, 16, 0.35),
+    0 22px 40px -28px rgba(30, 28, 24, 0.6);
 }
 .mono .mono-bench .mono-install {
   margin-block: 0;
 }
-/* Everything on the bench is a sheet; a note under a sheet reads in ink on the
-   mid-light oak. */
+/* Everything on the bench is a sheet; a note under a sheet reads in paper on
+   the iron. */
 .mono .mono-bench .mono-install-note,
 .mono .mono-bench > :is(p, .mono-caption) {
-  color: var(--mono-ink);
+  color: var(--mono-paper);
 }
 
 /* ---------- Questions on a lighter sheet ---------- */
