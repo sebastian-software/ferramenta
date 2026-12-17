@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { IDENTITIES, MonoChapter, MonoMagazineHero, MonoProductPage } from "../dist/monografie.js";
+import {
+  IDENTITIES,
+  MonoChapter,
+  MonoFamilyShowcase,
+  MonoMagazineHero,
+  MonoProductPage,
+} from "../dist/monografie.js";
 import { assertInOrder, render } from "./helpers.mjs";
 
 test("a photograph opens as a banner with the promise as the page's heading", () => {
@@ -22,7 +28,7 @@ test("a photograph opens as a banner with the promise as the page's heading", ()
   assertInOrder(
     html,
     [
-      'class="mono-banner" data-source="banner"',
+      `class="mono-banner" data-product="${IDENTITIES[0]}" data-source="banner"`,
       "banner-1280.webp 1280w, banner-2880.webp 2880w",
       "<strong>Sample</strong>",
       "Units · Rust",
@@ -95,4 +101,20 @@ test("the product page ends with the workbench and an optional closing line", ()
     ],
     "closing line",
   );
+});
+
+test("the family showcase opens on a member's banner when it has one", () => {
+  const html = render(MonoFamilyShowcase, {
+    photos: {
+      ferramenta: {
+        src: "case-large.webp",
+        small: "case-small.webp",
+        alt: "Tool case",
+        banner: { src: "case-banner-2880.webp", small: "case-banner-1280.webp" },
+      },
+    },
+  });
+  assert.match(html, /data-product="ferramenta" data-source="banner"/u);
+  assert.match(html, /case-banner-1280.webp 1280w, case-banner-2880.webp 2880w/u);
+  assert.doesNotMatch(html, /case-large/u);
 });

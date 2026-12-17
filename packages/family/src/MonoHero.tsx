@@ -76,10 +76,7 @@ function BannerPhoto({
   );
 }
 
-type BannerHeroProps = { photo: MonoPhotoSource } & Omit<
-  MonoMagazineHeroProps,
-  "photo" | "product"
->;
+type BannerHeroProps = { photo: MonoPhotoSource } & Omit<MonoMagazineHeroProps, "photo">;
 
 /**
  * A photograph opens as a banner across the window: the promise is the page's
@@ -87,6 +84,7 @@ type BannerHeroProps = { photo: MonoPhotoSource } & Omit<
  * name leads the line above it.
  */
 function BannerHero({
+  product,
   photo,
   banner,
   instrumentLabel,
@@ -101,7 +99,7 @@ function BannerHero({
   const hasFigures = figures !== undefined && figures.length > 0;
   return (
     <>
-      <div className="mono-banner" data-source={banner ? "banner" : "photo"}>
+      <div className="mono-banner" data-product={product} data-source={banner ? "banner" : "photo"}>
         <BannerPhoto photo={photo} banner={banner} alt={instrumentLabel} />
         <div className="mono-banner-in">
           <div className="mono-banner-copy" aria-live="polite" aria-atomic>
@@ -128,7 +126,7 @@ function BannerHero({
 
 /** The opening: a photograph as a banner, or the member's instrument as a plate above the title. */
 export function MonoMagazineHero({ product, photo, ...props }: MonoMagazineHeroProps) {
-  if (photo) return <BannerHero photo={photo} {...props} />;
+  if (photo) return <BannerHero product={product} photo={photo} {...props} />;
   const { instrumentLabel, title, subtitle, children, actions, kicker, picker } = props;
   return (
     <div className="mono-edition">

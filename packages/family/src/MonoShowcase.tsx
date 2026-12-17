@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { displayName, familyTiers, type FamilyTool, toolHref, WORKSHOP } from "./family.js";
 import { hasIdentity, type Identity } from "./identity.js";
-import { MonoMagazineHero } from "./MonoHero.js";
+import { type MonoBannerSource, MonoMagazineHero } from "./MonoHero.js";
 import { type MonoPhotoSource, MonoToolPicker } from "./MonoMagazine.js";
 import { MonoAction } from "./MonoParts.js";
 
@@ -26,7 +26,7 @@ export function Destinations({ tool, href }: { tool: FamilyTool; href: string })
   );
 }
 
-type Portrait = { alt: string } & MonoPhotoSource;
+type Portrait = { alt: string; banner?: MonoBannerSource } & MonoPhotoSource;
 
 function instrumentLabel(photo: Portrait | undefined, tool: FamilyTool | undefined) {
   if (photo) return photo.alt;
@@ -53,6 +53,7 @@ export function MonoFamilyShowcase({ photos }: { photos?: Partial<Record<Identit
     <MonoMagazineHero
       product={product}
       photo={photo}
+      banner={photo?.banner}
       instrumentLabel={instrumentLabel(photo, tool)}
       kicker={tool ? `${tool.what} · ${tool.status}` : `Open source by ${WORKSHOP.name}`}
       title={title}
