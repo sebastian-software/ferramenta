@@ -127,8 +127,8 @@ the navigation runs along the top on paper, edged in the instrument's own brushe
 - One reading column (600px at 19px on homepages, 680px at 18px in documentation) that widens
   to 1040px for specimens and 1240px for full-width drawings.
 - Textures are materials, each with one job: the brushed steel edge of the navigation, the
-  pale steel plate under a pausing chapter, the walnut workbench under the installation, and
-  the rust patina on the engine's own bar. The steel plate and the walnut are one large
+  pale steel plate under a pausing chapter, the warm oak workbench under the installation, and
+  the rust patina on the engine's own bar. The steel plate and the oak are one large
   photograph each, laid once over their whole area; a tiled texture shows its repeat as
   patches. The page never inverts into a dark chapter.
 - Every demo shows real output of the published package; every comparison names the two to
@@ -294,7 +294,7 @@ and exercise it in the gallery before adding site-specific CSS.
 
 - `MonoProductPage` owns the opening, guide links and final installation
   chapter. Reserve `#install` for it. Compose the story with `MonoChapter`.
-  The installation's commands and `install.after` lie on a walnut workbench.
+  The installation's commands and `install.after` lie on a warm oak workbench.
   `close` adds one large italic line after the installation with the way into
   the guide.
 - The hero's `photo` opens as a 21:9 banner across the window. Give it the

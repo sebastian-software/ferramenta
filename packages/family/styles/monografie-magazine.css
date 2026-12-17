@@ -1192,27 +1192,28 @@
   box-shadow: var(--mono-sheet-ring);
 }
 
-/* ---------- The workbench: walnut under the first commands ---------- */
+/* ---------- The workbench: warm oak under the first commands ---------- */
 .mono .mono-bench {
   display: grid;
   gap: clamp(20px, 2.4cqi, 32px);
   padding: clamp(20px, 3.4cqi, 52px);
   border-radius: 6px;
   background:
-    var(--mono-walnut) center / cover no-repeat,
-    #3c271d;
+    var(--mono-oak) center / cover no-repeat,
+    #b98a5c;
   box-shadow:
-    inset 0 1px 0 rgba(255, 226, 196, 0.22),
-    inset 0 0 0 1px rgba(28, 16, 8, 0.4),
-    0 22px 40px -26px rgba(38, 24, 12, 0.7);
+    inset 0 1px 0 rgba(255, 240, 216, 0.45),
+    inset 0 0 0 1px rgba(92, 58, 28, 0.32),
+    0 22px 40px -28px rgba(72, 46, 22, 0.5);
 }
 .mono .mono-bench .mono-install {
   margin-block: 0;
 }
-/* Everything on the bench is a sheet; a note under a sheet reads on the wood. */
+/* Everything on the bench is a sheet; a note under a sheet reads in ink on the
+   mid-light oak. */
 .mono .mono-bench .mono-install-note,
 .mono .mono-bench > :is(p, .mono-caption) {
-  color: #efe2d3;
+  color: var(--mono-ink);
 }
 
 /* ---------- Questions on a lighter sheet ---------- */

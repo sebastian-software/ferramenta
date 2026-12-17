@@ -71,7 +71,7 @@
   /* Material photographs, each laid once over its whole area, never tiled:
      a repeat shows as a grid of identical patches. */
   --mono-steel-plate: url("../ferra/textures/steel-plate.webp");
-  --mono-walnut: url("../ferra/textures/walnut.webp");
+  --mono-oak: url("../ferra/textures/oak.webp");
   /* An enamel plate's edge: a dark rim, a glazed top light and a short shadow. */
   --mono-enamel-ring:
     inset 0 0 0 1px rgba(122, 58, 34, 0.55), inset 0 1px 0 rgba(255, 236, 214, 0.75),

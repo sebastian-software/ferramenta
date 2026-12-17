@@ -3,7 +3,7 @@
 /**
  * Exports the Monografie assets into the package: the Blender surface bands
  * (steel for the navigation's edge, rust for small accents), the material
- * surfaces (a pale steel plate and walnut, Nano Banana 3 photographs whose
+ * surfaces (a pale steel plate and warm oak, Nano Banana 3 photographs whose
  * light design/ferra/surface-even.py evens out; each covers its area once and
  * never repeats) and the Source Serif 4 heading faces. No rendering here; the
  * masters come from design/ferra/blender/surfaces.py, the surfaces' own records
@@ -27,13 +27,13 @@ function magick(args) {
 
 mkdirSync(join(output, "textures"), { recursive: true });
 // The band's grain is faint; lossy settings below 100 flatten it into blocks.
-// The plate and the walnut cover whole areas, so they trade detail for weight:
+// The plate and the oak cover whole areas, so they trade detail for weight:
 // the bench is never wider than 1040px, so 1800px covers it at double density.
 for (const [surface, quality, width] of [
   ["steel-fine-strip", "100"],
   ["rust-fine-strip", "86"],
   ["steel-plate", "70"],
-  ["walnut", "74", "1800"],
+  ["oak", "74", "1800"],
 ]) {
   const master = join(root, "masters/surfaces", `${surface}.png`);
   const record = JSON.parse(readFileSync(`${master}.json`, "utf8"));
