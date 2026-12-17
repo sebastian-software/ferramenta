@@ -63,6 +63,19 @@ export {
   MonoToggle,
 } from "./MonoDocsParts.js";
 export {
+  MonoAside,
+  type MonoAsideProps,
+  MonoAsides,
+  MonoFigures,
+  type MonoFiguresProps,
+  MonoInterlude,
+  type MonoInterludeProps,
+  MonoPhotoSheet,
+  type MonoPhotoSheetProps,
+  MonoQuestions,
+  type MonoQuestionsProps,
+} from "./MonoEditorial.js";
+export {
   MonoApplications,
   MonoEngineCatalog,
   type MonoEngineCatalogProps,

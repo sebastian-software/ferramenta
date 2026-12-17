@@ -50,7 +50,7 @@ function Approach() {
   return (
     <MonoChapter
       id="approach"
-      label="01 / The approach"
+      label="The approach"
       tone="sheet"
       title="A small change can recolor a whole file."
       lead="Think of a code editor. If a pattern misses the end of a comment, the next hundred lines can turn gray. Your users notice the color. The fix may be buried in a regular expression."
@@ -108,7 +108,7 @@ function DiagramExample() {
   return (
     <MonoChapter
       id="mermaid-example"
-      label="03 / A working example"
+      label="A working example"
       tone="graphite"
       title="Draw the review in three lines."
       lead={
@@ -143,7 +143,7 @@ export default function HomePage() {
         <Approach />
         <MonoChapter
           id="engines"
-          label="02 / The catalog"
+          label="The catalog"
           title="What are you building?"
           lead="Open a tool to see what it handles, how we check it and where it fits. Each one works on its own."
         >
@@ -152,7 +152,7 @@ export default function HomePage() {
         <DiagramExample />
         <MonoChapter
           id="applications"
-          label="04 / Applications"
+          label="Applications"
           title="Out in the world."
           lead="Follow a sentence through translation, give coding agents the same instructions or publish a documentation site. These applications come from the same workshop. Each has its own home."
         >
@@ -160,7 +160,7 @@ export default function HomePage() {
         </MonoChapter>
         <MonoChapter
           id="workshop"
-          label="05 / The workshop"
+          label="The workshop"
           tone="sheet"
           title="Bring us the difficult part."
           lead={

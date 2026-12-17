@@ -1,6 +1,7 @@
 @import url("./product-icons.css");
 
 .mono-header,
+.mono-footer,
 .mono .mono-magazine {
   /* Leave room for the sticky header and breathing room below the photo in short windows. */
   --mono-photo-height: max(144px, min(78svh, 100svh - 112px));
@@ -10,7 +11,7 @@
   --mono-spread-width: min(90%, 60% + 300px, 1400px, max(1000px, 150svh));
 }
 .mono .mono-magazine {
-  font-size: clamp(17px, 1.45vw, 22px);
+  font-size: clamp(17px, 1.25vw, 19px);
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -18,7 +19,7 @@
   width: var(--mono-spread-width);
   container-type: inline-size;
   margin: auto;
-  padding-block: clamp(56px, 8vw, 130px);
+  padding-block: clamp(64px, 7vw, 112px);
 }
 .mono .mono-magazine > .mono-edition:first-child {
   padding-top: max(28px, 4.05vw);
@@ -41,18 +42,25 @@
   align-items: center;
   gap: 4.5cqi;
 }
-.mono .mono-spread h1,
-.mono .mono-spread h2 {
+.mono .mono-spread h1 {
   margin: 0;
   color: inherit;
-  font: 600 clamp(56px, 9.3cqi, 130px)/1 var(--mono-serif);
-  letter-spacing: -0.06em;
+  font: 600 clamp(48px, 7cqi, 96px)/1 var(--mono-serif);
+  letter-spacing: -0.03em;
+}
+.mono .mono-spread h2,
+.mono .mono-chapter-head h2 {
+  margin: 0;
+  color: inherit;
+  font: 600 clamp(31px, 3.4cqi, 46px)/1.1 var(--mono-serif);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 .mono .mono-subtitle {
   text-wrap: balance;
-  font: italic 400 clamp(26px, 3.6cqi, 52px)/1.15 var(--mono-serif);
+  font: italic 400 clamp(22px, 2.6cqi, 34px)/1.2 var(--mono-serif);
   margin-top: 0.3em;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
 }
 .mono .mono-magazine .mono-actions {
   margin-top: 24px;
@@ -72,9 +80,8 @@
   padding: 0;
   scroll-margin-top: 70px;
   border-top: 1px solid var(--mono-hair);
-}
-.mono .mono-chapter[data-tone="sheet"] {
-  background: var(--mono-sheet);
+  /* A photograph may run to the window edge; never let it scroll the page sideways. */
+  overflow-x: clip;
 }
 .mono .mono-chapter[data-tone="graphite"] {
   background: var(--mono-ink);
@@ -83,19 +90,18 @@
 .mono .mono-chapter[data-tone="graphite"] :is(a, .mono-folio) {
   color: var(--mono-enamel-light);
 }
+.mono .mono-chapter[data-tone="graphite"] :is(.mono-bridge, .mono-install-note) {
+  color: color-mix(in srgb, var(--mono-paper) 72%, transparent);
+}
 .mono .mono-chapter[data-tone="graphite"] :focus-visible {
   outline-color: var(--mono-enamel-light);
 }
 .mono .mono-folio {
-  font: 600 14px/1.5 var(--mono-mono);
+  font: 600 12.5px/1.5 var(--mono-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--mono-enamel-dark);
-  margin-bottom: 24px;
-}
-.mono .mono-chapter .mono-spread {
-  margin-bottom: clamp(36px, 5vw, 80px);
-}
-.mono .mono-spread h2 {
-  font-size: clamp(40px, 6.6cqi, 92px);
+  margin-bottom: 14px;
 }
 :where(.mono, .mono-header, .mono-footer) .mono-product-icon {
   flex-shrink: 0;
@@ -148,7 +154,7 @@
 }
 .mono .mono-magazine details {
   font-size: 16px;
-  border-top: 1px solid currentColor;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
   padding-top: 16px;
   margin-top: 36px;
 }
@@ -167,7 +173,7 @@
     gap: 24px;
   }
   .mono .mono-spread h1 {
-    font-size: 13.6vw;
+    font-size: 12vw;
   }
   .mono .mono-hero-art .ferra-instrument {
     height: min(55vw, var(--mono-photo-height));
@@ -190,18 +196,18 @@
   .mono .mono-hero-art + .mono-spread {
     grid-template-columns: minmax(0, 1fr);
     gap: clamp(18px, 2cqi, 26px);
-    font-size: clamp(17px, 1.7cqi, 22px);
+    font-size: clamp(17px, 1.6cqi, 20px);
     line-height: 1.5;
     text-wrap: pretty;
   }
   .mono .mono-hero-art + .mono-spread h1 {
-    font-size: 8.1cqi;
+    font-size: clamp(52px, 6cqi, 80px);
   }
   .mono .mono-hero-art + .mono-spread .mono-folio {
     margin-bottom: 14px;
   }
   .mono .mono-hero-art + .mono-spread .mono-subtitle {
-    font-size: clamp(26px, 2.95cqi, 42px);
+    font-size: clamp(22px, 2.2cqi, 30px);
   }
   .mono .mono-hero-art ~ .mono-tool-picker {
     grid-column: 1/-1;
@@ -246,7 +252,7 @@
 }
 .mono .mono-catalog-entry summary strong {
   font: 600 clamp(28px, 3vw, 46px)/1 var(--mono-serif);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   color: var(--mono-ink);
 }
 .mono .mono-catalog-entry summary::after {
@@ -275,9 +281,9 @@
   margin: 12px 0 24px;
 }
 .mono .mono-spread .mono-examples {
-  background: var(--mono-paper);
+  background: var(--mono-sheet);
   padding: clamp(16px, 3vw, 52px);
-  border-left: 3px solid var(--mono-enamel);
+  box-shadow: var(--mono-sheet-ring);
 }
 .mono .mono-spread .mono-examples pre {
   font: 500 clamp(16px, 2vw, 30px)/1.7 var(--mono-mono);
@@ -377,11 +383,16 @@
   align-items: center;
   gap: 16px 32px;
   flex-wrap: wrap;
-  background: var(--mono-paper);
+  background: var(--mono-sheet);
   color: var(--mono-ink);
   padding: clamp(20px, 3vw, 48px);
-  border-left: 3px solid var(--mono-enamel);
+  box-shadow: var(--mono-sheet-ring);
   margin-top: 16px;
+}
+.mono .mono-install-note {
+  margin-top: 12px;
+  font: 400 15px/1.5 var(--mono-sans);
+  color: var(--mono-ink-3);
 }
 .mono .mono-command code {
   user-select: all;
@@ -485,11 +496,12 @@
   white-space: nowrap;
   font: 500 14px/1.4 var(--mono-mono);
 }
+/* The engine's own row: its bar in oxide, as in a speed chart; its name in ink. */
 .mono .mono-coverage [data-own="true"] .mono-score i {
-  background: var(--mono-enamel);
+  background: var(--mono-oxide);
 }
 .mono .mono-coverage [data-own="true"] th {
-  color: var(--mono-enamel-dark);
+  font-weight: 600;
 }
 .mono .mono-magazine .mono-terms dd {
   overflow-wrap: anywhere;
@@ -524,7 +536,6 @@
   color: var(--mono-ink-2);
 }
 .mono .mono-matrix [data-own="true"] {
-  color: var(--mono-enamel-dark);
   font-weight: 600;
 }
 .mono .mono-support span {
@@ -589,22 +600,23 @@
   align-items: center;
   gap: clamp(24px, 4.5cqi, 70px);
 }
-.mono .mono-photo-intro h2 {
-  color: inherit;
-  font: 600 clamp(38px, 5.3cqi, 76px)/1.04 var(--mono-serif);
-  letter-spacing: -0.05em;
-  margin: 0 0 0.45em;
-  text-wrap: balance;
-}
 @media (min-width: 761px) {
   .mono .mono-photo-intro {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    /* The photograph runs from its column to the window edge. */
+    --mono-bleed: calc((100vw - 100cqi) / 2);
+  }
+  .mono .mono-photo-intro > .mono-photograph {
+    width: calc(100% + var(--mono-bleed));
+    max-width: none;
+    margin-inline-end: calc(-1 * var(--mono-bleed));
   }
   .mono .mono-photo-intro[data-position="left"] {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   }
-  .mono .mono-photo-intro[data-position="left"] img {
+  .mono .mono-photo-intro[data-position="left"] > .mono-photograph {
     order: -1;
+    margin-inline: calc(-1 * var(--mono-bleed)) 0;
   }
 }
 
@@ -739,4 +751,238 @@
 }
 .mono .mono-image-compare a:last-child {
   text-align: right;
+}
+
+/* ---------- Chapters: a heading column, then the chapter's own material ---------- */
+.mono .mono-chapter > .mono-edition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: clamp(36px, 4.2cqi, 64px);
+}
+/* The grid's gap sets the rhythm; children keep no outer margins of their own. */
+.mono .mono-chapter > .mono-edition > *,
+.mono .mono-chapter > .mono-edition > .mono-photo-intro {
+  margin-block: 0;
+}
+.mono .mono-chapter > .mono-edition > :is(a, .mono-actions, .mono-credit, .mono-caption) {
+  justify-self: start;
+}
+/* A disclosure follows its specimen closely, divided by its own hairline. */
+.mono .mono-chapter > .mono-edition > details {
+  margin-top: calc(24px - clamp(36px, 4.2cqi, 64px));
+}
+.mono .mono-chapter-head {
+  max-width: 36em;
+}
+.mono .mono-chapter[data-align="end"] .mono-chapter-head {
+  justify-self: end;
+}
+.mono .mono-chapter-head h2 {
+  margin-bottom: 0.55em;
+}
+.mono .mono-chapter-head .mono-lead > p {
+  margin: 0 0 0.8em;
+}
+.mono .mono-chapter-head .mono-lead > p:last-child {
+  margin-bottom: 0;
+}
+.mono .mono-bridge {
+  margin: 0 0 clamp(28px, 3cqi, 44px);
+  max-width: 30em;
+  font: italic 400 clamp(19px, 1.7cqi, 23px)/1.4 var(--mono-serif);
+  color: var(--mono-ink-2);
+  text-wrap: pretty;
+}
+
+/* ---------- A photograph across the window, between two chapters ---------- */
+.mono .mono-interlude {
+  margin: 0;
+  border-top: 1px solid var(--mono-hair);
+}
+.mono .mono-interlude img {
+  display: block;
+  width: 100%;
+  height: min(72svh, 56.25vw);
+  object-fit: cover;
+}
+
+/* ---------- A specimen laid on a photograph ---------- */
+.mono .mono-photo-sheet {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+/* The photograph keeps to one side; the sheet overlaps its lower corner from the other. */
+.mono .mono-photo-sheet > .mono-photograph {
+  width: min(100%, 72cqi);
+  justify-self: start;
+}
+.mono .mono-photo-sheet[data-side="left"] > .mono-photograph {
+  justify-self: end;
+}
+.mono .mono-photo-sheet > .mono-sheet {
+  position: relative;
+  width: min(88%, 560px);
+  margin-top: clamp(-160px, -12cqi, -48px);
+  background: var(--mono-sheet);
+  color: var(--mono-ink);
+  box-shadow: var(--mono-sheet-ring);
+  justify-self: end;
+  margin-inline-end: clamp(12px, 3cqi, 40px);
+}
+.mono .mono-photo-sheet[data-side="left"] > .mono-sheet {
+  justify-self: start;
+  margin-inline: clamp(12px, 3cqi, 40px) 0;
+}
+.mono .mono-photo-sheet pre {
+  margin: 0;
+  font: 400 14px/1.65 var(--mono-mono);
+  white-space: pre-wrap;
+}
+
+/* ---------- Notes beside the main thread ---------- */
+.mono .mono-asides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 36px clamp(28px, 3.6cqi, 56px);
+}
+.mono .mono-aside {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--mono-ink-2);
+}
+.mono .mono-chapter[data-tone="graphite"] .mono-aside {
+  color: color-mix(in srgb, var(--mono-paper) 82%, transparent);
+}
+.mono .mono-aside::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-bottom: 16px;
+  background: var(--mono-oxide);
+}
+.mono .mono-chapter[data-tone="graphite"] .mono-aside::before {
+  background: var(--mono-enamel-light);
+}
+.mono .mono-aside h3 {
+  margin: 0 0 10px;
+  font: 600 12.5px/1.5 var(--mono-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: inherit;
+}
+.mono .mono-aside p {
+  margin: 0 0 10px;
+}
+.mono .mono-aside-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+/* ---------- Facts in large figures ---------- */
+.mono .mono-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 32px clamp(24px, 3cqi, 48px);
+  margin: 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--mono-hair);
+}
+.mono .mono-chapter[data-tone="graphite"] .mono-figures {
+  border-color: color-mix(in srgb, var(--mono-paper) 22%, transparent);
+}
+.mono .mono-figures > div {
+  display: flex;
+  flex-direction: column;
+}
+.mono .mono-figures dt {
+  font: 600 15px/1.4 var(--mono-sans);
+  margin-top: 8px;
+}
+.mono .mono-figures dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--mono-ink-3);
+}
+.mono .mono-chapter[data-tone="graphite"] .mono-figures dd {
+  color: color-mix(in srgb, var(--mono-paper) 72%, transparent);
+}
+.mono .mono-figures dd.mono-figure {
+  order: -1;
+  margin: 0;
+  font: 600 clamp(38px, 4cqi, 56px)/1 var(--mono-serif);
+  letter-spacing: -0.02em;
+  color: inherit;
+  font-variant-numeric: lining-nums;
+}
+
+/* ---------- Questions gathered in one list ---------- */
+.mono .mono-questions {
+  max-width: 46em;
+  border-bottom: 1px solid var(--mono-hair);
+}
+.mono .mono-magazine .mono-questions details {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--mono-hair);
+  font-size: 17px;
+}
+.mono .mono-questions summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 0;
+  font-weight: 500;
+  list-style: none;
+}
+.mono .mono-questions summary::-webkit-details-marker {
+  display: none;
+}
+.mono .mono-questions summary::after {
+  content: "+";
+  font: 400 22px/1 var(--mono-sans);
+  color: var(--mono-oxide);
+}
+.mono .mono-questions details[open] summary::after {
+  content: "−";
+}
+.mono .mono-questions details > div {
+  padding: 0 0 18px;
+  color: var(--mono-ink-2);
+  max-width: 40em;
+}
+.mono .mono-questions details > div > p {
+  margin: 0 0 0.8em;
+}
+
+@media (max-width: 760px) {
+  .mono .mono-chapter-head {
+    max-width: none;
+  }
+  .mono .mono-photo-sheet > .mono-photograph,
+  .mono .mono-photo-sheet[data-side="left"] > .mono-photograph {
+    width: 100%;
+  }
+  .mono .mono-photo-sheet > .mono-sheet,
+  .mono .mono-photo-sheet[data-side="left"] > .mono-sheet {
+    width: auto;
+    margin-inline: 12px;
+    margin-top: -32px;
+  }
+}
+@media (max-width: 640px) {
+  /* Actions stack on phones and keep the left edge of the text above them. */
+  .mono .mono-magazine .mono-actions {
+    align-items: flex-start;
+  }
+}
+.mono .mono-photo-sheet .mono-sheet > p {
+  margin: 0 0 6px;
+  font-size: 16px;
 }

@@ -2,6 +2,9 @@
 name: Ferramenta
 description: Monografie, the one page system of the family site, the engine homepages and their documentation.
 colors:
+  enamel: "#dc5726"
+  enamel-light: "#ffbb65"
+  enamel-dark: "#b73613"
   paper: "#f6f5f2"
   sheet: "#fcfbf9"
   ink: "#26231f"
@@ -35,6 +38,30 @@ typography:
     fontWeight: 600
     lineHeight: 1.14
     letterSpacing: "-0.012em"
+  magazine-title:
+    fontFamily: "Source Serif 4 Subhead, Georgia, serif"
+    fontSize: "clamp(52px, 6cqi, 80px)"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.03em"
+  chapter:
+    fontFamily: "Source Serif 4 Subhead, Georgia, serif"
+    fontSize: "clamp(31px, 3.4cqi, 46px)"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.015em"
+  bridge:
+    fontFamily: "Source Serif 4 Subhead, Georgia, serif"
+    fontSize: "clamp(19px, 1.7cqi, 23px)"
+    fontWeight: 400
+    fontStyle: italic
+    lineHeight: 1.4
+  label:
+    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
+    fontSize: "12.5px"
+    fontWeight: 600
+    letterSpacing: "0.12em"
+    textTransform: uppercase
   title:
     fontFamily: "Source Serif 4 Subhead, Georgia, serif"
     fontSize: "22px"
@@ -123,6 +150,10 @@ is a token there, not a literal in a site's stylesheet.
   tab; **code highlight** (`--mono-code-highlight`) is the lighter wash behind a highlighted
   code line, so every GitHub Light token stays above 4.5:1 on it.
 - **Hairlines** (`--mono-hair`, `--mono-hair-2`) divide; they never box.
+- **Enamel** (`--mono-enamel`, `-light`, `-dark`) is the orange of the product icons. On magazine
+  pages ([ADR-0013](docs/adr/0013-magazine-components.md)) it marks the primary action, the
+  chapter labels and the selected control, and nothing else: a comparison keeps the engine's own
+  bar in oxide, and no box carries a colored edge.
 
 ## Typography
 
@@ -155,7 +186,7 @@ is a token there, not a literal in a site's stylesheet.
 
 ## Elevation, shape and motion
 
-- Sheets carry a hairline ring and one soft shadow; nothing floats higher.
+- Sheets carry a hairline ring and one soft shadow (`--mono-sheet-ring`); nothing floats higher.
 - Corners are 2px at most; the instruments bring their own rounded machining.
 - Engraved hairlines (`MonoEngraving`) divide sections, one of five lines in oxide.
 - Motion is small and optional: a comparison chart grows its bars once when it comes into
@@ -223,7 +254,15 @@ in the shell. In MDX, `export default MonoMagazine` wraps the whole story
 inside the site's existing `MonoPage`.
 
 Use one `MonoMagazineHero` followed by `MonoChapter` sections. Give each
-chapter a stable anchor, a short label and one idea. Use `MonoExampleSwitch`
+chapter a stable anchor, a short label without a number and one idea.
+The chapter heading is quieter than the product name: the label, the
+heading and the introduction share one column, on the left or, with
+`align="end"`, on the right; the chapter's material then takes the full
+width. A chapter with a `photo` runs it to the window edge on its side.
+Chapters stand on paper; graphite pauses for a demonstration, at most two or
+three times a page. Open a chapter with a `bridge`, one italic sentence that
+carries the reader over from the chapter before. The magazine's spacing comes
+from the chapter's grid: its children keep no outer margins. Use `MonoExampleSwitch`
 for related examples. A `MonoToolPicker` leaves selection state with its
 parent so it can update a preview or a catalog. Include a text label with
 each decorative `MonoProductIcon`. Rebuild both SVG sizes with
@@ -255,4 +294,17 @@ and exercise it in the gallery before adding site-specific CSS.
   renders one task at a time as both bars and a table. Supply the actual
   measurement conditions and link to reproducible results on product sites.
 - `MonoInstall` takes one or more commands. Use stable runtime identifiers.
-  A single command needs no switch.
+  A single command needs no switch. A command's `note` stands below it as a
+  caption; `install.after` holds what belongs between the command and the
+  guide links, such as the smallest working call per runtime.
+- `MonoAsides` sets two to four `MonoAside` notes in a row: a label, two or
+  three sentences and a link. Prefer them to a list of terms or a stack of
+  disclosures.
+- `MonoFigures` sets a few facts in large figures. Product sites only, and
+  only figures the site can back up; the family page names no figures.
+- `MonoQuestions` gathers background questions near the end of a page,
+  before installation. A disclosure that explains its own specimen stays
+  beside it.
+- `MonoInterlude` runs a photograph across the window between two chapters.
+  `MonoPhotoSheet` lays a specimen over a photograph's lower corner, square
+  to the page, never tilted.

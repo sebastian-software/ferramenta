@@ -56,7 +56,10 @@ export type MonoProductPageProps = {
     } & Omit<MonoMagazineHeroProps, "actions" | "children" | "picker">;
     guide: string;
     links?: ReactNode;
-    install: Pick<MonoChapterProps, "label" | "lead" | "title" | "tone"> & Pick<MonoInstallProps, "commands">;
+    install: {
+        /** Shown after the command and before the guide links, such as the smallest working call. */
+        after?: ReactNode;
+    } & Pick<MonoChapterProps, "align" | "bridge" | "label" | "lead" | "title" | "tone"> & Pick<MonoInstallProps, "commands">;
     children: ReactNode;
 };
 /** A shared opening and installation chapter around each engine's own story. */

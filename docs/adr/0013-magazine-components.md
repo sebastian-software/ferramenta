@@ -36,3 +36,28 @@ of the viewport. The opening photograph can shrink further in short windows.
 ## Opening spread · 2026-12-16
 
 A full-width photograph pushed the product name and first action below the fold on a 1,440 × 800 display. At 961 px and up, give the complete photograph and the introduction equal columns. Keep the tool picker below both. The header and page share a 1,400 px maximum and narrow together in short windows. Keep the original reading order at smaller widths.
+
+## Amendment 2026-12-17
+
+The first engine pages on the magazine showed its limits: twelve chapters in
+one pattern, chapter headings nearly as large as the product name, and the
+enamel spreading to tables, links and box edges. The Palamedes site showed
+that a magazine reads as one through calm headings, alternating spreads and
+small editorial parts, not through size.
+
+- Chapter headings use the `chapter` size in DESIGN.md, with nearly normal
+  letter spacing; the product name stays the largest line on the page.
+- A chapter's label, heading and introduction share one column on either
+  side of the spread (`align`); a chapter photograph runs to the window edge.
+- Labels carry no numbers. A `bridge` sentence connects a chapter to the one
+  before it.
+- Chapters stand on paper or graphite. `tone="sheet"` renders as paper,
+  because the sheet lifts specimens.
+- Enamel stays on the primary action, chapter labels and selected control. No
+  box carries a colored side stripe; the command and examples are sheets.
+- New parts: `MonoAsides`, `MonoFigures`, `MonoQuestions`, `MonoInterlude` and
+  `MonoPhotoSheet`.
+
+The animated thread, tilted notes, the floating header and colored fields of
+the Palamedes site stay with Palamedes: the steel band, paper and graphite
+remain Monografie's.

@@ -7,17 +7,20 @@ import {
   IDENTITIES,
   MonoApplications,
   MonoBenchmark,
+  MonoChapter,
   MonoCompare,
   MonoCoverage,
   MonoDemo,
   MonoExampleSwitch,
   MonoFamilyShowcase,
   MonoFeatureMatrix,
+  MonoFigures,
   MonoFileTree,
   MonoInstall,
   MonoMagazineHero,
   MonoProductIcon,
   MonoProductPage,
+  MonoQuestions,
   MonoSourceLines,
 } from "../dist/monografie.js";
 import { assertInOrder, render } from "./helpers.mjs";
@@ -219,4 +222,45 @@ test("numbered source escapes HTML and marks one-based diagnostic lines", () => 
   });
   assert.equal(html.split("data-marked").length, 2);
   assertInOrder(html, ["first", "data-marked", "&lt;img&gt;"], "reported line");
+});
+
+test("a chapter opens with its bridge, label, heading and lead in one column", () => {
+  const html = render(MonoChapter, {
+    id: "speed",
+    label: "Performance",
+    bridge: "Correct first.",
+    title: "Where does the time go?",
+    lead: "Compare the cost.",
+    align: "end",
+    tone: "sheet",
+    children: "Chart",
+  });
+  assertInOrder(
+    html,
+    [
+      'data-tone="paper"',
+      'data-align="end"',
+      'class="mono-chapter-head"',
+      'class="mono-bridge">Correct first.',
+      'class="mono-folio">Performance',
+      "<h2>Where does the time go?</h2>",
+      'class="mono-lead">Compare the cost.',
+      "Chart",
+    ],
+    "chapter head",
+  );
+});
+
+test("figures name each fact before its value and questions stay closed", () => {
+  const figures = render(MonoFigures, {
+    label: "Facts",
+    items: [{ value: "38", label: "Dimensions", description: "Invented." }],
+  });
+  assertInOrder(
+    figures,
+    ['aria-label="Facts"', "<dt>Dimensions</dt>", ">38</dd>", "Invented."],
+    "figures",
+  );
+  const questions = render(MonoQuestions, { items: [{ question: "Real?", answer: "No." }] });
+  assert.match(questions, /<details><summary>Real\?<\/summary>/u);
 });

@@ -1,11 +1,16 @@
 import {
+  MonoAside,
+  MonoAsides,
   MonoChapter,
   MonoDemo,
   MonoDisclosure,
+  MonoFigures,
+  MonoInterlude,
+  MonoPhotoSheet,
   MonoProductPage,
-  MonoSpread,
+  MonoQuestions,
 } from "ferramenta-family/monografie";
-import { opening } from "ferramenta-family/photography/ferroni";
+import { capture, opening, velocity } from "ferramenta-family/photography/ferroni";
 
 import { SAMPLE } from "./sample";
 import { SpeedChart } from "./SpeedChart";
@@ -25,20 +30,25 @@ export function ProductExample() {
       }}
       guide="/kit/docs/"
       install={{
-        label: "04 / Installation",
+        label: "Installation",
+        bridge: "Everything so far ran in a recipe. Now it runs in your project.",
         title: "Choose your runtime.",
         lead: "These sample commands illustrate the installation flow. Ferrometro is fictional and the packages do not exist.",
         commands: [
-          { label: "Rust", value: "rust", command: SAMPLE.install },
+          {
+            label: "Rust",
+            value: "rust",
+            command: SAMPLE.install,
+            note: "A fictional requirement: Rust 1.90 or newer.",
+          },
           { label: "Node.js", value: "node", command: "npm install ferrometro" },
         ],
       }}
     >
       <MonoChapter
         id="examples"
-        label="01 / Examples"
+        label="Examples"
         title="How much flour?"
-        tone="sheet"
         lead="Keep the quantity fixed and switch the destination unit. The answer depends on what you measure."
       >
         <MonoDemo
@@ -63,34 +73,92 @@ export function ProductExample() {
             },
           ]}
         />
+        <MonoAsides>
+          <MonoAside label="Mass and volume" links={<a href="/kit/docs/">Units and dimensions</a>}>
+            <p>
+              A pound and a cup measure different things. The converter asks for a density instead
+              of guessing one.
+            </p>
+          </MonoAside>
+          <MonoAside label="Exact factors">
+            <p>One pound is exactly 453.59237 grams by definition, so the factor never drifts.</p>
+          </MonoAside>
+          <MonoAside label="Your own units">
+            <p>Register a pinch or a handful once and every conversion can use it.</p>
+          </MonoAside>
+        </MonoAsides>
       </MonoChapter>
+      <MonoInterlude
+        {...velocity}
+        alt="Ferroni’s reader feeds a paper roll past its lens at speed."
+      />
       <MonoChapter
         id="speed"
-        label="02 / Performance"
+        label="Performance"
+        bridge="A correct answer is only useful if it arrives in time."
         title="Where does the time go?"
+        align="end"
+        tone="graphite"
         lead="Compare the cost of reading a quantity with the cost of converting it. All figures in this example are invented."
       >
         <SpeedChart />
+        <MonoFigures
+          label="Sample figures"
+          items={[
+            { value: "1,240", label: "Units", description: "An invented count for the kit." },
+            { value: "38", label: "Dimensions", description: "Also invented." },
+            { value: "MIT", label: "License", description: "Use it anywhere." },
+          ]}
+        />
       </MonoChapter>
       <MonoChapter
         id="precision"
-        label="03 / Precision"
+        label="Precision"
+        bridge="Speed matters less than the last digit on the label."
         title="Round at the end."
-        tone="graphite"
         lead="Keep the full value while you scale the recipe. Round only when you show the result."
       >
-        <MonoSpread layout="balanced">
-          <div>
-            Ten pounds of flour weigh 4,535.9237 grams. Rounding each pound first gives you 4,540
-            grams.
-          </div>
-          <MonoDisclosure summary="What should the scale display?">
-            <p>
-              Round the total to 4,536 grams. That’s four grams less than the sum of ten rounded
-              portions.
-            </p>
-          </MonoDisclosure>
-        </MonoSpread>
+        <MonoPhotoSheet
+          photo={{ ...capture, alt: "Ferroni’s reader marks a match on a paper roll." }}
+          side="left"
+          label="Ten portions"
+          meta="scale(10)"
+        >
+          <p>
+            10 × 453.59237 g = <strong>4,535.9237 g</strong>
+          </p>
+          <p>Rounded once: 4,536 g</p>
+          <p>Rounded at every step: 4,540 g</p>
+        </MonoPhotoSheet>
+        <MonoDisclosure summary="What should the scale display?">
+          <p>
+            Round the total to 4,536 grams. That’s four grams less than the sum of ten rounded
+            portions.
+          </p>
+        </MonoDisclosure>
+      </MonoChapter>
+      <MonoChapter
+        id="questions"
+        label="Questions"
+        title="What people ask first."
+        lead="Background that does not belong to a single chapter."
+      >
+        <MonoQuestions
+          items={[
+            {
+              question: "Does Ferrometro need a network connection?",
+              answer: <p>No. Every factor ships with the package.</p>,
+            },
+            {
+              question: "Can I add a unit of my own?",
+              answer: <p>Yes. Register it once with its dimension and factor.</p>,
+            },
+            {
+              question: "Is Ferrometro real?",
+              answer: <p>No. It is the kit’s invented tool, and its figures are invented too.</p>,
+            },
+          ]}
+        />
       </MonoChapter>
     </MonoProductPage>
   );
