@@ -2,12 +2,12 @@
   "generatedWith": "Nano Banana 3 (gemini-nano-banana-3) photograph, light evened by design/ferra/surface-even.py",
   "construction": "design/ferra/surface-even.py",
   "constructionSha256": "3f98bc03abb6c0f587251d8bae0a8c4ebac8c4a0a9a3c3c21345f75ec1d489a4",
-  "arguments": "2400",
-  "role": "Oiled walnut board for the install bench under the commands: one large photograph laid over the whole bench (cover, no repeat) as warm contrast to steel and paper.",
+  "arguments": "2400 60,39,29 0.95",
+  "role": "Dark, plain quarter-sawn walnut for the install bench under the commands: one large photograph laid over the whole bench (cover, no repeat) as warm contrast to steel and paper.",
   "source": "design/ferra/masters/surfaces/walnut-source.png",
-  "sourceSha256": "dfe05bba226325b13bd3bb37ea645ecd6ec43e6287f982e128c7cd6fefcd42d0",
+  "sourceSha256": "b281957a89952e78622f39073425584e2bfddd680e2af617129d446841948998",
   "geometry": "2400x1350",
-  "sha256": "aaed8649402dfccd95d0d011e34c724d58cdca3c595c2476bb0ab2d02fad122f",
+  "sha256": "c753f4d7fda22b9d5c5607b02207871a360f8884e7534d19a0cc0df5507ea461",
   "createdAt": "2026-12-17",
-  "prompt": "Top-down photograph of a flat oiled American black walnut workbench board that fills the entire wide frame edge to edge. Long straight grain running horizontally across the frame, rich chocolate-brown heartwood with subtle lighter and darker streaks, closed pores, a satin hand-rubbed oil finish with a faint sheen. A few honest traces of use: fine shallow scratches along the grain. Even soft overhead studio light with no hotspot and no falloff toward the edges, uniform exposure across the frame. No knots, no joints, no board edges, no objects. Tactile material photography, sharp throughout."
+  "prompt": "Top-down photograph of a flat oiled dark American black walnut board that fills the entire wide frame edge to edge. Quarter-sawn, so the grain is plain: fine, straight, closely spaced parallel lines running horizontally across the whole width, with no cathedral arches, no flame figure, no swirls, no knots and no sapwood. Deep dark chocolate-brown heartwood, almost espresso, with only very subtle variation in tone. A matte hand-rubbed oil finish with barely any sheen. Clean surface, no scratches, no stains. Even diffuse overhead studio light with no hotspot and no falloff toward the edges, identical exposure in every corner. No joints, no board edges, no objects. Quiet, calm tactile material photography, sharp throughout."
 }

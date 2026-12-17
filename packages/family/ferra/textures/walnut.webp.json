@@ -1,10 +1,10 @@
 {
   "generatedWith": "ImageMagick export of Nano Banana 3 (gemini-nano-banana-3) photograph, light evened by design/ferra/surface-even.py master",
   "construction": "design/ferra/surface-even.py",
-  "role": "Oiled walnut board for the install bench under the commands: one large photograph laid over the whole bench (cover, no repeat) as warm contrast to steel and paper.",
+  "role": "Dark, plain quarter-sawn walnut for the install bench under the commands: one large photograph laid over the whole bench (cover, no repeat) as warm contrast to steel and paper.",
   "source": "design/ferra/masters/surfaces/walnut.png",
-  "sourceSha256": "aaed8649402dfccd95d0d011e34c724d58cdca3c595c2476bb0ab2d02fad122f",
-  "prompt": "Top-down photograph of a flat oiled American black walnut workbench board that fills the entire wide frame edge to edge. Long straight grain running horizontally across the frame, rich chocolate-brown heartwood with subtle lighter and darker streaks, closed pores, a satin hand-rubbed oil finish with a faint sheen. A few honest traces of use: fine shallow scratches along the grain. Even soft overhead studio light with no hotspot and no falloff toward the edges, uniform exposure across the frame. No knots, no joints, no board edges, no objects. Tactile material photography, sharp throughout.",
+  "sourceSha256": "c753f4d7fda22b9d5c5607b02207871a360f8884e7534d19a0cc0df5507ea461",
+  "prompt": "Top-down photograph of a flat oiled dark American black walnut board that fills the entire wide frame edge to edge. Quarter-sawn, so the grain is plain: fine, straight, closely spaced parallel lines running horizontally across the whole width, with no cathedral arches, no flame figure, no swirls, no knots and no sapwood. Deep dark chocolate-brown heartwood, almost espresso, with only very subtle variation in tone. A matte hand-rubbed oil finish with barely any sheen. Clean surface, no scratches, no stains. Even diffuse overhead studio light with no hotspot and no falloff toward the edges, identical exposure in every corner. No joints, no board edges, no objects. Quiet, calm tactile material photography, sharp throughout.",
   "geometry": "1800x1013",
-  "sha256": "882aa1d7e8296928824ebef943673aa76fe427c53712e25438a3f1ed473fc24a"
+  "sha256": "fa27561306cc221b9ca4b37143823917c60f5b35396f21be37a6d7243b2139e3"
 }
