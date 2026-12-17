@@ -68,6 +68,11 @@
   --mono-full: 1240px;
   --mono-steel-band: url("../ferra/textures/steel-fine-strip.webp");
   --mono-rust-band: url("../ferra/textures/rust-fine-strip.webp");
+  /* An enamel plate's edge: a dark rim, a glazed top light and a short shadow. */
+  --mono-enamel-ring:
+    inset 0 0 0 1px rgba(122, 58, 34, 0.55), inset 0 1px 0 rgba(255, 236, 214, 0.75),
+    inset 0 -2px 0 rgba(122, 58, 34, 0.18), 0 1px 1px rgba(38, 35, 31, 0.12),
+    0 6px 14px -8px rgba(122, 58, 34, 0.55);
 }
 
 .mono {
@@ -108,23 +113,30 @@
   z-index: 20;
 }
 
-/* ---------- Header: the instrument's own steel ---------- */
+/* ---------- Header: paper with a brushed steel edge ---------- */
 .mono-header {
   position: sticky;
   top: 0;
   z-index: 10;
   height: 60px;
-  /* One band across the whole width, never tiled: its light falls off to the
-     right, so a repeat shows a seam on a wide window. */
+  /* Paper, nearly opaque: the page shows through only as a hint while it scrolls. */
+  background: color-mix(in srgb, var(--mono-paper) 94%, transparent);
+  -webkit-backdrop-filter: saturate(1.2) blur(12px);
+  backdrop-filter: saturate(1.2) blur(12px);
+  color: var(--mono-ink);
+}
+/* The steel lies in one thin brushed edge along the bottom, never tiled: its
+   light falls off to the right, so a repeat would show a seam. */
+.mono-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -3px;
+  height: 3px;
   background:
     var(--mono-steel-band) center / max(100%, 1440px) 60px no-repeat,
-    #cdcac4;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -1px 0 rgba(38, 35, 31, 0.28),
-    0 1px 0 rgba(255, 255, 255, 0.7),
-    0 6px 14px -12px rgba(38, 35, 31, 0.5);
-  color: var(--mono-ink);
+    #bdb9b2;
+  box-shadow: 0 1px 0 rgba(38, 35, 31, 0.16);
+  pointer-events: none;
 }
 /* The band spans the window. Ardo aligns the row to its visible sidebar. */
 .mono-header-in {
@@ -133,8 +145,8 @@
   height: 100%;
   display: flex;
   align-items: center;
-  gap: 36px;
-  font: 500 14.5px/1 var(--mono-sans);
+  gap: 40px;
+  font: 500 15.5px/1 var(--mono-sans);
 }
 .mono-header .mono-brand {
   display: flex;
@@ -142,7 +154,7 @@
   gap: 10px;
   color: var(--mono-ink);
   text-decoration: none;
-  font: 600 18px/1 var(--mono-serif);
+  font: 600 19px/1 var(--mono-serif);
   letter-spacing: 0.005em;
   white-space: nowrap;
 }
@@ -167,50 +179,83 @@
 }
 .mono-header nav:where(.mono-menu > *) ul {
   display: flex;
-  gap: 26px;
+  gap: 28px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 .mono-header nav:where(.mono-menu > *) a {
-  color: #2f2c27;
+  display: block;
+  padding: 8px 0;
+  color: var(--mono-ink-2);
   text-decoration: none;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
   white-space: nowrap;
+  /* The active page and the pointer draw a short oxide rule under the word. */
+  background: linear-gradient(var(--mono-oxide), var(--mono-oxide)) left bottom / 0 2px no-repeat;
+  transition:
+    color 0.15s ease,
+    background-size 0.2s ease;
 }
 .mono-header nav:where(.mono-menu > *) a:hover,
 .mono-header nav:where(.mono-menu > *) a[aria-current="page"] {
-  color: var(--mono-oxide);
+  color: var(--mono-ink);
+  background-size: 100% 2px;
 }
 .mono-header-end {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 20px;
 }
 .mono-release {
   font: 500 13px/1 var(--mono-mono);
-  color: #3d3a34;
-  padding: 6px 9px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.35);
-  box-shadow:
-    inset 0 1px 1px rgba(38, 35, 31, 0.22),
-    0 1px 0 rgba(255, 255, 255, 0.75);
+  color: var(--mono-ink-3);
   white-space: nowrap;
 }
+/* The family stays reachable, a step quieter than the product's own name. */
 .mono-header .mono-family {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: #2f2c27;
+  gap: 7px;
+  font-size: 13.5px;
+  color: var(--mono-ink-3);
   text-decoration: none;
   white-space: nowrap;
+}
+.mono-header .mono-family:hover {
+  color: var(--mono-ink);
+}
+.mono-header .mono-family .mono-product-icon {
+  width: 18px !important;
+  height: 18px !important;
 }
 .mono-header-actions {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+/* The first step: the page's enamel button, sized for the header row. */
+.mono-header .mono-header-start {
+  margin-left: 8px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 15px;
+  border-radius: 4px;
+  font: 600 14.5px/1 var(--mono-sans);
+  color: var(--mono-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(180deg, var(--mono-enamel-light) -60%, var(--mono-enamel-fill) 55%);
+  box-shadow: var(--mono-enamel-ring);
+}
+.mono-header .mono-header-start:hover {
+  background: linear-gradient(180deg, var(--mono-enamel-light) -20%, var(--mono-enamel-fill) 70%);
+}
+@media (max-width: 560px) {
+  .mono-header .mono-header-start {
+    display: none;
+  }
 }
 /* The source repository: GitHub's mark beside search, apart from the page links. */
 .mono-header .mono-repository {
@@ -219,11 +264,12 @@
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  color: #2f2c27;
-  border-radius: 2px;
+  color: var(--mono-ink-2);
+  border-radius: 4px;
 }
 .mono-header .mono-repository:hover {
-  color: var(--mono-oxide);
+  color: var(--mono-ink);
+  background: color-mix(in srgb, var(--mono-steel) 40%, transparent);
 }
 .mono-header .mono-repository .icon {
   width: 20px;
@@ -234,15 +280,16 @@
   align-items: center;
   gap: 9px;
   border: 0;
-  font: 500 14.5px/1 var(--mono-sans);
-  color: #2f2c27;
-  padding: 9px 12px;
-  border-radius: 2px;
+  font: 500 15px/1 var(--mono-sans);
+  color: var(--mono-ink);
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 4px;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.35);
-  box-shadow:
-    inset 0 1px 1px rgba(38, 35, 31, 0.22),
-    0 1px 0 rgba(255, 255, 255, 0.75);
+  background: none;
+}
+.mono-menu-button:hover {
+  background: color-mix(in srgb, var(--mono-steel) 40%, transparent);
 }
 .mono-menu-button i {
   display: block;
@@ -497,24 +544,28 @@
   flex-wrap: wrap;
 }
 .mono .mono-action {
+  position: relative;
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 5px;
-  padding: 11px 18px 12px;
-  border-radius: 2px;
+  padding: 12px 20px 13px;
+  border-radius: 4px;
   text-decoration: none;
   font: 600 15.5px/1.1 var(--mono-sans);
   color: var(--mono-ink);
-  background: linear-gradient(180deg, #ffffff, #f0eee9);
+  /* A paper plate in a brushed steel rim. */
+  background: linear-gradient(180deg, #ffffff, #f1efea);
   box-shadow:
-    inset 0 0 0 1px rgba(38, 35, 31, 0.22),
+    inset 0 0 0 1px rgba(38, 35, 31, 0.24),
     inset 0 1px 0 #fff,
-    0 1px 2px rgba(38, 35, 31, 0.1),
+    inset 0 -2px 0 rgba(38, 35, 31, 0.06),
+    0 1px 1px rgba(38, 35, 31, 0.1),
     0 6px 14px -10px rgba(38, 35, 31, 0.45);
   transition:
     transform 0.12s ease,
-    box-shadow 0.12s ease;
+    box-shadow 0.12s ease,
+    background 0.12s ease;
 }
 .mono-action small {
   font: 400 12.5px/1 var(--mono-mono);
@@ -522,7 +573,6 @@
 }
 /* Rust accents: the instruments' own weathered oxide patina laid over the oxide
    color, so it reads as a fine granular surface, never as a pattern. */
-.mono .mono-action[data-primary],
 .mono-bar.mono-own {
   background-image: var(--mono-rust-band), linear-gradient(180deg, #8e4a2c, #6f341d);
   background-size:
@@ -533,26 +583,37 @@
     0 0;
   background-blend-mode: multiply, normal;
 }
+/* The primary action is the instruments' vermilion enamel: a glazed plate with
+   a dark rim and ink lettering. */
 .mono .mono-action[data-primary] {
-  color: #fbf3ee;
-  box-shadow:
-    inset 0 0 0 1px rgba(60, 24, 10, 0.5),
-    inset 0 1px 0 rgba(255, 220, 200, 0.28),
-    0 1px 2px rgba(38, 35, 31, 0.18),
-    0 8px 16px -10px rgba(90, 35, 15, 0.7);
+  color: var(--mono-ink);
+  background: linear-gradient(180deg, var(--mono-enamel-light) -60%, var(--mono-enamel-fill) 55%);
+  box-shadow: var(--mono-enamel-ring);
 }
 .mono-action[data-primary] small {
-  color: #f1ddd2;
+  color: color-mix(in srgb, var(--mono-ink) 78%, transparent);
 }
 .mono .mono-action:hover {
   transform: translateY(-1px);
   color: var(--mono-ink);
 }
 .mono .mono-action[data-primary]:hover {
-  color: #fff;
+  background: linear-gradient(180deg, var(--mono-enamel-light) -20%, var(--mono-enamel-fill) 70%);
 }
 .mono .mono-action:active {
-  transform: translateY(0);
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 0 0 1px rgba(38, 35, 31, 0.3),
+    inset 0 2px 3px rgba(38, 35, 31, 0.18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mono .mono-action {
+    transition: none;
+  }
+  .mono .mono-action:hover,
+  .mono .mono-action:active {
+    transform: none;
+  }
 }
 .mono-facts {
   list-style: none;
@@ -1168,7 +1229,7 @@ details.mono-table-view summary {
     padding: 13px 0;
     border-bottom: 1px solid var(--mono-hair-2);
     font-size: 16px;
-    text-shadow: none;
+    background: none;
   }
   .mono-menu .mono-header-end {
     margin: 14px 0 0;

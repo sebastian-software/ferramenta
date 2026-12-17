@@ -84,6 +84,12 @@ export {
 export { MonoFeatureMatrix, type MonoFeatureMatrixProps } from "./MonoFeatureMatrix.js";
 export { type MonoFileEntry, MonoFileTree, type MonoFileTreeProps } from "./MonoFileTree.js";
 export {
+  type MonoBannerSource,
+  type MonoHeroFigure,
+  MonoMagazineHero,
+  type MonoMagazineHeroProps,
+} from "./MonoHero.js";
+export {
   MonoActions,
   MonoChapter,
   type MonoChapterProps,
@@ -93,8 +99,6 @@ export {
   MonoImageCompare,
   type MonoImageCompareProps,
   MonoMagazine,
-  MonoMagazineHero,
-  type MonoMagazineHeroProps,
   MonoPhotograph,
   type MonoPhotographProps,
   type MonoPhotoSource,

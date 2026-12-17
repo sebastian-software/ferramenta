@@ -2,7 +2,8 @@ import { jsxs as _jsxs, jsx as _jsx, Fragment as _Fragment } from "react/jsx-run
 import { useState } from "react";
 import { displayName, familyTiers, toolHref, WORKSHOP } from "./family.js";
 import { hasIdentity } from "./identity.js";
-import { MonoMagazineHero, MonoToolPicker } from "./MonoMagazine.js";
+import { MonoMagazineHero } from "./MonoHero.js";
+import { MonoToolPicker } from "./MonoMagazine.js";
 import { MonoAction } from "./MonoParts.js";
 export const catalog = [...familyTiers().engines].sort((a, b) => (a.editorial?.order ?? 99) - (b.editorial?.order ?? 99));
 export function identity(tool) {

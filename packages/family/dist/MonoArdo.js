@@ -46,13 +46,17 @@ function Article({ children }) {
     return (_jsx(ArdoDocContent, { tocSource: "dom", header: _jsx("header", { className: "mono-prose", children: _jsx("h1", { children: page?.title.replaceAll("`", "") ?? "Documentation" }) }), children: _jsx("div", { className: "mono-prose", children: children }) }));
 }
 const classes = (base, extra) => extra === undefined ? base : `${base} ${extra}`.trim();
+/** Search on every page; documentation adds its menu, the homepage its first step. */
+function SiteHeader({ home, homeHref, name, links, sections = [], groups = [], start, ...header }) {
+    return (_jsx(MonoHeader, { ...header, home: homeHref, links: links, start: home ? start : undefined, actions: home ? (_jsx(ArdoHeaderSearch, { variant: "icon" })) : (_jsx(DocsActions, { name: name, links: links, sections: sections, groups: groups })) }));
+}
 /**
  * An engine site's whole shell on Monografie: homepage and documentation.
  * Search stays in the header on every page; documentation adds its menu.
  */
-export function MonoArdoSite({ product, name, release, links, repository, footer, sections = [], groups = [], components, home: homeHref = "/", homeClassName, docsClassName, }) {
+export function MonoArdoSite({ product, name, release, links, repository, footer, sections = [], groups = [], components, home: homeHref = "/", start, homeClassName, docsClassName, }) {
     const path = useArdoPath();
     const home = path === "/" || path === "" || sections.length === 0;
     const navigation = { sections, groups };
-    return (_jsxs(MonoPage, { className: home ? homeClassName : classes("mono-docs", docsClassName), children: [_jsx(MarkDefs, {}), _jsx(ArdoRoot, { className: "mono-ardo-shell", scrollMode: "document", header: _jsx(MonoHeader, { product: product, home: homeHref, release: release, links: links, repository: repository, actions: home ? (_jsx(ArdoHeaderSearch, { variant: "icon" })) : (_jsx(DocsActions, { name: name, links: links, ...navigation })) }), sidebar: home ? false : _jsx(DocsSidebar, { ...navigation }), footer: false, components: { table: MonoReadingTable, wrapper: Article, ...components } }), _jsx(MonoFooter, { product: product, home: homeHref, children: footer })] }));
+    return (_jsxs(MonoPage, { className: home ? homeClassName : classes("mono-docs", docsClassName), children: [_jsx(MarkDefs, {}), _jsx(ArdoRoot, { className: "mono-ardo-shell", scrollMode: "document", header: _jsx(SiteHeader, { product, name, release, links, repository, start, home, homeHref, ...navigation }), sidebar: home ? false : _jsx(DocsSidebar, { ...navigation }), footer: false, components: { table: MonoReadingTable, wrapper: Article, ...components } }), _jsx(MonoFooter, { product: product, home: homeHref, children: footer })] }));
 }

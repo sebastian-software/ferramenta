@@ -9,7 +9,8 @@ export { MonoAside, MonoAsides, MonoFigures, MonoInterlude, MonoPhotoSheet, Mono
 export { MonoApplications, MonoEngineCatalog, MonoWorkshop, } from "./MonoFamily.js";
 export { MonoFeatureMatrix } from "./MonoFeatureMatrix.js";
 export { MonoFileTree } from "./MonoFileTree.js";
-export { MonoActions, MonoChapter, MonoDisclosure, MonoExampleSwitch, MonoImageCompare, MonoMagazine, MonoMagazineHero, MonoPhotograph, MonoProductIcon, MonoSpread, MonoToolPicker, } from "./MonoMagazine.js";
+export { MonoMagazineHero, } from "./MonoHero.js";
+export { MonoActions, MonoChapter, MonoDisclosure, MonoExampleSwitch, MonoImageCompare, MonoMagazine, MonoPhotograph, MonoProductIcon, MonoSpread, MonoToolPicker, } from "./MonoMagazine.js";
 export { MonoAction, MonoClosing, MonoColophon, MonoEngraving, MonoInfoIcon, MonoLeadIn, MonoOpening, MonoPassage, MonoSection, } from "./MonoParts.js";
 export { MonoBenchmark, MonoCompare, MonoDemo, MonoInstall, MonoProductPage, } from "./MonoProduct.js";
 export { MonoBenchmarkTable, MonoComparisonTable, MonoGuideNavigation, MonoReadingLayout, MonoReadingTable, MonoSectionRail, MonoTable, MonoTableViewport, } from "./MonoReading.js";

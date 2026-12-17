@@ -25,18 +25,6 @@ export type MonoPhotographProps = {
     placement?: "opening" | "side" | "wide";
 } & MonoPhotoSource;
 export declare function MonoPhotograph({ src, small, alt, placement }: MonoPhotographProps): import("react").JSX.Element;
-export type MonoMagazineHeroProps = {
-    photo?: MonoPhotoSource;
-    product: Identity;
-    instrumentLabel: string;
-    title: string;
-    subtitle: ReactNode;
-    children: ReactNode;
-    kicker?: ReactNode;
-    picker?: ReactNode;
-    actions?: ReactNode;
-};
-export declare function MonoMagazineHero({ product, instrumentLabel, photo, title, subtitle, children, actions, kicker, picker, }: MonoMagazineHeroProps): import("react").JSX.Element;
 export type MonoChapterProps = {
     /** The chapter's photograph beside its heading; it runs to the window edge on its side. */
     photo?: {
@@ -52,8 +40,12 @@ export type MonoChapterProps = {
     bridge?: ReactNode;
     /** Which side of the spread the heading takes when there is no photograph. */
     align?: "end" | "start";
-    /** `sheet` is kept for existing pages and renders on paper: sheets lift specimens, not chapters. */
-    tone?: "graphite" | "paper" | "sheet";
+    /**
+     * The chapter's ground. `steel` lays it on a pale brushed plate to change the
+     * pace without inverting the page. `graphite` is kept for existing pages and
+     * renders as `steel`; `sheet` renders on paper: sheets lift specimens, not chapters.
+     */
+    tone?: "graphite" | "paper" | "sheet" | "steel";
     children: ReactNode;
 };
 export declare function MonoChapter({ id, label, title, lead, bridge, photo, align, tone, children, }: MonoChapterProps): import("react").JSX.Element;

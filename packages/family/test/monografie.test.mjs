@@ -75,6 +75,14 @@ test("the header folds its links into a menu and names the release", () => {
   assert.ok(html.includes('<li><a href="/guide/">Guide</a></li>'));
   assert.ok(html.includes("v1.2.3"));
   assert.ok(html.includes('href="https://ferramenta.dev"'));
+  assert.doesNotMatch(html, /mono-header-start/u);
+  const started = render(mono.MonoHeader, {
+    product: "ferroni",
+    home: "/",
+    links: [],
+    start: { href: "#install" },
+  });
+  assert.ok(started.includes('<a class="mono-header-start" href="#install">Get started</a>'));
 });
 
 test("the opening names the instrument and marks only the primary action in rust", () => {

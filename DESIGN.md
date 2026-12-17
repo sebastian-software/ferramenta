@@ -115,19 +115,20 @@ the `--mono-` tokens; the prose says where each goes.
 
 **Creative North Star: "The monograph"**
 
-A page reads like a well-made monograph about one instrument. The member's instrument stands
-centered on open paper as the opening plate; one reading column follows, narrow enough for
-comfortable lines, with notes in the margins beside the passage they explain. Specimens of
-real output widen the column; the navigation runs along the top in the instrument's own
-brushed steel. The serif speaks for the brand; the visitor's system face carries the reading.
+A page reads like a well-made monograph about one instrument. On product homepages the
+instrument's photograph opens as a banner across the window, the promise set in ink on its
+light left side; one reading column follows, narrow enough for comfortable lines, with notes
+in the margins beside the passage they explain. Specimens of real output widen the column;
+the navigation runs along the top on paper, edged in the instrument's own brushed steel. The serif speaks for the brand; the visitor's system face carries the reading.
 
 **Key Characteristics:**
 
 - One authored light scheme, homepages and documentation alike; no theme toggle.
 - One reading column (600px at 19px on homepages, 680px at 18px in documentation) that widens
   to 1040px for specimens and 1240px for full-width drawings.
-- Two textures, each with one job: the steel band of the navigation, and the rust patina on
-  the primary action and the engine's own bar. Nothing else is textured.
+- Textures are materials, each with one job: the brushed steel edge of the navigation, the
+  pale steel plate under a pausing chapter, the walnut workbench under the installation, and
+  the rust patina on the engine's own bar. The page never inverts into a dark chapter.
 - Every demo shows real output of the published package; every comparison names the two to
   four best-known alternatives and links the full field.
 - What a thing is comes first; where it comes from comes second.
@@ -143,10 +144,10 @@ is a token there, not a literal in a site's stylesheet.
 - **Ink** in three steps: `--mono-ink` for text and headings, `--mono-ink-2` for standfirsts
   and second lines, `--mono-ink-3` for captions, labels and metadata. All three hold 4.5:1 on
   paper and sheet.
-- **Steel** in three steps for rules, tracks and quiet controls; the header's band is the
+- **Steel** in three steps for rules, tracks and quiet controls; the header's edge is the
   rendered steel itself (`--mono-steel-band`).
-- **Oxide** (`--mono-oxide`, `--mono-oxide-2` on hover) for links, focus rings, the current
-  page and the primary action under its rust patina. **Oxide wash** marks a selected row or
+- **Oxide** (`--mono-oxide`, `--mono-oxide-2` on hover) for links, focus rings and the current
+  page. **Oxide wash** marks a selected row or
   tab; **code highlight** (`--mono-code-highlight`) is the lighter wash behind a highlighted
   code line, so every GitHub Light token stays above 4.5:1 on it.
 - **Hairlines** (`--mono-hair`, `--mono-hair-2`) divide; they never box.
@@ -168,7 +169,10 @@ is a token there, not a literal in a site's stylesheet.
 
 - The reading column is centered; margin notes stand beside their passage from 1181px and move
   into the text below.
-- The sticky 60px steel band spans the window. Its contents follow the magazine spread
+- The sticky 60px header is paper, nearly opaque with a light blur, and spans the window above
+  a 3px brushed steel edge. The release is a quiet version number, the family link a step
+  quieter than the product's name, and a homepage may end the row with a small enamel
+  “Get started” button (`start`), hidden on phones. Its contents follow the magazine spread
   (up to 1,400px, narrower in short windows). On desktop documentation pages, align the
   controls with the sidebar links and mirror the inset on the right. The opening photograph
   is static. Header links lead to pages, never to anchors on the homepage, and
@@ -226,7 +230,7 @@ documentation page in an engine site's shell.
 - **Do** keep reading text in one column and put asides in margin notes.
 - **Do** show real output of the published package in specimens, produced by the site's own
   scripts.
-- **Do** keep rust to the primary action and the engine's own bar.
+- **Do** keep rust to the engine's own bar; the primary action is an enamel plate with a dark rim and ink lettering, every page alike.
 - **Do** keep the rows where the project is behind in a comparison, say every mark in words,
   and put a `MonoMeasured` under every measurement.
 - **Do** make anything that scrolls sideways reachable by keyboard, and give every region a
@@ -259,8 +263,11 @@ The chapter heading is quieter than the product name: the label, the
 heading and the introduction share one column, on the left or, with
 `align="end"`, on the right; the chapter's material then takes the full
 width. A chapter with a `photo` runs it to the window edge on its side.
-Chapters stand on paper; graphite pauses for a demonstration, at most two or
-three times a page. Open a chapter with a `bridge`, one italic sentence that
+Chapters stand on paper; `tone="steel"` lays a chapter on a pale brushed plate
+to pause for a demonstration, at most two or three times a page. The page never
+inverts: `graphite` is kept for existing pages and renders as steel. From 1100px
+a chapter head without a photograph spans the spread, the heading in one column
+and the lead in the other. Open a chapter with a `bridge`, one italic sentence that
 carries the reader over from the chapter before. The magazine's spacing comes
 from the chapter's grid: its children keep no outer margins. Use `MonoExampleSwitch`
 for related examples. A `MonoToolPicker` leaves selection state with its
@@ -285,6 +292,16 @@ and exercise it in the gallery before adding site-specific CSS.
 
 - `MonoProductPage` owns the opening, guide links and final installation
   chapter. Reserve `#install` for it. Compose the story with `MonoChapter`.
+  The installation's commands and `install.after` lie on a walnut workbench.
+  `close` adds one large italic line after the installation with the way into
+  the guide.
+- The hero's `photo` opens as a 21:9 banner across the window. Give it the
+  product's `banner` master: the instrument in the right half and a calm,
+  light left side for the promise, so no text lies on the instrument. Without
+  one the opening photograph fades in from the right. The `subtitle` is the
+  page's heading; `title` and `kicker` lead the line above it. Up to four
+  `figures` follow the banner, each a proven number that links to the chapter
+  that shows it. Below 761px the photograph leads and the words follow.
 - `MonoSpread` lays out two children. Use `leading`, `balanced` or
   `trailing` to change the measure. Keep the mobile reading order in JSX.
   Use `MonoActions` for destinations and `MonoDisclosure` for optional detail.

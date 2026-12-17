@@ -199,10 +199,45 @@ export type MonoArdoSiteProps = {
   components?: Record<string, ElementType>;
   /** The homepage's address, for a site served below a base path; "/" by default. */
   home?: string;
+  /** The homepage's first step, shown as a button in the header; usually `#install`. */
+  start?: { href: string; label?: string };
   /** Extra classes on the page: the homepage's and the documentation's. */
   homeClassName?: string;
   docsClassName?: string;
 };
+
+type SiteHeaderProps = { home: boolean; homeHref: string } & Pick<
+  MonoArdoSiteProps,
+  "groups" | "links" | "name" | "product" | "release" | "repository" | "sections" | "start"
+>;
+
+/** Search on every page; documentation adds its menu, the homepage its first step. */
+function SiteHeader({
+  home,
+  homeHref,
+  name,
+  links,
+  sections = [],
+  groups = [],
+  start,
+  ...header
+}: SiteHeaderProps) {
+  return (
+    <MonoHeader
+      {...header}
+      home={homeHref}
+      links={links}
+      start={home ? start : undefined}
+      actions={
+        home ? (
+          <ArdoHeaderSearch variant="icon" />
+        ) : (
+          <DocsActions name={name} links={links} sections={sections} groups={groups} />
+        )
+      }
+    />
+  );
+}
 
 /**
  * An engine site's whole shell on Monografie: homepage and documentation.
@@ -219,6 +254,7 @@ export function MonoArdoSite({
   groups = [],
   components,
   home: homeHref = "/",
+  start,
   homeClassName,
   docsClassName,
 }: MonoArdoSiteProps) {
@@ -232,19 +268,9 @@ export function MonoArdoSite({
         className="mono-ardo-shell"
         scrollMode="document"
         header={
-          <MonoHeader
-            product={product}
-            home={homeHref}
-            release={release}
-            links={links}
-            repository={repository}
-            actions={
-              home ? (
-                <ArdoHeaderSearch variant="icon" />
-              ) : (
-                <DocsActions name={name} links={links} {...navigation} />
-              )
-            }
+          <SiteHeader
+            {...{ product, name, release, links, repository, start, home, homeHref }}
+            {...navigation}
           />
         }
         sidebar={home ? false : <DocsSidebar {...navigation} />}

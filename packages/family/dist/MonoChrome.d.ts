@@ -9,7 +9,7 @@ export type MonoHeaderProps = {
     /** The page's main links, each a keyed element; they fold into a menu on narrow screens. */
     links: ReactElement[];
     navLabel?: string;
-    /** The current release, shown as an inset tag. */
+    /** The current release, shown as a quiet version number. */
     release?: string;
     /** Controls that stay visible at every width, such as search. */
     actions?: ReactNode;
@@ -17,9 +17,14 @@ export type MonoHeaderProps = {
     repository?: string;
     /** Where the family link leads; ferramenta.dev by default, `null` on the family site itself. */
     familyHref?: null | string;
+    /** The page's first step, set as a small enamel button at the end of the row. */
+    start?: {
+        href: string;
+        label?: string;
+    };
 };
-/** The steel navigation bar. Its links fold into a menu below 961px. */
-export declare function MonoHeader({ product, home, links, navLabel, release, actions, repository, familyHref, }: MonoHeaderProps): import("react").JSX.Element;
+/** The navigation bar: paper with a brushed steel edge. Its links fold into a menu below 961px. */
+export declare function MonoHeader({ product, home, links, navLabel, release, actions, repository, familyHref, start, }: MonoHeaderProps): import("react").JSX.Element;
 export type MonoFooterProps = {
     product: Identity;
     home: string;

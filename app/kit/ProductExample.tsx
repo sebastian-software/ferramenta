@@ -27,6 +27,15 @@ export function ProductExample() {
         subtitle: "A unit converter for Rust.",
         pitch:
           "A recipe calls for a pound of flour. Your scale reads grams. Convert the amount and catch a mix-up between weight and volume before you start baking.",
+        figures: [
+          { value: 140, label: "units in the invented catalog", href: "#examples" },
+          { value: "3×", label: "an invented speedup, for layout only", href: "#speed" },
+          { value: 2, label: "runtimes, Rust and Node.js", href: "#install" },
+        ],
+      }}
+      close={{
+        line: "Measure once. Convert anywhere.",
+        text: "A closing line for the kit’s invented tool, followed by the way into its guide.",
       }}
       guide="/kit/docs/"
       install={{
@@ -98,7 +107,7 @@ export function ProductExample() {
         bridge="A correct answer is only useful if it arrives in time."
         title="Where does the time go?"
         align="end"
-        tone="graphite"
+        tone="steel"
         lead="Compare the cost of reading a quantity with the cost of converting it. All figures in this example are invented."
       >
         <SpeedChart />

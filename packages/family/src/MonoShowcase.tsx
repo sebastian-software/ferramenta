@@ -2,7 +2,8 @@ import { useState } from "react";
 
 import { displayName, familyTiers, type FamilyTool, toolHref, WORKSHOP } from "./family.js";
 import { hasIdentity, type Identity } from "./identity.js";
-import { MonoMagazineHero, type MonoPhotoSource, MonoToolPicker } from "./MonoMagazine.js";
+import { MonoMagazineHero } from "./MonoHero.js";
+import { type MonoPhotoSource, MonoToolPicker } from "./MonoMagazine.js";
 import { MonoAction } from "./MonoParts.js";
 
 export const catalog = [...familyTiers().engines].sort(
