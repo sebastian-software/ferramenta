@@ -14,8 +14,13 @@ import demoSource from "../../kit/examples/demo.tsx.txt?syntax";
 import installSource from "../../kit/examples/install.tsx.txt?syntax";
 import imageSource from "../../kit/examples/image.tsx.txt?syntax";
 import photographsSource from "../../kit/examples/photographs.tsx.txt?syntax";
+import partsSource from "../../kit/examples/parts.tsx.txt?syntax";
 import mermaidExample from "../../data/review.mmd";
 import {
+  MonoAside,
+  MonoAsides,
+  MonoFigures,
+  MonoQuestions,
   MonoMagazine,
   MonoPhotograph,
   MonoImageCompare,
@@ -53,7 +58,7 @@ export default MonoMagazine;
   <MonoMagazineHero product="ferrisma" photo={enlarger} instrumentLabel={enlarger.alt} title={SAMPLE.title} subtitle="A unit converter for Rust." actions={<MonoAction href="#opening" primary>Explore the components ↓</MonoAction>}>
     A mile goes in. Kilometers come out. Ask for kilograms and Ferrometro tells you why the conversion won’t work.
   </MonoMagazineHero>
-  <MonoChapter id="opening" label="01 / MonoMagazineHero" title="The opening spread" tone="sheet" lead="Ferrometro is our fictional engine. It borrows Ferrisma’s photographic enlarger to show how the picture, headline and first action fit together. The picture is a static, responsive image.">
+  <MonoChapter id="opening" label="MonoMagazineHero" title="The opening spread" tone="sheet" lead="Ferrometro is our fictional engine. It borrows Ferrisma’s photographic enlarger to show how the picture, headline and first action fit together. The picture is a static, responsive image.">
     The steel header spans the window. Its controls follow the magazine columns here and line up with the sidebar in the <a href="/kit/docs/">documentation example</a>.
     <nav aria-label="Component examples">
       <a href="#product">Product template</a> · <a href="#demo">Input and result</a> · <a href="#benchmark">Benchmarks</a> · <a href="#install">Installation</a> ·
@@ -63,7 +68,7 @@ export default MonoMagazine;
       <pre tabIndex={0}><code><MonoSyntax html={openingSource} /></code></pre>
     </MonoDisclosure>
   </MonoChapter>
-  <MonoChapter id="picker" label="02 / MonoToolPicker + MonoProductIcon" title="Pick a tool" lead="Choose an icon to compare its two drawings. The header uses the compact drawing at 32 px. The family link and footer use it at 24 px. At 48 px the detailed drawing takes over. Keep the product name beside the icon so the label works at every size.">
+  <MonoChapter id="picker" label="MonoToolPicker + MonoProductIcon" title="Pick a tool" lead="Choose an icon to compare its two drawings. The header uses the compact drawing at 32 px. The family link and footer use it at 24 px. At 48 px the detailed drawing takes over. Keep the product name beside the icon so the label works at every size.">
     <IconSpecimen />
     <MonoDisclosure summary="Show applications using an engine">
       Pass the registry name as the engine prop to MonoApplications to list direct users. Omit it for the complete application gallery. MonoProductPage also accepts links for runtime guides after installation.
@@ -75,7 +80,7 @@ export default MonoMagazine;
       <pre tabIndex={0}><code><MonoSyntax html={pickerSource} /></code></pre>
     </MonoDisclosure>
   </MonoChapter>
-  <MonoChapter id="examples" label="03 / MonoExampleSwitch" title="Try the edge case" tone="graphite" lead="Keep the input fixed and change the requested unit. A short example can show both a useful result and the mistake a tool catches.">
+  <MonoChapter id="examples" label="MonoExampleSwitch" title="Try the edge case" tone="graphite" lead="Keep the input fixed and change the requested unit. A short example can show both a useful result and the mistake a tool catches.">
     <MonoExampleSwitch label="Convert one mile to" examples={[
       {label:"Kilometers",value:"km",content:"1 mi = 1.609344 km"},
       {label:"Feet",value:"ft",content:"1 mi = 5,280 ft"},
@@ -85,7 +90,7 @@ export default MonoMagazine;
       <pre tabIndex={0}><code><MonoSyntax html={switchSource} /></code></pre>
     </MonoDisclosure>
   </MonoChapter>
-  <MonoChapter id="chapters" label="04 / MonoChapter" title="Give each idea room" lead="Use paper for the main story, sheet for a change of topic and graphite for a demonstration that deserves a pause. Each chapter pairs a headline with a short introduction, then opens the full width for the example.">
+  <MonoChapter id="chapters" label="MonoChapter" title="Give each idea room" bridge="One sentence in italics carries the reader over from the chapter before." lead="Chapters stand on paper; graphite pauses for a demonstration. The heading, its label and the introduction share one column on either side of the spread, then the chapter's material opens the full width. A chapter with a photograph runs it to the window edge.">
     <MonoDisclosure summary="Use a chapter in MDX">
       <pre tabIndex={0}><code><MonoSyntax html={chapterSource} /></code></pre>
     </MonoDisclosure>
@@ -97,8 +102,53 @@ export default MonoMagazine;
   </MonoChapter>
 
 <MonoChapter
+  id="parts"
+  label="MonoAsides · MonoFigures · MonoQuestions"
+  align="end"
+  title="Small parts between the large ones."
+  lead="Notes beside the main thread, a row of facts and the questions that belong to no single chapter. The product example also shows MonoInterlude and MonoPhotoSheet."
+>
+  <MonoAsides>
+    <MonoAside label="A short label" links={<a href="/kit/product/">The product example</a>}>
+      Two or three sentences that a reader can skip without losing the thread.
+    </MonoAside>
+    <MonoAside label="One idea each">Two to four notes in a row. They stack on phones.</MonoAside>
+    <MonoAside label="Replaces a list of terms">
+      Prefer notes to a list of terms that repeats a drawing's labels.
+    </MonoAside>
+  </MonoAsides>
+  <MonoFigures
+    label="Sample facts"
+    items={[
+      { value: "8 / 8", label: "Distance tests", description: "Invented for the kit." },
+      { value: "38", label: "Dimensions", description: "Also invented." },
+      { value: "MIT", label: "License" },
+    ]}
+  />
+  <MonoQuestions
+    items={[
+      {
+        question: "When do I use MonoFigures?",
+        answer: "On a product site with figures it can back up. The family page names no figures.",
+      },
+      {
+        question: "Where do the questions go?",
+        answer: "Near the end, before the installation chapter.",
+      },
+    ]}
+  />
+  <MonoDisclosure summary="Use these parts in MDX">
+    <pre tabIndex={0}>
+      <code>
+        <MonoSyntax html={partsSource} />
+      </code>
+    </pre>
+  </MonoDisclosure>
+</MonoChapter>
+
+<MonoChapter
   id="demo"
-  label="05 / MonoDemo"
+  label="MonoDemo"
   title="Show what changes."
   tone="sheet"
   lead="Pair a literal input with its result. Switch between cases to show the rule and the exception."
@@ -169,7 +219,7 @@ export default MonoMagazine;
 
 <MonoChapter
   id="benchmark"
-  label="06 / MonoBenchmark"
+  label="MonoBenchmark"
   title="Compare the same work."
   lead="Switch the task and open the table. Both views use the same rows. On a product site, include the measurement conditions and link to the source."
 >
@@ -238,7 +288,7 @@ export default MonoMagazine;
 
 <MonoChapter
   id="install"
-  label="07 / MonoInstall"
+  label="MonoInstall"
   title="One command at a time."
   tone="graphite"
   lead="Use a single command for one runtime. With two or more, visitors can choose which command to copy. These example packages are fictional."
@@ -260,7 +310,7 @@ export default MonoMagazine;
 
 <MonoChapter
   id="product"
-  label="08 / MonoProductPage"
+  label="MonoProductPage"
   title="Start with a whole page."
   lead="The template connects the opening, guide link and installation chapter. Compose the middle from examples, measurements and technical notes."
 >

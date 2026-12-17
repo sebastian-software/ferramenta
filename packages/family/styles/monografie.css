@@ -56,6 +56,10 @@
   --mono-code-highlight: #f8f2ee;
   --mono-hair: rgba(38, 35, 31, 0.16);
   --mono-hair-2: rgba(38, 35, 31, 0.09);
+  /* A sheet's edge: a hairline ring and one soft shadow, nothing higher. */
+  --mono-sheet-ring:
+    0 0 0 1px var(--mono-hair-2), 0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 18px 36px -28px rgba(38, 35, 31, 0.55), 0 2px 4px rgba(38, 35, 31, 0.05);
   --mono-serif: "Source Serif 4 Subhead", Georgia, serif;
   --mono-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -1012,12 +1016,13 @@ details.mono-table-view summary {
   background: var(--mono-paper);
   border-top: 1px solid var(--mono-hair);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  padding: 22px 32px 30px;
+  padding: 22px 0 30px;
   font: 400 13.5px/1.5 var(--mono-sans);
   color: var(--mono-ink-2);
 }
 .mono-footer-in {
-  max-width: var(--mono-full);
+  /* The footer's row starts where the header's does. */
+  width: min(100%, var(--mono-spread-width, var(--mono-full)));
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -1203,8 +1208,7 @@ details.mono-table-view summary {
   .mono {
     font-size: 17px;
   }
-  .mono section,
-  .mono-footer {
+  .mono section {
     padding-left: 16px;
     padding-right: 16px;
   }

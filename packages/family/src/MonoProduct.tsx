@@ -114,7 +114,7 @@ export function MonoInstall({ label = "Installation command", commands }: MonoIn
     <div className="mono-install">
       {controls}
       <Command key={current.command} command={current.command} />
-      {current.note}
+      {current.note != null && <div className="mono-install-note">{current.note}</div>}
     </div>
   );
 }
@@ -200,7 +200,10 @@ export type MonoProductPageProps = {
   hero: { pitch: ReactNode } & Omit<MonoMagazineHeroProps, "actions" | "children" | "picker">;
   guide: string;
   links?: ReactNode;
-  install: Pick<MonoChapterProps, "label" | "lead" | "title" | "tone"> &
+  install: {
+    /** Shown after the command and before the guide links, such as the smallest working call. */
+    after?: ReactNode;
+  } & Pick<MonoChapterProps, "align" | "bridge" | "label" | "lead" | "title" | "tone"> &
     Pick<MonoInstallProps, "commands">;
   children: ReactNode;
 };
@@ -208,7 +211,7 @@ export type MonoProductPageProps = {
 /** A shared opening and installation chapter around each engine's own story. */
 export function MonoProductPage({ hero, guide, install, children, links }: MonoProductPageProps) {
   const { pitch, ...opening } = hero;
-  const { commands, label, ...closing } = install;
+  const { commands, label, after, ...closing } = install;
   const hasCommands = commands.length > 0;
   return (
     <MonoMagazine>
@@ -229,6 +232,7 @@ export function MonoProductPage({ hero, guide, install, children, links }: MonoP
       {hasCommands && (
         <MonoChapter {...closing} id="install" label={label}>
           <MonoInstall commands={commands} />
+          {after}
           {links ?? <a href={guide}>Read the guide&nbsp;→</a>}
         </MonoChapter>
       )}

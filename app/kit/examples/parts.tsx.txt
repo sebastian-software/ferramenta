@@ -1,0 +1,22 @@
+import {
+  MonoAside, MonoAsides, MonoFigures, MonoInterlude, MonoPhotoSheet, MonoQuestions,
+} from "ferramenta-family/monografie";
+import { opening, velocity } from "ferramenta-family/photography/ferroni";
+
+<MonoAsides>
+  <MonoAside label="Exact factors" links={<a href="/guide/">Units</a>}>
+    One pound is exactly 453.59237 grams.
+  </MonoAside>
+</MonoAsides>
+
+<MonoFigures label="Facts" items={[{ value: "38", label: "Dimensions" }]} />
+
+<MonoQuestions items={[{ question: "Is it real?", answer: "No, it is invented." }]} />
+
+{/* Between two chapters, across the window */}
+<MonoInterlude {...velocity} alt="The paper roll at speed." />
+
+<MonoPhotoSheet photo={{ ...opening, alt: "The reader." }} side="left"
+  label="Ten portions" meta="scale(10)">
+  <pre><code>10 × 453.59237 g = 4,535.9237 g</code></pre>
+</MonoPhotoSheet>

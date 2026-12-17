@@ -1,6 +1,7 @@
 import { MonoChapter } from "ferramenta-family/monografie";
 
-<MonoChapter id="examples" label="01 / Conversion" tone="sheet"
+<MonoChapter id="examples" label="Conversion" align="end"
+  bridge="A mile is easy to say and hard to picture."
   title="How far is a mile?" lead="Compare two units of distance.">
   1 mi = 5,280 ft
 </MonoChapter>

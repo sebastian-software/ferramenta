@@ -125,41 +125,65 @@ export function MonoMagazineHero({
 }
 
 export type MonoChapterProps = {
+  /** The chapter's photograph beside its heading; it runs to the window edge on its side. */
   photo?: { alt: string; position: "left" | "right" } & MonoPhotoSource;
   id: string;
+  /** A short name for the chapter, without a number. */
   label: string;
   title: ReactNode;
   lead?: ReactNode;
+  /** One sentence in italics that carries the reader over from the previous chapter. */
+  bridge?: ReactNode;
+  /** Which side of the spread the heading takes when there is no photograph. */
+  align?: "end" | "start";
+  /** `sheet` is kept for existing pages and renders on paper: sheets lift specimens, not chapters. */
   tone?: "graphite" | "paper" | "sheet";
   children: ReactNode;
 };
+
+function ChapterHead({
+  bridge,
+  label,
+  title,
+  lead,
+}: Pick<MonoChapterProps, "bridge" | "label" | "lead" | "title">) {
+  return (
+    <div className="mono-chapter-head">
+      {bridge != null && <p className="mono-bridge">{bridge}</p>}
+      <div className="mono-folio">{label}</div>
+      <h2>{title}</h2>
+      {lead != null && <div className="mono-lead">{lead}</div>}
+    </div>
+  );
+}
 
 export function MonoChapter({
   id,
   label,
   title,
   lead,
+  bridge,
   photo,
+  align = "start",
   tone = "paper",
   children,
 }: MonoChapterProps) {
+  const head = <ChapterHead bridge={bridge} label={label} title={title} lead={lead} />;
   return (
-    <section className="mono-chapter" id={id} data-tone={tone}>
+    <section
+      className="mono-chapter"
+      id={id}
+      data-tone={tone === "sheet" ? "paper" : tone}
+      data-align={photo ? undefined : align}
+    >
       <div className="mono-edition">
-        <div className="mono-folio">{label}</div>
         {photo ? (
           <div className="mono-photo-intro" data-position={photo.position}>
-            <div>
-              <h2>{title}</h2>
-              {lead}
-            </div>
+            {head}
             <MonoPhotograph src={photo.src} small={photo.small} alt={photo.alt} placement="side" />
           </div>
         ) : (
-          <MonoSpread>
-            <h2>{title}</h2>
-            <div>{lead}</div>
-          </MonoSpread>
+          head
         )}
         {children}
       </div>

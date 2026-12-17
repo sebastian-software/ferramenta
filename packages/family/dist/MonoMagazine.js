@@ -27,8 +27,12 @@ export function MonoPhotograph({ src, small, alt, placement = "wide" }) {
 export function MonoMagazineHero({ product, instrumentLabel, photo, title, subtitle, children, actions, kicker, picker, }) {
     return (_jsxs("div", { className: "mono-edition", children: [_jsx("div", { className: "mono-hero-art", "data-product": product, children: photo ? (_jsx(MonoPhotograph, { ...photo, alt: instrumentLabel, placement: "opening" })) : (_jsx("span", { className: "ferra-instrument", "data-product": product, role: "img", "aria-label": instrumentLabel })) }), _jsxs(MonoSpread, { announce: true, children: [_jsxs("div", { children: [kicker != null && _jsx("div", { className: "mono-folio", children: kicker }), _jsx("h1", { children: title }), _jsx("div", { className: "mono-subtitle", children: subtitle })] }), _jsxs("div", { children: [children, actions != null && _jsx(MonoActions, { children: actions })] })] }), picker] }));
 }
-export function MonoChapter({ id, label, title, lead, photo, tone = "paper", children, }) {
-    return (_jsx("section", { className: "mono-chapter", id: id, "data-tone": tone, children: _jsxs("div", { className: "mono-edition", children: [_jsx("div", { className: "mono-folio", children: label }), photo ? (_jsxs("div", { className: "mono-photo-intro", "data-position": photo.position, children: [_jsxs("div", { children: [_jsx("h2", { children: title }), lead] }), _jsx(MonoPhotograph, { src: photo.src, small: photo.small, alt: photo.alt, placement: "side" })] })) : (_jsxs(MonoSpread, { children: [_jsx("h2", { children: title }), _jsx("div", { children: lead })] })), children] }) }));
+function ChapterHead({ bridge, label, title, lead, }) {
+    return (_jsxs("div", { className: "mono-chapter-head", children: [bridge != null && _jsx("p", { className: "mono-bridge", children: bridge }), _jsx("div", { className: "mono-folio", children: label }), _jsx("h2", { children: title }), lead != null && _jsx("div", { className: "mono-lead", children: lead })] }));
+}
+export function MonoChapter({ id, label, title, lead, bridge, photo, align = "start", tone = "paper", children, }) {
+    const head = _jsx(ChapterHead, { bridge: bridge, label: label, title: title, lead: lead });
+    return (_jsx("section", { className: "mono-chapter", id: id, "data-tone": tone === "sheet" ? "paper" : tone, "data-align": photo ? undefined : align, children: _jsxs("div", { className: "mono-edition", children: [photo ? (_jsxs("div", { className: "mono-photo-intro", "data-position": photo.position, children: [head, _jsx(MonoPhotograph, { src: photo.src, small: photo.small, alt: photo.alt, placement: "side" })] })) : (head), children] }) }));
 }
 export function MonoProductIcon({ product, size = 72 }) {
     return (_jsx("span", { "aria-hidden": "true", className: "mono-product-icon", "data-product": product === "ferrixel" ? "ferrisma" : product, "data-art": size < 48 ? 32 : 128, style: { width: size, height: size } }));
