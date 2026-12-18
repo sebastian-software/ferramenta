@@ -152,7 +152,9 @@ is a token there, not a literal in a site's stylesheet.
   page. **Oxide wash** marks a selected row or
   tab; **code highlight** (`--mono-code-highlight`) is the lighter wash behind a highlighted
   code line, so every GitHub Light token stays above 4.5:1 on it.
-- **Hairlines** (`--mono-hair`, `--mono-hair-2`) divide; they never box.
+- **Hairlines** (`--mono-hair`, `--mono-hair-2`) divide; they never box. One line between two
+  parts is enough: where an edge already separates them, such as the banner or a chapter's
+  rule, the part between draws none of its own.
 - **Enamel** (`--mono-enamel`, `-light`, `-dark`) is the orange of the product icons. On magazine
   pages ([ADR-0013](docs/adr/0013-magazine-components.md)) it marks the primary action, the
   chapter labels and the selected control, and nothing else: a comparison keeps the engine's own
@@ -257,6 +259,8 @@ documentation page in an engine site's shell.
 - **Don't** put a theme toggle on a page.
 - **Don't** use a real member's figures or a real contender's name in a kit specimen.
 - **Don't** invent stars, counts, testimonials or press.
+- **Don't** caption a specimen to say it is real output; every specimen is, so the caption
+  explains what to look at. Where the output comes from belongs in the site's README.
 
 ## Magazine components
 

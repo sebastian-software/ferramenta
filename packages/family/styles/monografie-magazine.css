@@ -1069,16 +1069,14 @@
 }
 
 /* ---------- Proven figures below the opening ---------- */
+/* No rules of their own: the banner's edge closes the row above and the first
+   chapter's hairline below; the columns are held by their spacing. */
 .mono .mono-hero-figures {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
-  border-block: 1px solid var(--mono-hair);
-}
-.mono .mono-hero-figures li + li {
-  border-left: 1px solid var(--mono-hair-2);
 }
 .mono .mono-hero-figures a {
   display: block;
@@ -1112,15 +1110,6 @@
 @media (max-width: 760px) {
   .mono .mono-hero-figures {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .mono .mono-hero-figures li + li {
-    border-left: 0;
-  }
-  .mono .mono-hero-figures li:nth-child(even) {
-    border-left: 1px solid var(--mono-hair-2);
-  }
-  .mono .mono-hero-figures li:nth-child(n + 3) {
-    border-top: 1px solid var(--mono-hair-2);
   }
   .mono .mono-hero-figures li:nth-child(odd) a {
     padding-left: 0;
