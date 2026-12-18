@@ -10,9 +10,24 @@ export function MonoWide({ className, ...props }: ComponentPropsWithoutRef<"div"
   return <div {...props} className={classes("mono-wide", className)} />;
 }
 
-/** Two facing pages of real output, with a gutter between them. */
-export function MonoFacing({ className, ...props }: ComponentPropsWithoutRef<"div">) {
-  return <div {...props} className={classes("mono-facing", className)} />;
+export type MonoFacingProps = {
+  /**
+   * The first panel becomes the second, such as a source and its rendered
+   * output: an arrow between them shows the direction. Leave it off for two
+   * views of equal rank, such as light and dark colors.
+   */
+  flow?: boolean;
+} & ComponentPropsWithoutRef<"div">;
+
+/** Two panels of real output side by side, stacked on narrow screens. */
+export function MonoFacing({ flow = false, className, children, ...props }: MonoFacingProps) {
+  return (
+    <div {...props} className={classes("mono-facing", className)} data-flow={flow ? "" : undefined}>
+      {children}
+      {/* Last in the source; the grid places it between the two panels. */}
+      {flow && <span className="mono-flow" aria-hidden="true" />}
+    </div>
+  );
 }
 
 export type MonoSheetProps = {

@@ -167,6 +167,7 @@ export {
   type MonoCardsProps,
   MonoCredit,
   MonoFacing,
+  type MonoFacingProps,
   type MonoProof,
   MonoProofs,
   MonoSheet,

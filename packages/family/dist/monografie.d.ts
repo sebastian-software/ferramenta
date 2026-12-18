@@ -26,5 +26,5 @@ export { MonoBenchmark, type MonoBenchmarkProps, MonoCompare, type MonoComparePr
 export { MonoBenchmarkTable, MonoComparisonTable, MonoGuideNavigation, MonoReadingLayout, type MonoReadingLayoutProps, MonoReadingTable, MonoSectionRail, type MonoSectionRailProps, MonoTable, type MonoTableProps, MonoTableViewport, } from "./MonoReading.js";
 export { MonoFamilyShowcase } from "./MonoShowcase.js";
 export { type MonoSourceLine, MonoSourceLines, type MonoSourceLinesProps, } from "./MonoSourceLines.js";
-export { MonoCaption, MonoCard, type MonoCardProps, MonoCards, type MonoCardsProps, MonoCredit, MonoFacing, type MonoProof, MonoProofs, MonoSheet, type MonoSheetProps, type MonoTerm, MonoTerms, type MonoTermsProps, MonoVerdict, MonoWide, } from "./MonoSpecimens.js";
+export { MonoCaption, MonoCard, type MonoCardProps, MonoCards, type MonoCardsProps, MonoCredit, MonoFacing, type MonoFacingProps, type MonoProof, MonoProofs, MonoSheet, type MonoSheetProps, type MonoTerm, MonoTerms, type MonoTermsProps, MonoVerdict, MonoWide, } from "./MonoSpecimens.js";
 export { RegistryFacts, type RegistryFactsProps, useToolFacts } from "./RegistryFacts.js";

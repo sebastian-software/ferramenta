@@ -47,7 +47,7 @@ Ferra marks and instruments (`ferra-assets.css`) and nothing else from Ferra.
   specimens stack; on phones the chart puts each name above its bar.
 
 The package owns the page structure (header, opening, sections, passages with
-notes, facing sheets, terms, proofs, cards, the comparison chart, closing and
+notes, paired sheets, terms, proofs, cards, the comparison chart, closing and
 footer) and its assets. Engine sites own their specimens and the scripts that
 produce the real output they show. The kit shows every part at `/kit/monografie/`
 with the invented sample tool.

@@ -10,7 +10,7 @@ export function MonoDemo({ label, inputLabel = "Input", outputLabel = "Result", 
     const { current, controls } = useChoice(label, examples);
     if (current === undefined)
         return null;
-    return (_jsxs("div", { className: "mono-demo", children: [controls, _jsxs("div", { "aria-live": "polite", "aria-atomic": "true", children: [_jsxs(MonoFacing, { children: [_jsx(MonoSheet, { label: inputLabel, children: _jsx("pre", { children: _jsx("code", { children: current.input }) }) }), _jsx(MonoSheet, { label: outputLabel, children: current.output })] }), current.explanation] })] }));
+    return (_jsxs("div", { className: "mono-demo", children: [controls, _jsxs("div", { "aria-live": "polite", "aria-atomic": "true", children: [_jsxs(MonoFacing, { flow: true, children: [_jsx(MonoSheet, { label: inputLabel, children: _jsx("pre", { children: _jsx("code", { children: current.input }) }) }), _jsx(MonoSheet, { label: outputLabel, children: current.output })] }), current.explanation] })] }));
 }
 /** Keep both specimens available in static HTML. A single view gives long samples more room. */
 export function MonoCompare({ label, before, after }) {
