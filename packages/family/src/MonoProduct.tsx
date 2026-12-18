@@ -28,7 +28,7 @@ export function MonoDemo({
     <div className="mono-demo">
       {controls}
       <div aria-live="polite" aria-atomic="true">
-        <MonoFacing>
+        <MonoFacing flow>
           <MonoSheet label={inputLabel}>
             <pre>
               <code>{current.input}</code>

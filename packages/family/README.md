@@ -125,7 +125,7 @@ Two things to know:
 
 `ferramenta-family/monografie` is the page system of the family site, the
 engine homepages and their documentation (ADR-0012): the steel header, the
-instrument as the opening plate, one reading column with margin notes, facing
+instrument as the opening plate, one reading column with margin notes, paired
 sheets for real output, term lists, proofs, cards, a comparison chart and the
 closing. Its classes and tokens are scoped to `.mono`, `.mono-header`,
 `.mono-footer` and, on an Ardo site, `.mono-ardo`.

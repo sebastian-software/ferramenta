@@ -217,7 +217,7 @@ async function reviewProduct(page, origin) {
   await page.evaluate(`document.querySelector('.mono-demo .mono-seg button:last-child').click()`);
   expect(
     await page.evaluate(`document.querySelector('.mono-demo code').textContent.includes('cups') &&
-    document.querySelector('.mono-demo .mono-sheet:last-child').textContent.includes('Density')`),
+    document.querySelector('.mono-demo .mono-sheet:last-of-type').textContent.includes('Density')`),
     "Demo input and result disagree",
   );
   await page.evaluate(`document.querySelector('.mono-benchmark summary').click();

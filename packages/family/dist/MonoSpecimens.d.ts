@@ -1,8 +1,16 @@
 import { type ComponentPropsWithoutRef, type ReactNode } from "react";
 /** Breaks out of the reading column to the wide measure. */
 export declare function MonoWide({ className, ...props }: ComponentPropsWithoutRef<"div">): import("react").JSX.Element;
-/** Two facing pages of real output, with a gutter between them. */
-export declare function MonoFacing({ className, ...props }: ComponentPropsWithoutRef<"div">): import("react").JSX.Element;
+export type MonoFacingProps = {
+    /**
+     * The first panel becomes the second, such as a source and its rendered
+     * output: an arrow between them shows the direction. Leave it off for two
+     * views of equal rank, such as light and dark colors.
+     */
+    flow?: boolean;
+} & ComponentPropsWithoutRef<"div">;
+/** Two panels of real output side by side, stacked on narrow screens. */
+export declare function MonoFacing({ flow, className, children, ...props }: MonoFacingProps): import("react").JSX.Element;
 export type MonoSheetProps = {
     label: ReactNode;
     /** A file name or API call, set in the monospace face. */

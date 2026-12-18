@@ -142,7 +142,7 @@ All colors are tokens on `.mono`, `.mono-header`, `.mono-footer` and `.mono-ardo
 is a token there, not a literal in a site's stylesheet.
 
 - **Paper** (`--mono-paper`) is the ground of every page. **Sheet** (`--mono-sheet`) lifts code,
-  examples, diagrams and facing specimens a step above it.
+  examples, diagrams and paired specimens a step above it.
 - **Ink** in three steps: `--mono-ink` for text and headings, `--mono-ink-2` for standfirsts
   and second lines, `--mono-ink-3` for captions, labels and metadata. All three hold 4.5:1 on
   paper and sheet.
@@ -189,8 +189,12 @@ is a token there, not a literal in a site's stylesheet.
   80px and 60px toward 1600px. Both side panels stay in view under the header. Below
   1024px the sidebar folds into Ardo's menu, which then also carries the header's links, and
   the Monografie menu steps aside.
-- Paired specimens stack on narrow screens; on phones a comparison chart puts each name above
-  its bar.
+- Paired specimens are two separate sheets with a gap, not the facing pages of a book. A
+  directed pair, such as a source and its rendered output, sets `flow` on `MonoFacing`: one
+  oxide arrow between the sheets points from source to result. Two views of equal rank, such
+  as light and dark colors, have no arrow.
+- Paired specimens stack on narrow screens, the flow arrow then pointing down; on phones a
+  comparison chart puts each name above its bar.
 
 ## Elevation, shape and motion
 
@@ -245,7 +249,8 @@ documentation page in an engine site's shell.
 ### Don't:
 
 - **Don't** add a texture, a material or a second accent color without a decision record.
-- **Don't** draw annotation arrows, numbered balloons or invented mappings onto a specimen.
+- **Don't** draw annotation arrows, numbered balloons or invented mappings onto a specimen;
+  the flow arrow sits between two sheets, never on one.
 - **Don't** repeat a factor, timing, percentage or test count on the family site.
 - **Don't** draw the members as a chain or a pipeline, or imply an entry point.
 - **Don't** put a foreign logo on steel or rust, and don't recolor it.

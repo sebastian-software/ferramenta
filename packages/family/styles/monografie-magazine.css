@@ -348,9 +348,6 @@
 .mono .mono-compare .mono-facing:not([data-view="both"]) {
   grid-template-columns: minmax(0, 1fr);
 }
-.mono .mono-compare .mono-facing:not([data-view="both"])::before {
-  display: none;
-}
 .mono .mono-install {
   margin-block: 32px;
 }

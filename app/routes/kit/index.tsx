@@ -101,7 +101,7 @@ export default function Kit() {
           <p>Figures in notes use the monospace face, so they read as measurements.</p>
         </MonoPassage>
         <MonoWide>
-          <MonoFacing>
+          <MonoFacing flow>
             <MonoSheet label="As typed" meta="input.txt">
               <pre data-quantity="">{"3 ft 4 in\n12 km/h"}</pre>
             </MonoSheet>
@@ -111,7 +111,8 @@ export default function Kit() {
             </MonoSheet>
           </MonoFacing>
           <MonoCaption>
-            Facing pages hold real output on a member&rsquo;s page; here it is a sample.
+            Two panels hold real output on a member&rsquo;s page, the arrow pointing from source to
+            result; here it is a sample.
           </MonoCaption>
         </MonoWide>
       </MonoSection>

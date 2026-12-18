@@ -240,3 +240,19 @@ test("the Ardo shell is its own entry, and Ardo a peer of the package", async ()
   assert.equal(manifest.exports["./ardo"].default, "./dist/ardo.js");
   assert.ok(manifest.peerDependencies.ardo);
 });
+
+test("a directed pair carries one arrow after its panels; an equal pair has none", () => {
+  const sheets = [
+    createElement(mono.MonoSheet, { key: "in", label: "As typed" }, "3 ft"),
+    createElement(mono.MonoSheet, { key: "out", label: "As converted" }, "0.914 m"),
+  ];
+  const directed = render(mono.MonoFacing, { flow: true, children: sheets });
+  assert.match(directed, /^<div class="mono-facing" data-flow="">/u);
+  assert.equal(directed.match(/class="mono-flow"/gu)?.length, 1);
+  assert.match(
+    directed,
+    /0\.914 m<\/div><span class="mono-flow" aria-hidden="true"><\/span><\/div>$/u,
+  );
+  const equal = render(mono.MonoFacing, { children: sheets });
+  assert.doesNotMatch(equal, /mono-flow|data-flow/u);
+});

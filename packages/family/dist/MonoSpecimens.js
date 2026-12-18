@@ -6,9 +6,9 @@ const classes = (base, extra) => extra === undefined || extra.length === 0 ? bas
 export function MonoWide({ className, ...props }) {
     return _jsx("div", { ...props, className: classes("mono-wide", className) });
 }
-/** Two facing pages of real output, with a gutter between them. */
-export function MonoFacing({ className, ...props }) {
-    return _jsx("div", { ...props, className: classes("mono-facing", className) });
+/** Two panels of real output side by side, stacked on narrow screens. */
+export function MonoFacing({ flow = false, className, children, ...props }) {
+    return (_jsxs("div", { ...props, className: classes("mono-facing", className), "data-flow": flow ? "" : undefined, children: [children, flow && _jsx("span", { className: "mono-flow", "aria-hidden": "true" })] }));
 }
 export function MonoSheet({ label, meta, className, children, ...props }) {
     const ref = useRef(null);
