@@ -256,7 +256,9 @@
 .mono-header .mono-header-start:hover {
   background: linear-gradient(180deg, var(--mono-enamel-light) -20%, var(--mono-enamel-fill) 70%);
 }
-@media (max-width: 560px) {
+/* Below 1280px a long navigation leaves no room for it, and the banner's own
+   first action sits right under the header. */
+@media (max-width: 1279px) {
   .mono-header .mono-header-start {
     display: none;
   }

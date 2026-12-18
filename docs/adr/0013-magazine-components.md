@@ -73,7 +73,9 @@ header with a steel edge, a banner opening and material instead of inversion.
 - The header is paper, nearly opaque with a light blur, above a 3px edge of the
   rendered steel. The release is a quiet version number; the family link is a
   step quieter than the product's name. A homepage may add a small enamel
-  "Get started" button through `start`.
+  "Get started" button through `start`. It shows from 1280px only: between
+  961px and 1240px a long navigation pushed the header's actions past the
+  spread, and the banner's first action sits right below anyway.
 - The opening photograph runs across the window as a 21:9 banner. Each product
   gets a banner master from Nano Banana 3, recomposed from its opening master:
   the instrument in the right half and a dark, quiet left side where the words

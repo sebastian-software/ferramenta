@@ -174,9 +174,11 @@ is a token there, not a literal in a site's stylesheet.
 - The sticky 60px header is paper, nearly opaque with a light blur, and spans the window above
   a 3px brushed steel edge. The release is a quiet version number, the family link a step
   quieter than the product's name, and a homepage may end the row with a small enamel
-  “Get started” button (`start`), hidden on phones. Its contents follow the magazine spread
-  (up to 1,400px, narrower in short windows). On desktop documentation pages, align the
-  controls with the sidebar links and mirror the inset on the right. The opening photograph
+  “Get started” button (`start`), shown from 1280px, where even a long navigation leaves it
+  room; below that the banner's own first action sits right under the header. Its contents
+  follow the magazine spread (up to 1,400px, narrower in short windows). On desktop
+  documentation pages, align the controls with the sidebar links and mirror the inset on the
+  right. The opening photograph
   is static. Header links lead to pages, never to anchors on the homepage, and
   fold into a menu below 961px; GitHub is its mark at the end of the row, beside search. Just
   above 961px the header's spacing tightens so the links, the release, the family link, search
