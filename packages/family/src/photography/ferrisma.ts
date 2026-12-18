@@ -1,3 +1,5 @@
+import banner1280 from "../../photography/ferrisma/banner-1280.webp";
+import banner2880 from "../../photography/ferrisma/banner-2880.webp";
 import crop2160 from "../../photography/ferrisma/crop-2160.webp";
 import crop960 from "../../photography/ferrisma/crop-960.webp";
 import loupe2160 from "../../photography/ferrisma/loupe-2160.webp";
@@ -21,3 +23,6 @@ export const loupe = {
   small: loupe960,
   alt: "A brass loupe magnifies a ridge on a strip of mountain photographs.",
 };
+
+/** The opening recomposed as a 21:9 banner: the instrument on the right, dark calm space on the left. */
+export const banner = { src: banner2880, small: banner1280 };

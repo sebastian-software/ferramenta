@@ -71,59 +71,6 @@ export function MonoPhotograph({ src, small, alt, placement = "wide" }: MonoPhot
   );
 }
 
-export type MonoMagazineHeroProps = {
-  photo?: MonoPhotoSource;
-  product: Identity;
-  instrumentLabel: string;
-  title: string;
-  subtitle: ReactNode;
-  children: ReactNode;
-  kicker?: ReactNode;
-  picker?: ReactNode;
-  actions?: ReactNode;
-};
-
-export function MonoMagazineHero({
-  product,
-  instrumentLabel,
-  photo,
-  title,
-  subtitle,
-  children,
-  actions,
-  kicker,
-  picker,
-}: MonoMagazineHeroProps) {
-  return (
-    <div className="mono-edition">
-      <div className="mono-hero-art" data-product={product}>
-        {photo ? (
-          <MonoPhotograph {...photo} alt={instrumentLabel} placement="opening" />
-        ) : (
-          <span
-            className="ferra-instrument"
-            data-product={product}
-            role="img"
-            aria-label={instrumentLabel}
-          />
-        )}
-      </div>
-      <MonoSpread announce>
-        <div>
-          {kicker != null && <div className="mono-folio">{kicker}</div>}
-          <h1>{title}</h1>
-          <div className="mono-subtitle">{subtitle}</div>
-        </div>
-        <div>
-          {children}
-          {actions != null && <MonoActions>{actions}</MonoActions>}
-        </div>
-      </MonoSpread>
-      {picker}
-    </div>
-  );
-}
-
 export type MonoChapterProps = {
   /** The chapter's photograph beside its heading; it runs to the window edge on its side. */
   photo?: { alt: string; position: "left" | "right" } & MonoPhotoSource;
@@ -136,8 +83,12 @@ export type MonoChapterProps = {
   bridge?: ReactNode;
   /** Which side of the spread the heading takes when there is no photograph. */
   align?: "end" | "start";
-  /** `sheet` is kept for existing pages and renders on paper: sheets lift specimens, not chapters. */
-  tone?: "graphite" | "paper" | "sheet";
+  /**
+   * The chapter's ground. `steel` lays it on a pale brushed plate to change the
+   * pace without inverting the page. `graphite` is kept for existing pages and
+   * renders as `steel`; `sheet` renders on paper: sheets lift specimens, not chapters.
+   */
+  tone?: "graphite" | "paper" | "sheet" | "steel";
   children: ReactNode;
 };
 
@@ -173,7 +124,7 @@ export function MonoChapter({
     <section
       className="mono-chapter"
       id={id}
-      data-tone={tone === "sheet" ? "paper" : tone}
+      data-tone={tone === "sheet" ? "paper" : tone === "graphite" ? "steel" : tone}
       data-align={photo ? undefined : align}
     >
       <div className="mono-edition">

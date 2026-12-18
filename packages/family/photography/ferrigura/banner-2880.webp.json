@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrigura/story-family-banner.png",
+  "sourceSha256": "c6f49496e0b673501dab0dd035b3c9df2500dfde5249de350066cbee4706156c",
+  "width": 2880,
+  "height": 1234,
+  "sha256": "53f794e3a750e12c7b52418f98fdc8ce39022cfef33fd6f72825295cf2b1dd33",
+  "encoder": "cwebp -m 6 -q 87"
+}

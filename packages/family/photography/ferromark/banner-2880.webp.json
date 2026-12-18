@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferromark/story-c-banner.png",
+  "sourceSha256": "57208bdfcc695938b3f0021d2b69d2be0f7367ee22cf1b934daabfac0ed1179c",
+  "width": 2880,
+  "height": 1234,
+  "sha256": "69a00e98ac3fa23f0f15ebef9866c2b3f62299acfb2de3dd3f535f6cb7faac60",
+  "encoder": "cwebp -m 6 -q 87"
+}

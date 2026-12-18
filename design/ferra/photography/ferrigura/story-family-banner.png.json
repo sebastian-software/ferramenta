@@ -1,0 +1,8 @@
+{
+  "model": "gemini-nano-banana-3",
+  "prompt": "Recompose the attached photograph as a wide banner for the top of a web page. It stays the same photograph: the same instrument with every part, material, mark and printed word unchanged, the same dark worn steel bench, the same hard warm window light from the upper right and the same camera height and angle.\n\nMove the whole instrument into the right half of the frame: its leftmost part, including every sheet, roll, tray and tool that belongs to it, starts at about 58 percent of the frame width, and the complete instrument stays in frame with a little air on the right. Show it a little smaller than in the original so it fits in the right part of the frame. Extend the scene to the left: the bench surface continues and softly falls out of focus, and the workshop behind it sinks into deep, quiet shadow, a warm charcoal darkness far from the window light. The left half of the frame holds no furniture, no tools, no objects, no bright spots and no hard edges, only the bench top fading into darkness and empty shadow: a calm, dark, softly graded area with gentle grain, where a headline will be set in light letters.\n\nTactile editorial photography, one continuous photograph, shallow depth of field toward the left. No text other than what is already on the instrument, no overlays, no frame, no vignette.",
+  "references": ["story-family-opening.png"],
+  "size": "4K",
+  "aspect": "21:9",
+  "sha256": "c6f49496e0b673501dab0dd035b3c9df2500dfde5249de350066cbee4706156c"
+}

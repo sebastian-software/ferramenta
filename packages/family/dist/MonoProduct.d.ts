@@ -1,6 +1,7 @@
 import { type ReactNode } from "react";
 import { type MonoBarRow } from "./MonoChart.js";
-import { type MonoChapterProps, type MonoMagazineHeroProps } from "./MonoMagazine.js";
+import { type MonoMagazineHeroProps } from "./MonoHero.js";
+import { type MonoChapterProps } from "./MonoMagazine.js";
 type Choice = {
     value: string;
     label: string;
@@ -60,8 +61,13 @@ export type MonoProductPageProps = {
         /** Shown after the command and before the guide links, such as the smallest working call. */
         after?: ReactNode;
     } & Pick<MonoChapterProps, "align" | "bridge" | "label" | "lead" | "title" | "tone"> & Pick<MonoInstallProps, "commands">;
+    /** One closing line after the installation, set large, with the way into the guide. */
+    close?: {
+        line: ReactNode;
+        text?: ReactNode;
+    };
     children: ReactNode;
 };
 /** A shared opening and installation chapter around each engine's own story. */
-export declare function MonoProductPage({ hero, guide, install, children, links }: MonoProductPageProps): import("react").JSX.Element;
+export declare function MonoProductPage({ hero, guide, install, close, children, links, }: MonoProductPageProps): import("react").JSX.Element;
 export {};

@@ -109,7 +109,7 @@ function DiagramExample() {
     <MonoChapter
       id="mermaid-example"
       label="A working example"
-      tone="graphite"
+      tone="steel"
       title="Draw the review in three lines."
       lead={
         <>

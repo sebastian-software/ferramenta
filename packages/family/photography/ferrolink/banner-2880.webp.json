@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrolink/story-family-banner.png",
+  "sourceSha256": "b5abc2996cd8377607b6e633a0fb8b87ef81bec8cee13b57d20347954d6af9e6",
+  "width": 2880,
+  "height": 1234,
+  "sha256": "d3176019d40c69910a3839929d84f54273d05db91c69ea32c27cf0457ae31ce4",
+  "encoder": "cwebp -m 6 -q 87"
+}

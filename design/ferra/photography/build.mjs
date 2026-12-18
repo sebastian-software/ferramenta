@@ -20,7 +20,10 @@ for (const product of readdirSync("design/ferra/photography", { withFileTypes: t
   )) {
     const master = `${source}/${file}`;
     const name = file.split("-").at(-1).slice(0, -4);
-    for (const width of [960, 2160]) {
+    // Banners recompose the opening at 21:9 for the top of the page.
+    const banner = name === "banner";
+    const ratio = banner ? 9 / 21 : 9 / 16;
+    for (const width of banner ? [1280, 2880] : [960, 2160]) {
       const dest = `${output}/${name}-${width}.webp`;
       execFileSync("cwebp", [
         "-quiet",
@@ -30,7 +33,7 @@ for (const product of readdirSync("design/ferra/photography", { withFileTypes: t
         "87",
         "-resize",
         String(width),
-        String((width * 9) / 16),
+        String(Math.round(width * ratio)),
         master,
         "-o",
         dest,
@@ -39,7 +42,7 @@ for (const product of readdirSync("design/ferra/photography", { withFileTypes: t
         master,
         sourceSha256: digest(master),
         width,
-        height: (width * 9) / 16,
+        height: Math.round(width * ratio),
         sha256: digest(dest),
         encoder: "cwebp -m 6 -q 87",
       };

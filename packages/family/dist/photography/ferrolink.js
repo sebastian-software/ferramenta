@@ -1,5 +1,7 @@
 import audit2160 from "../../photography/ferrolink/audit-2160.webp";
 import audit960 from "../../photography/ferrolink/audit-960.webp";
+import banner1280 from "../../photography/ferrolink/banner-1280.webp";
+import banner2880 from "../../photography/ferrolink/banner-2880.webp";
 import opening2160 from "../../photography/ferrolink/opening-2160.webp";
 import opening960 from "../../photography/ferrolink/opening-960.webp";
 import paths2160 from "../../photography/ferrolink/paths-2160.webp";
@@ -40,3 +42,5 @@ export const versions = {
     small: versions960,
     alt: "Three cards marked v0, v1 and v2 sit beside the red cable.",
 };
+/** The opening recomposed as a 21:9 banner: the instrument on the right, dark calm space on the left. */
+export const banner = { src: banner2880, small: banner1280 };

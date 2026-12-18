@@ -28,3 +28,8 @@ export declare const check: {
     small: string;
     alt: string;
 };
+/** The opening recomposed as a 21:9 banner: the instrument on the right, dark calm space on the left. */
+export declare const banner: {
+    src: string;
+    small: string;
+};

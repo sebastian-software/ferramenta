@@ -50,6 +50,11 @@ export type MonoArdoSiteProps = {
     components?: Record<string, ElementType>;
     /** The homepage's address, for a site served below a base path; "/" by default. */
     home?: string;
+    /** The homepage's first step, shown as a button in the header; usually `#install`. */
+    start?: {
+        href: string;
+        label?: string;
+    };
     /** Extra classes on the page: the homepage's and the documentation's. */
     homeClassName?: string;
     docsClassName?: string;
@@ -58,4 +63,4 @@ export type MonoArdoSiteProps = {
  * An engine site's whole shell on Monografie: homepage and documentation.
  * Search stays in the header on every page; documentation adds its menu.
  */
-export declare function MonoArdoSite({ product, name, release, links, repository, footer, sections, groups, components, home: homeHref, homeClassName, docsClassName, }: MonoArdoSiteProps): import("react").JSX.Element;
+export declare function MonoArdoSite({ product, name, release, links, repository, footer, sections, groups, components, home: homeHref, start, homeClassName, docsClassName, }: MonoArdoSiteProps): import("react").JSX.Element;

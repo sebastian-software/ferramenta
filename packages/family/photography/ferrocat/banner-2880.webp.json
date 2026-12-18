@@ -1,0 +1,8 @@
+{
+  "master": "design/ferra/photography/ferrocat/story-family-banner.png",
+  "sourceSha256": "cd6e866bdb59109c78674db5fef8a6138a9865d9346baba6cf17bcc3aaff6094",
+  "width": 2880,
+  "height": 1234,
+  "sha256": "cd1c5bf66ed42478a0331924b674cc7ea1b1076344cf83cd51c08cc3ee0cbf34",
+  "encoder": "cwebp -m 6 -q 87"
+}

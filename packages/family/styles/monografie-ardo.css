@@ -47,7 +47,7 @@
   --ardo-radius-base: 2px;
   --ardo-radius-lg: 2px;
   --ardo-radius-xl: 3px;
-  /* The sticky sidebar and outline clear the 60px steel header. */
+  /* The sticky sidebar and outline clear the 60px header. */
   --ardo-layout-headerHeight: 60px;
 }
 :root.mono-ardo {

@@ -2,9 +2,12 @@
 // cspell:words magick
 /**
  * Exports the Monografie assets into the package: the Blender surface bands
- * (steel for the navigation, rust for small accents) and the Source Serif 4
- * heading faces. No rendering here; the masters come from
- * design/ferra/blender/surfaces.py and the pinned upstream font release.
+ * (steel for the navigation's edge, rust for small accents), the material
+ * surfaces (a pale steel plate and a scraped cast iron plate, Nano Banana 3 photographs whose
+ * light design/ferra/surface-even.py evens out; each covers its area once and
+ * never repeats) and the Source Serif 4 heading faces. No rendering here; the
+ * masters come from design/ferra/blender/surfaces.py, the surfaces' own records
+ * and the pinned upstream font release.
  */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -23,16 +26,20 @@ function magick(args) {
 }
 
 mkdirSync(join(output, "textures"), { recursive: true });
-// The steel's grain is faint; lossy settings below 100 flatten it into blocks.
-for (const [surface, quality] of [
+// The band's grain is faint; lossy settings below 100 flatten it into blocks.
+// The two plates cover whole areas, so they trade detail for weight:
+// the bench is never wider than 1040px, so 1800px covers it at double density.
+for (const [surface, quality, width] of [
   ["steel-fine-strip", "100"],
   ["rust-fine-strip", "86"],
+  ["steel-plate", "70"],
+  ["cast-iron", "74", "1800"],
 ]) {
   const master = join(root, "masters/surfaces", `${surface}.png`);
   const record = JSON.parse(readFileSync(`${master}.json`, "utf8"));
   if (sha256(master) !== record.sha256) throw new Error(`Master provenance mismatch: ${surface}`);
   const file = join(output, "textures", `${surface}.webp`);
-  magick([master, "-quality", quality, file]);
+  magick([master, ...(width ? ["-resize", `${width}x`] : []), "-quality", quality, file]);
   writeFileSync(
     `${file}.json`,
     `${JSON.stringify(

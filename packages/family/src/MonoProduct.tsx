@@ -1,13 +1,8 @@
 import { type ReactNode, useState } from "react";
 
 import { MonoBarChart, type MonoBarRow, MonoTableView, useChoice } from "./MonoChart.js";
-import {
-  MonoChapter,
-  type MonoChapterProps,
-  MonoMagazine,
-  MonoMagazineHero,
-  type MonoMagazineHeroProps,
-} from "./MonoMagazine.js";
+import { MonoMagazineHero, type MonoMagazineHeroProps } from "./MonoHero.js";
+import { MonoActions, MonoChapter, type MonoChapterProps, MonoMagazine } from "./MonoMagazine.js";
 import { MonoAction } from "./MonoParts.js";
 import { MonoFacing, MonoSheet } from "./MonoSpecimens.js";
 
@@ -205,14 +200,63 @@ export type MonoProductPageProps = {
     after?: ReactNode;
   } & Pick<MonoChapterProps, "align" | "bridge" | "label" | "lead" | "title" | "tone"> &
     Pick<MonoInstallProps, "commands">;
+  /** One closing line after the installation, set large, with the way into the guide. */
+  close?: { line: ReactNode; text?: ReactNode };
   children: ReactNode;
 };
 
+/** One large italic line after the installation, with the way into the guide. */
+function ClosingLine({
+  line,
+  text,
+  guide,
+}: { guide: string } & NonNullable<MonoProductPageProps["close"]>) {
+  return (
+    <section className="mono-close">
+      <div className="mono-edition">
+        <p className="mono-close-line">{line}</p>
+        <div>
+          {text != null && <p>{text}</p>}
+          <MonoActions>
+            <MonoAction primary href={guide}>
+              Read the guide
+            </MonoAction>
+          </MonoActions>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** The installation chapter: the commands and the first call lie on a scraped cast iron surface plate. */
+function InstallChapter({
+  install,
+  guide,
+  links,
+}: Pick<MonoProductPageProps, "guide" | "install" | "links">) {
+  const { commands, label, after, ...chapter } = install;
+  return (
+    <MonoChapter {...chapter} id="install" label={label}>
+      <div className="mono-bench">
+        <MonoInstall commands={commands} />
+        {after}
+      </div>
+      {links ?? <a href={guide}>Read the guide&nbsp;→</a>}
+    </MonoChapter>
+  );
+}
+
 /** A shared opening and installation chapter around each engine's own story. */
-export function MonoProductPage({ hero, guide, install, children, links }: MonoProductPageProps) {
+export function MonoProductPage({
+  hero,
+  guide,
+  install,
+  close,
+  children,
+  links,
+}: MonoProductPageProps) {
   const { pitch, ...opening } = hero;
-  const { commands, label, after, ...closing } = install;
-  const hasCommands = commands.length > 0;
+  const hasCommands = install.commands.length > 0;
   return (
     <MonoMagazine>
       <MonoMagazineHero
@@ -229,13 +273,8 @@ export function MonoProductPage({ hero, guide, install, children, links }: MonoP
         {pitch}
       </MonoMagazineHero>
       {children}
-      {hasCommands && (
-        <MonoChapter {...closing} id="install" label={label}>
-          <MonoInstall commands={commands} />
-          {after}
-          {links ?? <a href={guide}>Read the guide&nbsp;→</a>}
-        </MonoChapter>
-      )}
+      {hasCommands && <InstallChapter install={install} guide={guide} links={links} />}
+      {close !== undefined && <ClosingLine {...close} guide={guide} />}
     </MonoMagazine>
   );
 }

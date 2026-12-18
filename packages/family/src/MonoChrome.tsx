@@ -28,7 +28,7 @@ export type MonoHeaderProps = {
   /** The page's main links, each a keyed element; they fold into a menu on narrow screens. */
   links: ReactElement[];
   navLabel?: string;
-  /** The current release, shown as an inset tag. */
+  /** The current release, shown as a quiet version number. */
   release?: string;
   /** Controls that stay visible at every width, such as search. */
   actions?: ReactNode;
@@ -36,6 +36,8 @@ export type MonoHeaderProps = {
   repository?: string;
   /** Where the family link leads; ferramenta.dev by default, `null` on the family site itself. */
   familyHref?: null | string;
+  /** The page's first step, set as a small enamel button at the end of the row. */
+  start?: { href: string; label?: string };
 };
 
 /** Menu state that closes on Escape, on a click outside or on a link, and when the screen widens. */
@@ -105,9 +107,15 @@ function MonoMenu({ id, links, navLabel, release, familyHref }: MenuProps) {
   );
 }
 
-/** Controls at the end of the row, visible at every width: search, a menu, GitHub's mark. */
-function HeaderActions({ actions, repository }: Pick<MonoHeaderProps, "actions" | "repository">) {
-  if ((actions === undefined || actions === null) && repository === undefined) return null;
+/** Controls at the end of the row: search, a menu, GitHub's mark and the first step. */
+function HeaderActions({
+  actions,
+  repository,
+  start,
+}: Pick<MonoHeaderProps, "actions" | "repository" | "start">) {
+  if ((actions === undefined || actions === null) && repository === undefined && !start) {
+    return null;
+  }
   return (
     <div className="mono-header-actions">
       {actions}
@@ -118,11 +126,16 @@ function HeaderActions({ actions, repository }: Pick<MonoHeaderProps, "actions" 
           </svg>
         </a>
       )}
+      {start && (
+        <a className="mono-header-start" href={start.href}>
+          {start.label ?? "Get started"}
+        </a>
+      )}
     </div>
   );
 }
 
-/** The steel navigation bar. Its links fold into a menu below 961px. */
+/** The navigation bar: paper with a brushed steel edge. Its links fold into a menu below 961px. */
 export function MonoHeader({
   product,
   home,
@@ -132,6 +145,7 @@ export function MonoHeader({
   actions,
   repository,
   familyHref = "https://ferramenta.dev",
+  start,
 }: MonoHeaderProps) {
   const { open, setOpen, headerRef, buttonRef } = useMenu();
   const menuId = useId();
@@ -162,7 +176,7 @@ export function MonoHeader({
           release={release}
           familyHref={familyHref}
         />
-        <HeaderActions actions={actions} repository={repository} />
+        <HeaderActions actions={actions} repository={repository} start={start} />
       </div>
     </header>
   );

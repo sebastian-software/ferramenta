@@ -1,0 +1,13 @@
+{
+  "generatedWith": "Nano Banana 3 (gemini-nano-banana-3) photograph, light evened by design/ferra/surface-even.py",
+  "construction": "design/ferra/surface-even.py",
+  "constructionSha256": "3f98bc03abb6c0f587251d8bae0a8c4ebac8c4a0a9a3c3c21345f75ec1d489a4",
+  "arguments": "2400 226,223,217 0.9",
+  "role": "Pale brushed steel plate for chapters set on tone=\"steel\": one large photograph stretched over the whole chapter (cover, no repeat), light enough for ink.",
+  "source": "design/ferra/masters/surfaces/steel-plate-source.png",
+  "sourceSha256": "8ea69eb7ac05395bf0ffd6b2f9a0fb6772d434b91d730145f494393f7c3ea96c",
+  "geometry": "2400x1350",
+  "sha256": "84cdd54b5e2cf44ca7a66986f9e3a7824fad0d708cc1420a322317329db609c9",
+  "createdAt": "2026-12-17",
+  "prompt": "Top-down photograph of a flat satin-brushed stainless steel plate that fills the entire frame edge to edge, 16:9. Very fine, dense, straight brushing running horizontally across the whole width, a light neutral warm grey like weathered aluminum, low contrast but clearly metallic. The surface is perfectly clean and uniform: no fingerprints, no smudges, no stains, no spots, no blotches, no circles, no patches of different tone. Only the brushing grain and a very few hairline scratches. Even diffuse overhead studio light with no hotspot, no reflection of the room and no falloff toward the edges, identical exposure in every corner. No holes, no edges, no rivets, no objects. Tactile material photography, sharp throughout."
+}

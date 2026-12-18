@@ -61,3 +61,33 @@ small editorial parts, not through size.
 The animated thread, tilted notes, the floating header and colored fields of
 the Palamedes site stay with Palamedes: the steel band, paper and graphite
 remain Monografie's.
+
+## Banner opening, paper header and materials · 2026-12-17
+
+A review of the engine pages found the steel band dated: a gradient with gloss
+and shadow, a release tag that looked like an input field and a family link
+that competed with the product's name. The boxed opening photograph and the
+inverted graphite chapters held the pages back as well. The owner chose a paper
+header with a steel edge, a banner opening and material instead of inversion.
+
+- The header is paper, nearly opaque with a light blur, above a 3px edge of the
+  rendered steel. The release is a quiet version number; the family link is a
+  step quieter than the product's name. A homepage may add a small enamel
+  "Get started" button through `start`.
+- The opening photograph runs across the window as a 21:9 banner. Each product
+  gets a banner master from Nano Banana 3, recomposed from its opening master:
+  the instrument in the right half and a dark, quiet left side where the words
+  stand in light letters, so no text and no overlay lies on the instrument. A
+  photograph that fades out toward the paper was tried and rejected. The promise is the page's
+  heading; the product's name leads the line above it. This supersedes "the
+  product name stays the largest line on the page" above.
+- Up to four proven figures follow the banner, each linked to its chapter.
+- From 1100px a chapter head spans the spread: the heading in one column and
+  the lead in the other.
+- The page never inverts. `tone="steel"` lays a chapter on a pale brushed steel
+  plate, and `graphite` renders as steel. The installation's commands lie on a
+  scraped cast iron surface plate. The questions chapter rests on a sheet, and
+  `close` ends the page with one large line and the way into the guide.
+- The primary action is an enamel plate with a dark rim, a glazed top light and
+  ink lettering; the secondary action is a paper plate in a steel rim. The rust
+  patina stays on the engine's own bar.

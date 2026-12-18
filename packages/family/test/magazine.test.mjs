@@ -126,6 +126,7 @@ test("the product template connects the opening to installation without a runtim
     "product template",
   );
   assert.doesNotMatch(html, /mono-seg/);
+  assert.match(html, /class="mono-bench"/u);
 });
 
 test("demos keep markup in source text literal", () => {

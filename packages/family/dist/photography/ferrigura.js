@@ -1,3 +1,5 @@
+import banner1280 from "../../photography/ferrigura/banner-1280.webp";
+import banner2880 from "../../photography/ferrigura/banner-2880.webp";
 import check2160 from "../../photography/ferrigura/check-2160.webp";
 import check960 from "../../photography/ferrigura/check-960.webp";
 import draft2160 from "../../photography/ferrigura/draft-2160.webp";
@@ -40,3 +42,5 @@ export const check = {
     small: check960,
     alt: "A magnifier reveals a slight offset between the red and black outlines of the Review box.",
 };
+/** The opening recomposed as a 21:9 banner: the instrument on the right, dark calm space on the left. */
+export const banner = { src: banner2880, small: banner1280 };

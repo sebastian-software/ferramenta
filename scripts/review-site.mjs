@@ -126,40 +126,59 @@ async function reviewHeaderAlignment(page, origin) {
   }
 }
 
-/** Resize the same page so the picture must respond without a reload. */
+const BANNER_FRAME = `(() => {
+  const box = (selector) => document.querySelector(selector).getBoundingClientRect();
+  const [header, banner, photo, spread, copy, actions] = ['.mono-header', '.mono-banner',
+    '.mono-banner-photo', '.mono-banner-in', '.mono-banner-copy', '.mono-banner-copy .mono-actions'].map(box);
+  return { window: document.documentElement.clientWidth, header: header.bottom, banner: { top: banner.top, bottom: banner.bottom },
+    photo: { left: photo.left, width: photo.width, height: photo.height, bottom: photo.bottom },
+    spread: spread.width, copy: { top: copy.top, right: copy.right, bottom: copy.bottom }, actionsBottom: actions.bottom };
+})()`;
+
+/** On a phone the picture stands alone at 4:3 and the copy follows it on paper. */
+function expectPhoneBanner(frame, label) {
+  expect(
+    Math.abs((frame.photo.width * 3) / 4 - frame.photo.height) < 1,
+    `${label}: distorted phone picture`,
+  );
+  expect(frame.copy.top >= frame.photo.bottom, `${label}: phone copy must follow the picture`);
+}
+
+/** From 761px the copy lies on the banner's calm left half, its links above the fold. */
+function expectWideBanner(frame, label, [width, height]) {
+  expect(
+    frame.copy.top >= frame.banner.top && frame.copy.bottom <= frame.banner.bottom,
+    `${label}: copy must stay on the banner`,
+  );
+  expect(frame.copy.right <= width / 2, `${label}: copy must stay on the calm left side`);
+  if (width >= 961) expect(frame.actionsBottom <= height, `${label}: opening links below the fold`);
+  if (width === 1400) expect(frame.spread <= 1150, `${label}: desktop margins too narrow`);
+  if (width === 1920) expect(frame.spread === 1400, `${label}: full spread unavailable`);
+}
+
+/** Resize the same page so the banner must respond without a reload. */
 async function reviewSpread(page, origin) {
   await page.open(`${origin}/kit/product/`);
   let previous = 0;
-  for (const [width, height] of [
+  for (const size of [
     [390, 844],
     [844, 390],
     [1400, 720],
     [1400, 900],
     [1920, 1080],
   ]) {
-    await page.viewport(width, height);
-    const frame = await page.evaluate(`(() => {
-      const photo = document.querySelector('.mono-hero-art img').getBoundingClientRect();
-      const header = document.querySelector('.mono-header').getBoundingClientRect();
-      const title = document.querySelector("h1").getBoundingClientRect();
-      const actions = document.querySelector(".mono-hero-art + .mono-spread .mono-actions").getBoundingClientRect();
-      return { titleLeft:title.left, right: photo.right, actionsBottom:actions.bottom, spread:document.querySelector(".mono-edition").getBoundingClientRect().width, top: photo.top, bottom: photo.bottom,
-        width: photo.width, height: photo.height, header: header.bottom };
-    })()`);
-    const label = `Opening at ${width} × ${height}`;
+    await page.viewport(...size);
+    const frame = await page.evaluate(BANNER_FRAME);
+    const label = `Opening at ${size.join(" × ")}`;
+    expect(Math.abs(frame.banner.top - frame.header) < 1, `${label}: banner must meet the header`);
     expect(
-      frame.top >= frame.header + 28 && frame.bottom <= height,
-      `${label}: picture too close to the header or outside the visible area`,
+      frame.photo.left === 0 && Math.abs(frame.photo.width - frame.window) < 1,
+      `${label}: banner must span the window`,
     );
-    expect(Math.abs((frame.width * 9) / 16 - frame.height) < 1, `${label}: distorted picture`);
-    expect(frame.width > previous, `${label}: picture did not expand with the window`);
-    if (width >= 961) {
-      expect(frame.right < frame.titleLeft, `${label}: title must sit beside the picture`);
-      expect(frame.actionsBottom <= height, `${label}: opening links below the fold`);
-    }
-    if (width === 1400) expect(frame.spread <= 1150, `${label}: desktop margins too narrow`);
-    if (width === 1920) expect(frame.spread === 1400, `${label}: full spread unavailable`);
-    previous = frame.width;
+    expect(frame.photo.width >= previous, `${label}: banner did not expand with the window`);
+    if (size[0] <= 760) expectPhoneBanner(frame, label);
+    else expectWideBanner(frame, label, size);
+    previous = frame.photo.width;
   }
 }
 
@@ -168,7 +187,7 @@ async function reviewComponents(page, origin) {
   await page.open(`${origin}/kit/components/`);
   expect(
     await page.evaluate(
-      `document.querySelector('.mono-hero-art img').closest('button, a') === null`,
+      `document.querySelector('.mono-banner-photo').closest('button, a') === null`,
     ),
     "The opening photograph should be static",
   );
@@ -246,7 +265,7 @@ async function reviewCatalog(page, origin) {
   );
   expect(products.length > 0, "Empty catalog");
   const previews = new Set([
-    await page.evaluate("document.querySelector('.mono-hero-art img').src"),
+    await page.evaluate("document.querySelector('.mono-banner-photo').currentSrc"),
   ]);
   for (const product of products) {
     const id = JSON.stringify(product);
@@ -254,10 +273,10 @@ async function reviewCatalog(page, origin) {
       `document.querySelector('.mono-tool-picker [data-product="' + ${id} + '"]').closest('button').click()`,
     );
     const preview = await page.evaluate(`(async () => {
-      const art = document.querySelector('.mono-hero-art');
-      const image = art.querySelector('img');
+      const banner = document.querySelector('.mono-banner');
+      const image = banner.querySelector('.mono-banner-photo');
       await image.decode();
-      return {product: art.dataset.product, src: image.src, alt: image.alt};
+      return {product: banner.dataset.product, src: image.currentSrc, alt: image.alt};
     })()`);
     expect(
       preview.product === product && preview.alt && preview.src,
