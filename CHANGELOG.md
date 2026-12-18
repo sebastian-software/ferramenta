@@ -1,5 +1,51 @@
 # Changelog
 
+## [3.1.0](https://github.com/sebastian-software/ferramenta/compare/ferramenta-v3.0.0...ferramenta-v3.1.0) (2026-12-18)
+
+
+### Features
+
+* add a file tree and Ferralk archive photography ([#189](https://github.com/sebastian-software/ferramenta/issues/189)) ([7a639f2](https://github.com/sebastian-software/ferramenta/commit/7a639f2bf6058e3817f1b345e1145e299c6234e4))
+* **catalog:** list Ferrisma under its published name ([#172](https://github.com/sebastian-software/ferramenta/issues/172)) ([f8f48f7](https://github.com/sebastian-software/ferramenta/commit/f8f48f77283573754933d4f318fd2880b9c57aa4))
+* **family:** add an accessible image comparison and Ferrisma darkroom photographs ([d9c5b83](https://github.com/sebastian-software/ferramenta/commit/d9c5b839ea682556107ed45c9a78a4728576aa02))
+* **family:** add an image comparison slider and Ferrisma darkroom photographs ([8626fb8](https://github.com/sebastian-software/ferramenta/commit/8626fb8106eb09cc97221d6bd0ed7be6c2246e1d))
+* **family:** add an image comparison slider and Ferrisma darkroom photographs ([#191](https://github.com/sebastian-software/ferramenta/issues/191)) ([8626fb8](https://github.com/sebastian-software/ferramenta/commit/8626fb8106eb09cc97221d6bd0ed7be6c2246e1d))
+* **family:** add Ferrixel, an experimental image pipeline ([#157](https://github.com/sebastian-software/ferramenta/issues/157)) ([d37a095](https://github.com/sebastian-software/ferramenta/commit/d37a09525f01cd996e5110382e2ca21671e11134))
+* **family:** give magazine chapters calmer headings and editorial parts ([#196](https://github.com/sebastian-software/ferramenta/issues/196)) ([e36643c](https://github.com/sebastian-software/ferramenta/commit/e36643cfa13dd6b5f1e054de06c83d2c75c9ed4c))
+* **family:** open on a banner, never invert, and lay chapters on steel and iron ([#197](https://github.com/sebastian-software/ferramenta/issues/197)) ([1498f57](https://github.com/sebastian-software/ferramenta/commit/1498f57d53bdefc045e73538f454732389d8872f))
+* **family:** pair specimens as two panels with a flow arrow ([#199](https://github.com/sebastian-software/ferramenta/issues/199)) ([cbfbd4f](https://github.com/sebastian-software/ferramenta/commit/cbfbd4f53781080ed81c2a55a2ed0306856f8d1e))
+* **family:** render Ferriki tokens in interactive examples and the kit ([#193](https://github.com/sebastian-software/ferramenta/issues/193)) ([c3e6de6](https://github.com/sebastian-software/ferramenta/commit/c3e6de6414d9124ce9486f070c72d217d598d7a4))
+* **family:** use different header widths for homepages and documentation ([#192](https://github.com/sebastian-software/ferramenta/issues/192)) ([c97d900](https://github.com/sebastian-software/ferramenta/commit/c97d900eadd274527bb308490fc9c3a072643150))
+* fit magazine spreads to both viewport dimensions ([#182](https://github.com/sebastian-software/ferramenta/issues/182)) ([5923d11](https://github.com/sebastian-software/ferramenta/commit/5923d11e3a1305a0bb0b4d5a24901b685c6c7495))
+* follow Ferromark from manuscript to finished proof ([#181](https://github.com/sebastian-software/ferramenta/issues/181)) ([1a7fe51](https://github.com/sebastian-software/ferramenta/commit/1a7fe51ba715de28fe9f79fe5ddc889a24a1f940))
+* illustrate Ferrigura with a drafting board and outline stamps ([#188](https://github.com/sebastian-software/ferramenta/issues/188)) ([0888dea](https://github.com/sebastian-software/ferramenta/commit/0888dea43eb52052aa478b61ff8e5a449430b537))
+* launch the Ferramenta magazine homepage and React component gallery ([#175](https://github.com/sebastian-software/ferramenta/issues/175)) ([ccb39a5](https://github.com/sebastian-software/ferramenta/commit/ccb39a595d318e2363c76aa4365edae904105dc2))
+* pair each instrument with its pitch on wide screens ([#194](https://github.com/sebastian-software/ferramenta/issues/194)) ([5ad11c7](https://github.com/sebastian-software/ferramenta/commit/5ad11c73a7d246ff661ec272b9ee346fccdb79f2))
+* share a responsive feature matrix for engine comparisons ([#177](https://github.com/sebastian-software/ferramenta/issues/177)) ([a4971bb](https://github.com/sebastian-software/ferramenta/commit/a4971bbd0790c07268fe854aa53f45cbd3e72ebf))
+* share a source comparison and Ferriki’s ink series ([#184](https://github.com/sebastian-software/ferramenta/issues/184)) ([5dd8b7a](https://github.com/sebastian-software/ferramenta/commit/5dd8b7a97f130eaf9171b987f93274e016ff50d6))
+* share Ferrocat’s catalog photography ([#185](https://github.com/sebastian-software/ferramenta/issues/185)) ([65470de](https://github.com/sebastian-software/ferramenta/commit/65470de559296241bc0d97135fcbaecdc33f2835))
+* share numbered source lines and Ferrolink switchboard photography ([#190](https://github.com/sebastian-software/ferramenta/issues/190)) ([86224f0](https://github.com/sebastian-software/ferramenta/commit/86224f06e391dc373aac693fd9f66afb48e01867))
+* share product homepage components and a working template ([#176](https://github.com/sebastian-software/ferramenta/issues/176)) ([10adfcc](https://github.com/sebastian-software/ferramenta/commit/10adfcc2159c0a6496f6f355849bcbfb5bf34331))
+* share the Ferromark typesetting press photograph ([#180](https://github.com/sebastian-software/ferramenta/issues/180)) ([5bdcf50](https://github.com/sebastian-software/ferramenta/commit/5bdcf50714d4d9bbfaf79c14f66d33bc2f6e780c))
+* share the paper syntax theme and Ferrigura drafting series ([#187](https://github.com/sebastian-software/ferramenta/issues/187)) ([59d466c](https://github.com/sebastian-software/ferramenta/commit/59d466c692997f816592c9aa4fa934d2f0cc8217))
+* share workshop photography and Ferroni’s reader series ([#178](https://github.com/sebastian-software/ferramenta/issues/178)) ([0381cdb](https://github.com/sebastian-software/ferramenta/commit/0381cdb40e955a755da98fb3fd3ccb650bf432da))
+* show workshop portraits throughout the Ferramenta site ([#183](https://github.com/sebastian-software/ferramenta/issues/183)) ([8d4bbf2](https://github.com/sebastian-software/ferramenta/commit/8d4bbf23ad62cf5e54799641b67cef16891a2eda))
+* **site:** show highlighted Mermaid on the homepage ([#168](https://github.com/sebastian-software/ferramenta/issues/168)) ([5240b7b](https://github.com/sebastian-software/ferramenta/commit/5240b7b4a73eae43dd743a2f48097beb06953663))
+* use the illustrated product icons in Monografie headers and footers ([#179](https://github.com/sebastian-software/ferramenta/issues/179)) ([bc483df](https://github.com/sebastian-software/ferramenta/commit/bc483df1706f6f7bb980f268b880ef07a8fb9e51))
+
+
+### Bug Fixes
+
+* **catalog:** align claims with published engine interfaces ([bfb7203](https://github.com/sebastian-software/ferramenta/commit/bfb7203f5178b657d565884c191b8152c121b1e8))
+* **catalog:** align claims with published engine interfaces ([ac52e12](https://github.com/sebastian-software/ferramenta/commit/ac52e126b40792c5957a97fba8eae4b736e56a4c))
+* **catalog:** keep two editorial notes for Ferrigura ([561c1ac](https://github.com/sebastian-software/ferramenta/commit/561c1acba0eb4625a8666f7ed840fcf15571894d))
+* **docs:** refresh accessible table names on content changes ([#173](https://github.com/sebastian-software/ferramenta/issues/173)) ([68eb657](https://github.com/sebastian-software/ferramenta/commit/68eb6571a6e704aa1282159fb479355dbb9ed5e0))
+* **family:** show the header's start button from 1280px ([#198](https://github.com/sebastian-software/ferramenta/issues/198)) ([9184fa7](https://github.com/sebastian-software/ferramenta/commit/9184fa71f1ca9a35b82fc0ec004f71b7fc08a1a2))
+* keep link arrows with the final word across Monografie ([#186](https://github.com/sebastian-software/ferramenta/issues/186)) ([64c3513](https://github.com/sebastian-software/ferramenta/commit/64c3513826221ef63177c5d2626a4391990c51db))
+* **native:** use public registry for consumer proof ([#165](https://github.com/sebastian-software/ferramenta/issues/165)) ([1ecd192](https://github.com/sebastian-software/ferramenta/commit/1ecd192198f9916abf5911b3b4f98d8223fbd49d))
+* preserve release observation freshness ([#166](https://github.com/sebastian-software/ferramenta/issues/166)) ([e9b1225](https://github.com/sebastian-software/ferramenta/commit/e9b12256405f97c2ec0578a3a3640d9eac6e19b8))
+* show the Ferromark proof from the printer’s perspective ([#195](https://github.com/sebastian-software/ferramenta/issues/195)) ([81d3718](https://github.com/sebastian-software/ferramenta/commit/81d371832dd241d55949142c9d1f3b372e4755cd))
+
 ## [3.0.0](https://github.com/sebastian-software/ferramenta/compare/ferramenta-v2.0.0...ferramenta-v3.0.0) (2026-11-10)
 
 
