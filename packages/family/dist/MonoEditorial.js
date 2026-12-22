@@ -9,6 +9,10 @@ export function MonoInterlude({ src, small, alt }) {
 export function MonoPhotoSheet({ photo, side = "right", label, meta, children, }) {
     return (_jsxs("figure", { className: "mono-photo-sheet", "data-side": side, children: [_jsx(MonoPhotograph, { src: photo.src, small: photo.small, alt: photo.alt, placement: "side" }), _jsx(MonoSheet, { label: label, meta: meta, children: children })] }));
 }
+/** Text on the left with a small illustration on the right; it follows the text on phones. */
+export function MonoBeside({ figure, children }) {
+    return (_jsxs("div", { className: "mono-beside", children: [_jsx("div", { children: children }), _jsx("div", { className: "mono-beside-figure", children: figure })] }));
+}
 /** A short note beside the main thread: a label, two or three sentences and a way on. */
 export function MonoAside({ label, children, links }) {
     return (_jsxs("div", { className: "mono-aside", children: [_jsx("h3", { children: label }), children, links != null && _jsx("div", { className: "mono-aside-links", children: links })] }));

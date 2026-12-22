@@ -17,6 +17,13 @@ export type MonoPhotoSheetProps = {
 };
 /** A specimen laid over the lower edge of a photograph, like a proof on the press bed. */
 export declare function MonoPhotoSheet({ photo, side, label, meta, children, }: MonoPhotoSheetProps): import("react").JSX.Element;
+export type MonoBesideProps = {
+    /** The illustration, such as an image, an SVG or a `MonoSheet` with one; at most 240px high. */
+    figure: ReactNode;
+    children: ReactNode;
+};
+/** Text on the left with a small illustration on the right; it follows the text on phones. */
+export declare function MonoBeside({ figure, children }: MonoBesideProps): import("react").JSX.Element;
 export type MonoAsideProps = {
     label: ReactNode;
     children: ReactNode;

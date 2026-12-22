@@ -81,7 +81,11 @@ export type MonoChapterProps = {
   lead?: ReactNode;
   /** One sentence in italics that carries the reader over from the previous chapter. */
   bridge?: ReactNode;
-  /** Which side of the spread the heading takes when there is no photograph. */
+  /**
+   * Kept for existing pages: `end` renders as `start`. Every chapter head has
+   * its heading on the left, so headings share one edge down the page.
+   */
+  // eslint-disable-next-line react/no-unused-props -- still accepted, so existing pages keep compiling
   align?: "end" | "start";
   /**
    * The chapter's ground. `steel` lays it on a pale brushed plate to change the
@@ -115,7 +119,6 @@ export function MonoChapter({
   lead,
   bridge,
   photo,
-  align = "start",
   tone = "paper",
   children,
 }: MonoChapterProps) {
@@ -125,7 +128,6 @@ export function MonoChapter({
       className="mono-chapter"
       id={id}
       data-tone={tone === "sheet" ? "paper" : tone === "graphite" ? "steel" : tone}
-      data-align={photo ? undefined : align}
     >
       <div className="mono-edition">
         {photo ? (

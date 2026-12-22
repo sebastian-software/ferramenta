@@ -93,3 +93,23 @@ header with a steel edge, a banner opening and material instead of inversion.
 - The primary action is an enamel plate with a dark rim, a glazed top light and
   ink lettering; the secondary action is a paper plate in a steel rim. The rust
   patina stays on the engine's own bar.
+
+## Headings in two lines and one gutter · 2026-12-22
+
+The banner's heading was set at 60px in a 419px column on a 1,440px window, so
+most of the family's promises broke over three lines. Chapter heads, pairs,
+notes, figures and photographs each had a gutter of their own, and the right
+column started at a different place in every row. Mirrored heads added a third edge.
+
+- The banner's heading is smaller (`banner` in DESIGN.md) and its column wider,
+  up to where the instrument begins; the pitch keeps its measure. Chapter
+  headings step down with it (`chapter`), with and without a photograph alike.
+  A promise of up to about 45 characters takes at most two lines from 761px up.
+- `--mono-gutter` is the one gutter of the magazine, `--mono-chapter-gap` the one
+  distance between a chapter's rows. A site can set either on its page.
+- A chapter's photograph and text take equal columns. The text gains the width
+  its heading needs.
+- Every chapter head stands on the left. This supersedes "either side of the
+  spread" above. `align="end"` stays in the API and renders as `start`, as
+  `graphite` renders as steel. Remove the prop with the next major version.
+- `MonoBeside` sets a small illustration beside the text it explains.

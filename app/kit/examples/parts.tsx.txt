@@ -1,7 +1,13 @@
 import {
-  MonoAside, MonoAsides, MonoFigures, MonoInterlude, MonoPhotoSheet, MonoQuestions,
+  MonoAside, MonoAsides, MonoBeside, MonoFigures, MonoInterlude, MonoPhotoSheet, MonoQuestions,
+  MonoSheet,
 } from "ferramenta-family/monografie";
 import { opening, velocity } from "ferramenta-family/photography/ferroni";
+
+<MonoBeside figure={<MonoSheet label="Kitchen scale"><img src="/scale.svg" alt="453.6 g" /></MonoSheet>}>
+  <h3>Round at the end</h3>
+  <p>Keep the full value while you scale the recipe.</p>
+</MonoBeside>
 
 <MonoAsides>
   <MonoAside label="Exact factors" links={<a href="/guide/">Units</a>}>

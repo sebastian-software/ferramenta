@@ -15,7 +15,7 @@ export { MonoFooter, type MonoFooterProps, MonoHeader, type MonoHeaderProps, Mon
 export { MonoCoverage, type MonoCoverageProps } from "./MonoCoverage.js";
 export { MonoCode, MonoCodePair, type MonoCodeProps, MonoDiagram, MonoRenderedCode, type MonoRenderedCodeProps, MonoSyntax, } from "./MonoDocsCode.js";
 export { MonoArticle, type MonoArticleProps, type MonoBar, MonoBars, type MonoBarsProps, MonoChoices, MonoColumns, MonoExample, MonoFeatureGrid, MonoMeasured, MonoMedia, MonoSelect, MonoSteps, MonoTabs, MonoToggle, } from "./MonoDocsParts.js";
-export { MonoAside, type MonoAsideProps, MonoAsides, MonoFigures, type MonoFiguresProps, MonoInterlude, type MonoInterludeProps, MonoPhotoSheet, type MonoPhotoSheetProps, MonoQuestions, type MonoQuestionsProps, } from "./MonoEditorial.js";
+export { MonoAside, type MonoAsideProps, MonoAsides, MonoBeside, type MonoBesideProps, MonoFigures, type MonoFiguresProps, MonoInterlude, type MonoInterludeProps, MonoPhotoSheet, type MonoPhotoSheetProps, MonoQuestions, type MonoQuestionsProps, } from "./MonoEditorial.js";
 export { MonoApplications, MonoEngineCatalog, type MonoEngineCatalogProps, MonoWorkshop, } from "./MonoFamily.js";
 export { MonoFeatureMatrix, type MonoFeatureMatrixProps } from "./MonoFeatureMatrix.js";
 export { type MonoFileEntry, MonoFileTree, type MonoFileTreeProps } from "./MonoFileTree.js";

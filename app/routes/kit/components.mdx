@@ -19,7 +19,9 @@ import mermaidExample from "../../data/review.mmd";
 import {
   MonoAside,
   MonoAsides,
+  MonoBeside,
   MonoFigures,
+  MonoSheet,
   MonoQuestions,
   MonoMagazine,
   MonoPhotograph,
@@ -49,6 +51,7 @@ import pickerSource from "../../kit/IconSpecimen.tsx?syntax";
 import productSource from "../../kit/ProductExample.tsx?syntax";
 import chartSource from "../../kit/SpeedChart.tsx?syntax";
 import { SpeedChart } from "../../kit/SpeedChart";
+import { RoundingSketch } from "../../kit/RoundingSketch";
 import { SAMPLE } from "../../kit/sample";
 
 export const meta = () => [{ title: "Homepage components — Ferramenta" }];
@@ -90,7 +93,7 @@ export default MonoMagazine;
       <pre tabIndex={0}><code><MonoSyntax html={switchSource} /></code></pre>
     </MonoDisclosure>
   </MonoChapter>
-  <MonoChapter id="chapters" label="MonoChapter" title="Give each idea room" bridge="One sentence in italics carries the reader over from the chapter before." lead="Chapters stand on paper; a steel plate pauses for a demonstration, and the page never inverts. The heading, its label and the introduction share one column on either side of the spread, then the chapter's material opens the full width. A chapter with a photograph runs it to the window edge.">
+  <MonoChapter id="chapters" label="MonoChapter" title="Give each idea room" bridge="One sentence in italics carries the reader over from the chapter before." lead="Chapters stand on paper; a steel plate pauses for a demonstration, and the page never inverts. The heading stands on the left and the introduction beside it, on the same two columns as the material below. A chapter with a photograph runs it to the window edge.">
     <MonoDisclosure summary="Use a chapter in MDX">
       <pre tabIndex={0}><code><MonoSyntax html={chapterSource} /></code></pre>
     </MonoDisclosure>
@@ -103,11 +106,23 @@ export default MonoMagazine;
 
 <MonoChapter
   id="parts"
-  label="MonoAsides · MonoFigures · MonoQuestions"
-  align="end"
+  label="MonoBeside · MonoAsides · MonoFigures · MonoQuestions"
   title="Small parts between the large ones."
-  lead="Notes beside the main thread, a row of facts and the questions that belong to no single chapter. The product example also shows MonoInterlude and MonoPhotoSheet."
+  lead="A small illustration beside its text, notes beside the main thread, a row of facts and the questions that belong to no single chapter. The product example also shows MonoInterlude and MonoPhotoSheet."
 >
+  <MonoBeside
+    figure={
+      <MonoSheet label="Kitchen scale" meta="round(1)">
+        <RoundingSketch />
+      </MonoSheet>
+    }
+  >
+    <h3>Keep the illustration small</h3>
+
+    MonoBeside sets text on the left and a drawing on the right, at most 240 pixels high. The
+    drawing shows the look at a glance. Use MonoFacing when readers compare two results in detail.
+
+  </MonoBeside>
   <MonoAsides>
     <MonoAside label="A short label" links={<a href="/kit/product/">The product example</a>}>
       Two or three sentences that a reader can skip without losing the thread.

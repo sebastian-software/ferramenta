@@ -44,11 +44,17 @@ typography:
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "-0.03em"
+  banner:
+    fontFamily: "Source Serif 4 Subhead, Georgia, serif"
+    fontSize: "clamp(34px, 3.4vw, 56px)"
+    fontWeight: 600
+    lineHeight: 1.06
+    letterSpacing: "-0.022em"
   chapter:
     fontFamily: "Source Serif 4 Subhead, Georgia, serif"
-    fontSize: "clamp(31px, 3.4cqi, 46px)"
+    fontSize: "clamp(28px, 3.1cqi, 42px)"
     fontWeight: 600
-    lineHeight: 1.1
+    lineHeight: 1.12
     letterSpacing: "-0.015em"
   bridge:
     fontFamily: "Source Serif 4 Subhead, Georgia, serif"
@@ -272,15 +278,19 @@ inside the site's existing `MonoPage`.
 
 Use one `MonoMagazineHero` followed by `MonoChapter` sections. Give each
 chapter a stable anchor, a short label without a number and one idea.
-The chapter heading is quieter than the product name: the label, the
-heading and the introduction share one column, on the left or, with
-`align="end"`, on the right; the chapter's material then takes the full
-width. A chapter with a `photo` runs it to the window edge on its side.
+The chapter heading is quieter than the banner's, and every heading without a
+photograph starts at the left edge; `align="end"` is kept for existing pages
+and renders as `start`. A chapter with a `photo` runs it to the window edge on
+its side. A heading of up to about 45 characters takes at most two lines from
+761px up, in the banner as in a chapter; shorten a longer one before making
+the type smaller.
 Chapters stand on paper; `tone="steel"` lays a chapter on a pale brushed plate
 to pause for a demonstration, at most two or three times a page. The page never
 inverts: `graphite` is kept for existing pages and renders as steel. From 1100px
 a chapter head without a photograph spans the spread, the heading in one column
-and the lead in the other. Open a chapter with a `bridge`, one italic sentence that
+and the lead in the other. Heads, pairs, notes, figures, cards and photographs
+share one gutter (`--mono-gutter`), so rows of two or three columns start on the
+same lines all the way down the page. Rows stand `--mono-chapter-gap` apart. Open a chapter with a `bridge`, one italic sentence that
 carries the reader over from the chapter before. The magazine's spacing comes
 from the chapter's grid: its children keep no outer margins. Use `MonoExampleSwitch`
 for related examples. A `MonoToolPicker` leaves selection state with its
@@ -330,6 +340,9 @@ and exercise it in the gallery before adding site-specific CSS.
   A single command needs no switch. A command's `note` stands below it as a
   caption; `install.after` holds what belongs between the command and the
   guide links, such as the smallest working call per runtime.
+- `MonoBeside` puts a small illustration, at most 240px high, on the right of the
+  text it explains. An illustration shows the look at a glance; only a specimen
+  that readers compare in detail takes the full width.
 - `MonoAsides` sets two to four `MonoAside` notes in a row: a label, two or
   three sentences and a link. Prefer them to a list of terms or a stack of
   disclosures.
