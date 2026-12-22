@@ -52,6 +52,22 @@ export function MonoPhotoSheet({
   );
 }
 
+export type MonoBesideProps = {
+  /** The illustration, such as an image, an SVG or a `MonoSheet` with one; at most 240px high. */
+  figure: ReactNode;
+  children: ReactNode;
+};
+
+/** Text on the left with a small illustration on the right; it follows the text on phones. */
+export function MonoBeside({ figure, children }: MonoBesideProps) {
+  return (
+    <div className="mono-beside">
+      <div>{children}</div>
+      <div className="mono-beside-figure">{figure}</div>
+    </div>
+  );
+}
+
 export type MonoAsideProps = { label: ReactNode; children: ReactNode; links?: ReactNode };
 
 /** A short note beside the main thread: a label, two or three sentences and a way on. */

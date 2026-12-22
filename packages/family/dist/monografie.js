@@ -5,7 +5,7 @@ export { MonoFooter, MonoHeader, MonoPage, } from "./MonoChrome.js";
 export { MonoCoverage } from "./MonoCoverage.js";
 export { MonoCode, MonoCodePair, MonoDiagram, MonoRenderedCode, MonoSyntax, } from "./MonoDocsCode.js";
 export { MonoArticle, MonoBars, MonoChoices, MonoColumns, MonoExample, MonoFeatureGrid, MonoMeasured, MonoMedia, MonoSelect, MonoSteps, MonoTabs, MonoToggle, } from "./MonoDocsParts.js";
-export { MonoAside, MonoAsides, MonoFigures, MonoInterlude, MonoPhotoSheet, MonoQuestions, } from "./MonoEditorial.js";
+export { MonoAside, MonoAsides, MonoBeside, MonoFigures, MonoInterlude, MonoPhotoSheet, MonoQuestions, } from "./MonoEditorial.js";
 export { MonoApplications, MonoEngineCatalog, MonoWorkshop, } from "./MonoFamily.js";
 export { MonoFeatureMatrix } from "./MonoFeatureMatrix.js";
 export { MonoFileTree } from "./MonoFileTree.js";

@@ -55,7 +55,7 @@ function Approach() {
       title="A small change can recolor a whole file."
       lead="Think of a code editor. If a pattern misses the end of a comment, the next hundred lines can turn gray. Your users notice the color. The fix may be buried in a regular expression."
     >
-      <MonoSpread>
+      <MonoSpread layout="balanced">
         <div>
           We start with the behavior people already rely on. We check each engine against the
           original implementation or a format’s conformance tests, then document where the results

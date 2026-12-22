@@ -7,6 +7,7 @@ import {
   IDENTITIES,
   MonoApplications,
   MonoBenchmark,
+  MonoBeside,
   MonoChapter,
   MonoCompare,
   MonoCoverage,
@@ -225,7 +226,7 @@ test("numbered source escapes HTML and marks one-based diagnostic lines", () => 
   assertInOrder(html, ["first", "data-marked", "&lt;img&gt;"], "reported line");
 });
 
-test("a chapter opens with its bridge, label, heading and lead in one column", () => {
+test("a chapter opens with its bridge, label, heading and lead, never mirrored", () => {
   const html = render(MonoChapter, {
     id: "speed",
     label: "Performance",
@@ -240,7 +241,6 @@ test("a chapter opens with its bridge, label, heading and lead in one column", (
     html,
     [
       'data-tone="paper"',
-      'data-align="end"',
       'class="mono-chapter-head"',
       'class="mono-bridge">Correct first.',
       'class="mono-folio">Performance',
@@ -249,6 +249,16 @@ test("a chapter opens with its bridge, label, heading and lead in one column", (
       "Chart",
     ],
     "chapter head",
+  );
+  assert.doesNotMatch(html, /data-align/u);
+});
+
+test("an illustration follows the text it stands beside", () => {
+  const html = render(MonoBeside, { figure: "Drawing", children: "Explanation" });
+  assertInOrder(
+    html,
+    ['class="mono-beside"', "Explanation", 'class="mono-beside-figure">Drawing'],
+    "illustration beside text",
   );
 });
 

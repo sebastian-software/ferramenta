@@ -38,7 +38,10 @@ export type MonoChapterProps = {
     lead?: ReactNode;
     /** One sentence in italics that carries the reader over from the previous chapter. */
     bridge?: ReactNode;
-    /** Which side of the spread the heading takes when there is no photograph. */
+    /**
+     * Kept for existing pages: `end` renders as `start`. Every chapter head has
+     * its heading on the left, so headings share one edge down the page.
+     */
     align?: "end" | "start";
     /**
      * The chapter's ground. `steel` lays it on a pale brushed plate to change the
@@ -48,7 +51,7 @@ export type MonoChapterProps = {
     tone?: "graphite" | "paper" | "sheet" | "steel";
     children: ReactNode;
 };
-export declare function MonoChapter({ id, label, title, lead, bridge, photo, align, tone, children, }: MonoChapterProps): import("react").JSX.Element;
+export declare function MonoChapter({ id, label, title, lead, bridge, photo, tone, children, }: MonoChapterProps): import("react").JSX.Element;
 export type MonoProductIconProps = {
     product: Identity;
     size?: number;

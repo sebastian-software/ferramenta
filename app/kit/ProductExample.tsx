@@ -106,7 +106,6 @@ export function ProductExample() {
         label="Performance"
         bridge="A correct answer is only useful if it arrives in time."
         title="Where does the time go?"
-        align="end"
         tone="steel"
         lead="Compare the cost of reading a quantity with the cost of converting it. All figures in this example are invented."
       >

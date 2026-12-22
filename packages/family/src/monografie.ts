@@ -66,6 +66,8 @@ export {
   MonoAside,
   type MonoAsideProps,
   MonoAsides,
+  MonoBeside,
+  type MonoBesideProps,
   MonoFigures,
   type MonoFiguresProps,
   MonoInterlude,

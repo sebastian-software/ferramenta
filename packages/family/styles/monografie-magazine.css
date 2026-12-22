@@ -11,6 +11,11 @@
   --mono-spread-width: min(90%, 60% + 300px, 1400px, max(1000px, 150svh));
 }
 .mono .mono-magazine {
+  /* One gutter for every row of columns: heads, notes, figures, pairs, cards and
+     photographs start on the same lines. */
+  --mono-gutter: clamp(28px, 3.4cqi, 44px);
+  /* The space between a chapter's rows; a row that belongs to the one above takes most of it back. */
+  --mono-chapter-gap: clamp(36px, 4.2cqi, 64px);
   font-size: clamp(17px, 1.25vw, 19px);
   line-height: 1.55;
   overflow-wrap: anywhere;
@@ -52,7 +57,7 @@
 .mono .mono-chapter-head h2 {
   margin: 0;
   color: inherit;
-  font: 600 clamp(31px, 3.4cqi, 46px)/1.1 var(--mono-serif);
+  font: 600 clamp(28px, 3.1cqi, 42px)/1.12 var(--mono-serif);
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
@@ -278,7 +283,7 @@
 }
 .mono .mono-magazine .mono-code-pair {
   color: var(--mono-ink);
-  gap: 4vw;
+  gap: 24px var(--mono-gutter);
   align-items: center;
 }
 .mono .mono-magazine .mono-code-pair figure {
@@ -401,6 +406,7 @@
 @media (min-width: 761px) {
   .mono .mono-spread[data-layout="balanced"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--mono-gutter);
   }
   .mono .mono-spread[data-layout="trailing"] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
@@ -547,11 +553,11 @@
 .mono .mono-photo-intro {
   display: grid;
   align-items: center;
-  gap: clamp(24px, 4.5cqi, 70px);
+  gap: 28px var(--mono-gutter);
 }
 @media (min-width: 761px) {
   .mono .mono-photo-intro {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     /* The photograph runs from its column to the window edge. */
     --mono-bleed: calc((100vw - 100cqi) / 2);
   }
@@ -559,9 +565,6 @@
     width: calc(100% + var(--mono-bleed));
     max-width: none;
     margin-inline-end: calc(-1 * var(--mono-bleed));
-  }
-  .mono .mono-photo-intro[data-position="left"] {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   }
   .mono .mono-photo-intro[data-position="left"] > .mono-photograph {
     order: -1;
@@ -706,7 +709,7 @@
 .mono .mono-chapter > .mono-edition {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: clamp(36px, 4.2cqi, 64px);
+  row-gap: var(--mono-chapter-gap);
 }
 /* The grid's gap sets the rhythm; children keep no outer margins of their own. */
 .mono .mono-chapter > .mono-edition > *,
@@ -718,13 +721,17 @@
 }
 /* A disclosure follows its specimen closely, divided by its own hairline. */
 .mono .mono-chapter > .mono-edition > details {
-  margin-top: calc(24px - clamp(36px, 4.2cqi, 64px));
+  margin-top: calc(24px - var(--mono-chapter-gap));
+}
+.mono .mono-chapter > .mono-edition > details + details {
+  margin-top: calc(16px - var(--mono-chapter-gap));
+}
+/* A subheading stays with what it names, and paragraphs read on as one text. */
+.mono .mono-chapter > .mono-edition > :is(h3 + *, p + p) {
+  margin-top: calc(16px - var(--mono-chapter-gap));
 }
 .mono .mono-chapter-head {
   max-width: 36em;
-}
-.mono .mono-chapter[data-align="end"] .mono-chapter-head {
-  justify-self: end;
 }
 .mono .mono-chapter-head h2 {
   margin-bottom: 0.55em;
@@ -793,7 +800,18 @@
 .mono .mono-asides {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 36px clamp(28px, 3.6cqi, 56px);
+  gap: 36px var(--mono-gutter);
+}
+/* Four notes stand two by two or in one row, never three and one. */
+@media (min-width: 761px) {
+  .mono .mono-asides:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .mono .mono-asides:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .mono .mono-aside {
   font-size: 16px;
@@ -827,11 +845,67 @@
   font-size: 15px;
 }
 
+/* ---------- Pairs and cards on the chapter's columns ---------- */
+/* Below 961px pairs and cards stack. */
+@media (min-width: 961px) {
+  .mono
+    .mono-chapter
+    :is(.mono-facing:not([data-flow]), .mono-cards, .mono-applications, .mono-workshop) {
+    column-gap: var(--mono-gutter);
+  }
+  .mono .mono-chapter .mono-workshop {
+    max-width: none;
+  }
+  /* The arrow stands in the gutter itself, so a directed pair keeps the same two columns. */
+  .mono .mono-chapter .mono-facing[data-flow] {
+    grid-template-columns: minmax(0, 1fr) var(--mono-gutter) minmax(0, 1fr);
+    column-gap: 0;
+  }
+  .mono .mono-chapter .mono-flow {
+    width: calc(var(--mono-gutter) - 6px);
+    height: calc(var(--mono-gutter) - 6px);
+  }
+}
+
+/* ---------- Text with a small illustration beside it ---------- */
+/* The drawing shows the look at a glance; nobody has to read it at full size. */
+.mono .mono-beside {
+  display: grid;
+  gap: 24px var(--mono-gutter);
+  align-items: center;
+}
+@media (min-width: 761px) {
+  .mono .mono-beside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.mono .mono-beside > div > :first-child,
+.mono .mono-beside-figure > * {
+  margin-top: 0;
+}
+.mono .mono-beside > div > :last-child,
+.mono .mono-beside-figure > * {
+  margin-bottom: 0;
+}
+.mono .mono-beside-figure > .mono-sheet {
+  padding: 20px 24px 24px;
+  background: var(--mono-sheet);
+  box-shadow: var(--mono-sheet-ring);
+}
+.mono .mono-beside-figure :is(img, svg) {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 240px;
+  margin-inline: auto;
+}
+
 /* ---------- Facts in large figures ---------- */
 .mono .mono-figures {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-  gap: 32px clamp(24px, 3cqi, 48px);
+  gap: 32px var(--mono-gutter);
   margin: 0;
   padding-top: 28px;
   border-top: 1px solid var(--mono-hair);
@@ -968,17 +1042,19 @@
   align-items: center;
   padding-block: clamp(32px, 4vw, 64px);
 }
+/* The heading may run to the middle of the window, where the instrument begins;
+   the pitch below keeps its shorter measure. */
 .mono .mono-banner-copy {
-  max-width: min(36%, 560px);
+  max-width: min(43%, 600px);
 }
 .mono .mono-banner h1 {
   margin: 0 0 0.42em;
-  font: 600 clamp(38px, 4.2vw, 66px)/1.03 var(--mono-serif);
+  font: 600 clamp(34px, 3.4vw, 56px)/1.06 var(--mono-serif);
   letter-spacing: -0.022em;
   text-wrap: balance;
 }
 .mono .mono-banner-pitch {
-  max-width: 34em;
+  max-width: min(34em, 84%);
   font-size: clamp(16.5px, 1.25vw, 19px);
 }
 .mono .mono-banner-pitch > p {
@@ -1025,9 +1101,10 @@
 .mono .mono-magazine > .mono-hero-after {
   padding-block: clamp(20px, 2.4vw, 36px) clamp(8px, 1vw, 16px);
 }
-@media (max-width: 1100px) {
+/* A tablet's column is narrow; let the heading use the whole left half. */
+@media (max-width: 1000px) {
   .mono .mono-banner-copy {
-    max-width: min(42%, 480px);
+    max-width: 49%;
   }
 }
 /* On narrow screens the photograph leads and the words follow on paper. */
@@ -1050,7 +1127,8 @@
     grid-area: 2 / 1;
     padding-block: 28px 8px;
   }
-  .mono .mono-banner-copy {
+  .mono .mono-banner-copy,
+  .mono .mono-banner-pitch {
     max-width: none;
   }
   .mono .mono-banner .mono-folio strong {
@@ -1074,6 +1152,7 @@
 .mono .mono-hero-figures {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  column-gap: var(--mono-gutter);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1081,13 +1160,10 @@
 .mono .mono-hero-figures a {
   display: block;
   height: 100%;
-  padding: 24px clamp(16px, 2.2cqi, 32px) 22px;
+  padding: 24px 0 22px;
   color: inherit;
   text-decoration: none;
   transition: background 0.15s ease;
-}
-.mono .mono-hero-figures li:first-child a {
-  padding-left: 0;
 }
 .mono .mono-hero-figures b {
   display: block;
@@ -1111,8 +1187,10 @@
   .mono .mono-hero-figures {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .mono .mono-hero-figures li:nth-child(odd) a {
-    padding-left: 0;
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .mono .mono-hero-figures:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1125,20 +1203,13 @@
     max-width: none;
     justify-self: stretch;
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       "bridge bridge"
       "folio folio"
       "title lead";
-    column-gap: clamp(48px, 6cqi, 96px);
-    align-items: start;
-  }
-  .mono .mono-chapter[data-align="end"]:not(:has(.mono-photo-intro)) .mono-chapter-head {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    grid-template-areas:
-      ". bridge"
-      ". folio"
-      "lead title";
+    column-gap: var(--mono-gutter);
+    align-items: first baseline;
   }
   .mono .mono-chapter:not(:has(.mono-photo-intro)) .mono-chapter-head > .mono-bridge {
     grid-area: bridge;
@@ -1149,12 +1220,10 @@
   .mono .mono-chapter:not(:has(.mono-photo-intro)) .mono-chapter-head > h2 {
     grid-area: title;
     margin: 0;
-    font-size: clamp(34px, 3.7cqi, 52px);
   }
   .mono .mono-chapter:not(:has(.mono-photo-intro)) .mono-chapter-head > .mono-lead {
     grid-area: lead;
     max-width: 36em;
-    padding-top: 0.5em;
   }
 }
 
@@ -1219,6 +1288,13 @@
   color: var(--mono-oxide);
 }
 
+/* The list ends with the second of three columns, like the notes and figures above it. */
+@media (min-width: 1100px) {
+  .mono .mono-questions {
+    max-width: calc((200% - var(--mono-gutter)) / 3);
+  }
+}
+
 /* ---------- The closing line ---------- */
 .mono .mono-close {
   padding: 0;
@@ -1226,9 +1302,12 @@
 }
 .mono .mono-close > .mono-edition {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-  gap: clamp(32px, 5cqi, 80px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px var(--mono-gutter);
   align-items: end;
+}
+.mono .mono-close > .mono-edition > .mono-close-line {
+  grid-column: span 2;
 }
 .mono .mono-close-line {
   margin: 0;
@@ -1246,5 +1325,8 @@
 @media (max-width: 760px) {
   .mono .mono-close > .mono-edition {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .mono .mono-close > .mono-edition > .mono-close-line {
+    grid-column: auto;
   }
 }
