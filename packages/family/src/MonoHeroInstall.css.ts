@@ -52,11 +52,17 @@ export const bar = style({
 export const prompt = style({
   font: "600 13px/1 var(--mono-mono)",
   color: foundryVars.silver3,
+  flexShrink: 0,
   userSelect: "none",
 });
 
 export const code = style({
   flex: "1 1 auto",
+  minWidth: 0,
+  overflowX: "auto",
+  scrollbarWidth: "thin",
+  scrollbarColor: "rgba(255, 255, 255, 0.28) transparent",
+  whiteSpace: "nowrap",
   font: "500 13.5px/1.3 var(--mono-mono)",
   color: "#f6efe4",
   background: "transparent",
@@ -66,6 +72,8 @@ export const code = style({
 });
 
 export const copy = style({
+  flexShrink: 0,
+  whiteSpace: "nowrap",
   border: "1px solid rgba(255, 255, 255, 0.14)",
   borderRadius: "3px",
   padding: "5px 10px",

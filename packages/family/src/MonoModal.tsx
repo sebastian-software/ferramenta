@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useId } from "react";
+import { type ReactNode, useEffect, useId, useRef } from "react";
 
 import * as styles from "./MonoModal.css.ts";
 
@@ -26,6 +26,20 @@ function useEscapeScrollLock(open: boolean, onClose: () => void) {
   }, [open, onClose]);
 }
 
+/** Moves focus to the close button while open, then back to what had it before. */
+function useDialogFocus(open: boolean) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement;
+    closeRef.current?.focus();
+    return () => {
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
+    };
+  }, [open]);
+  return closeRef;
+}
+
 /**
  * Accessible SSR-friendly modal dialog. Keeps children mounted inside a hidden
  * container while closed so static prerendering and build checks can inspect
@@ -33,6 +47,7 @@ function useEscapeScrollLock(open: boolean, onClose: () => void) {
  */
 export function MonoModal({ open, title, subtitle, onClose, children }: MonoModalProps) {
   const titleId = useId();
+  const closeRef = useDialogFocus(open);
   useEscapeScrollLock(open, onClose);
 
   return (
@@ -51,13 +66,14 @@ export function MonoModal({ open, title, subtitle, onClose, children }: MonoModa
     >
       <div className={styles.panel}>
         <div className={styles.head}>
-          <div>
+          <div className={styles.heading}>
             <h3 id={titleId} className={styles.title}>
               {title}
             </h3>
             {subtitle !== undefined && <p className={styles.subtitle}>{subtitle}</p>}
           </div>
           <button
+            ref={closeRef}
             type="button"
             className={styles.close}
             onClick={onClose}

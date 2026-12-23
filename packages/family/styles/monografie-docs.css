@@ -337,6 +337,12 @@ html:has(.mono .mono-reading) {
 .mono .mono-reading-table table {
   margin: 0;
 }
+/* On a phone a bare .mono-table scrolls itself. Inside the region it keeps its
+   table geometry, so the region, which holds the tab stop, is what scrolls. */
+.mono .mono-table-region > .mono-table {
+  display: table;
+  overflow: visible;
+}
 .mono .mono-table-hint {
   margin: 0 0 8px;
   font: 400 13px/1.4 var(--mono-sans);

@@ -230,7 +230,7 @@ function SiteHeader({
       {...header}
       home={homeHref}
       links={links}
-      start={home ? start : undefined}
+      {...(home && start !== undefined && { start })}
       actions={
         home ? (
           <ArdoHeaderSearch variant="icon" />
@@ -247,24 +247,17 @@ function SiteHeader({
  * Search stays in the header on every page; documentation adds its menu.
  */
 export function MonoArdoSite({
-  product,
-  name,
-  release,
-  links,
-  repository,
   footer,
-  sections = [],
-  groups = [],
   components,
   home: homeHref = "/",
-  start,
   homeTheme = "paper",
   homeClassName,
   docsClassName,
+  ...header
 }: MonoArdoSiteProps) {
+  const { product, sections = [], groups = [] } = header;
   const path = useArdoPath();
   const home = path === "/" || path === "" || sections.length === 0;
-  const navigation = { sections, groups };
   const resolvedHomeClass =
     homeTheme === "foundry" ? classes(foundrySurface, homeClassName) : homeClassName;
   return (
@@ -273,13 +266,8 @@ export function MonoArdoSite({
       <ArdoRoot
         className="mono-ardo-shell"
         scrollMode="document"
-        header={
-          <SiteHeader
-            {...{ product, name, release, links, repository, start, home, homeHref }}
-            {...navigation}
-          />
-        }
-        sidebar={home ? false : <DocsSidebar {...navigation} />}
+        header={<SiteHeader {...header} home={home} homeHref={homeHref} />}
+        sidebar={home ? false : <DocsSidebar sections={sections} groups={groups} />}
         footer={false}
         components={{ table: MonoReadingTable, wrapper: Article, ...components }}
       />

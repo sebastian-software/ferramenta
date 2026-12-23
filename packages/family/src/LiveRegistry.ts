@@ -68,7 +68,7 @@ function countAt(record: Record<string, unknown>, key: string): number | undefin
 }
 
 async function liveCrates(names: string[], root: string) {
-  const facts: Record<string, LiveRegistryFacts["crates"]> = {};
+  const facts: Record<string, NonNullable<LiveRegistryFacts["crates"]>> = {};
   if (names.length === 0) return facts;
   // One request for every crate: crates.io asks clients to keep their request rate low.
   const query = names.map((name) => `ids[]=${encodeURIComponent(name)}`).join("&");
@@ -134,7 +134,7 @@ async function monthlyDownloads(
 }
 
 async function liveNpm(names: string[], endpoints: RegistryEndpoints) {
-  const facts: Record<string, LiveRegistryFacts["npm"]> = {};
+  const facts: Record<string, NonNullable<LiveRegistryFacts["npm"]>> = {};
   if (names.length === 0) return facts;
   const downloads = await monthlyDownloads(names, endpoints.npmDownloads);
   const latest = await Promise.all(
@@ -299,7 +299,7 @@ export const METRICS_URL = "https://metrics.sebastian-software.com/v1/metrics.js
 
 export type FamilyMetrics = {
   /** Generation time lets snapshot-backed pages reject an older cached response. */
-  generatedAt?: string;
+  generatedAt: string | undefined;
   facts: Record<string, LiveRegistryFacts>;
   /** Which registries the service answered for; the rest need a direct request. */
   answered: { crates: boolean; npm: boolean; releases?: boolean };

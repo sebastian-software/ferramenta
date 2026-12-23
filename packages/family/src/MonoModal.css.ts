@@ -38,6 +38,8 @@ export const head = style({
   borderBottom: `1px solid ${foundryVars.seamStrong}`,
 });
 
+export const heading = style({ minWidth: 0 });
+
 export const title = style({
   margin: "0 0 4px",
   font: "600 22px/1.2 var(--mono-serif)",
@@ -51,6 +53,8 @@ export const subtitle = style({
 });
 
 export const close = style({
+  flexShrink: 0,
+  whiteSpace: "nowrap",
   font: "600 12.5px/1 var(--mono-sans)",
   color: foundryVars.silver,
   background: "#14171d",

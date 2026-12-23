@@ -18,6 +18,13 @@ const server = await createServer({
 /** Root and Monografie source entries loaded the way Ardo/Vite compiles them. */
 export const kit = await server.ssrLoadModule("/src/index.ts");
 export const mono = await server.ssrLoadModule("/src/monografie.ts");
+const { moduleGraph, pluginContainer } = server.environments.ssr;
+const extracted = [...moduleGraph.idToModuleMap.keys()].filter((id) => id.endsWith(".vanilla.css"));
+const sheets = await Promise.all(extracted.map(async (id) => pluginContainer.load(id)));
+/** The CSS Vanilla Extract generates for the loaded entries, class names as rendered. */
+export const extractedCss = sheets
+  .map((sheet) => (typeof sheet === "string" ? sheet : (sheet?.code ?? "")))
+  .join("\n");
 await server.close();
 
 /** Renders a component to static markup, the way a prerendering sibling does. */
@@ -67,4 +74,14 @@ export function selectorsIn(sheet) {
     .filter((selectors) => !selectors.trim().startsWith("@"))
     .flatMap((selectors) => selectorsOf(selectors))
     .filter((selector) => selector !== "");
+}
+
+/** The declarations of the first extracted rule whose selector list is exactly `selector`. */
+export function extractedRule(selector) {
+  const rule = extractedCss
+    .split("}")
+    .map((block) => block.split("{"))
+    .find(([selectors]) => selectors.trim() === selector);
+  assert.ok(rule, `the extracted CSS has no rule for ${selector}`);
+  return rule[1];
 }

@@ -78,7 +78,10 @@ function useMenu() {
 
 type MenuProps = {
   id: string;
-} & Pick<MonoHeaderProps, "familyHref" | "links" | "navLabel" | "release">;
+  familyHref: null | string;
+  navLabel: string;
+  release: string | undefined;
+} & Pick<MonoHeaderProps, "links">;
 
 function MonoMenu({ id, links, navLabel, release, familyHref }: MenuProps) {
   return (
@@ -96,7 +99,7 @@ function MonoMenu({ id, links, navLabel, release, familyHref }: MenuProps) {
             v{release}
           </span>
         )}
-        {familyHref !== null && familyHref !== undefined && (
+        {familyHref !== null && (
           <a className="mono-family" href={familyHref}>
             <MonoProductIcon product="ferramenta" size={24} />
             Ferramenta
@@ -112,7 +115,11 @@ function HeaderActions({
   actions,
   repository,
   start,
-}: Pick<MonoHeaderProps, "actions" | "repository" | "start">) {
+}: {
+  actions: ReactNode;
+  repository: string | undefined;
+  start: MonoHeaderProps["start"] | undefined;
+}) {
   if ((actions === undefined || actions === null) && repository === undefined && !start) {
     return null;
   }

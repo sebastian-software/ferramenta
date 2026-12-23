@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import * as styles from "./MonoHeroInstall.css.ts";
+import { useHorizontalOverflow } from "./ReadingSupport.tsx";
 
 export type MonoHeroCommand = {
   id: string;
@@ -15,6 +16,9 @@ export type MonoHeroInstallProps = {
 
 function CommandBar({ command }: { command: string }) {
   const [copied, setCopied] = useState(false);
+  const codeRef = useRef<HTMLElement>(null);
+  // A command wider than the bar scrolls, so the keyboard has to reach it.
+  const overflows = useHorizontalOverflow(codeRef);
 
   const handleCopy = async () => {
     try {
@@ -33,7 +37,9 @@ function CommandBar({ command }: { command: string }) {
       <span className={styles.prompt} aria-hidden="true">
         $
       </span>
-      <code className={styles.code}>{command}</code>
+      <code ref={codeRef} className={styles.code} tabIndex={overflows ? 0 : undefined}>
+        {command}
+      </code>
       <button
         type="button"
         className={styles.copy}
