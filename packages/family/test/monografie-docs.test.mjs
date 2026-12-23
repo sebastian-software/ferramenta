@@ -4,8 +4,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { createElement } from "react";
 
-import * as mono from "../dist/monografie.js";
-import { assertInOrder, render, selectorsIn } from "./helpers.mjs";
+import { assertInOrder, mono, render, selectorsIn } from "./helpers.mjs";
 
 const read = (name) => readFile(new URL(`../styles/${name}`, import.meta.url), "utf8");
 const css = await read("monografie.css");

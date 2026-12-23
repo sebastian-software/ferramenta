@@ -5,7 +5,7 @@
  * no proof of family ownership. These helpers live apart from the fetching
  * script so they can be tested without touching the network.
  */
-import { packageName } from "../packages/family/dist/family.js";
+import { packageName } from "../packages/family/src/family.js";
 
 /**
  * The names the stats refresh looks a member up under, and so checks the

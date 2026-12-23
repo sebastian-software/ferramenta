@@ -1,10 +1,10 @@
 import { type ReactNode, useState } from "react";
 
-import { MonoBarChart, type MonoBarRow, MonoTableView, useChoice } from "./MonoChart.js";
-import { MonoMagazineHero, type MonoMagazineHeroProps } from "./MonoHero.js";
-import { MonoActions, MonoChapter, type MonoChapterProps, MonoMagazine } from "./MonoMagazine.js";
-import { MonoAction } from "./MonoParts.js";
-import { MonoFacing, MonoSheet } from "./MonoSpecimens.js";
+import { MonoBarChart, type MonoBarRow, MonoTableView, useChoice } from "./MonoChart.tsx";
+import { MonoMagazineHero, type MonoMagazineHeroProps } from "./MonoHero.tsx";
+import { MonoActions, MonoChapter, type MonoChapterProps, MonoMagazine } from "./MonoMagazine.tsx";
+import { MonoAction } from "./MonoParts.tsx";
+import { MonoFacing, MonoSheet } from "./MonoSpecimens.tsx";
 
 type Choice = { value: string; label: string };
 
@@ -200,6 +200,8 @@ export type MonoProductPageProps = {
     after?: ReactNode;
   } & Pick<MonoChapterProps, "align" | "bridge" | "label" | "lead" | "title" | "tone"> &
     Pick<MonoInstallProps, "commands">;
+  /** Optional closing band rendered after the installation chapter (e.g. MonoEcosystemFinale). */
+  finale?: ReactNode;
   /** One closing line after the installation, set large, with the way into the guide. */
   close?: { line: ReactNode; text?: ReactNode };
   children: ReactNode;
@@ -251,6 +253,7 @@ export function MonoProductPage({
   hero,
   guide,
   install,
+  finale,
   close,
   children,
   links,
@@ -274,6 +277,7 @@ export function MonoProductPage({
       </MonoMagazineHero>
       {children}
       {hasCommands && <InstallChapter install={install} guide={guide} links={links} />}
+      {finale}
       {close !== undefined && <ClosingLine {...close} guide={guide} />}
     </MonoMagazine>
   );

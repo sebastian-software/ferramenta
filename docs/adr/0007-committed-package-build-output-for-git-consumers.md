@@ -88,6 +88,22 @@ pinned commit SHA with `&path:/packages/family`. The last consequence now reads:
 once `ferramenta-family` has an npm release, consumers move to a version range
 and this record can be revisited.
 
+## Amendment 2026-12-23 (Source-only package with Vanilla Extract)
+
+`ferramenta-family` v4 ships its TypeScript, JSX, and Vanilla Extract (`*.css.ts`)
+sources directly from `packages/family/src` and drops `packages/family/dist`:
+
+- `ferramenta-family/registry` (`./src/family.ts`) and `ferramenta-family/syntax`
+  (`./src/syntax.ts`) load directly in Node 22.22+ / 24 via native type stripping.
+- `ferramenta-family/monografie` and `ferramenta-family/ardo` ship raw `.tsx` and
+  Vanilla Extract `.css.ts` modules, compiled once by each consuming Ardo / Vite
+  application.
+- There is still no `prepare` script and no build step during git install, so
+  pnpm 12 git installs still need no `allowBuilds` entry.
+- Package tests (`packages/family/test/helpers.mjs`) and `scripts/consumer-check.mjs`
+  load UI entries through Vite SSR with `@vanilla-extract/vite-plugin` to match
+  the real consumer pipeline.
+
 ## References
 
 - [ADR-0001](0001-decentralized-homepages-with-shared-family-package.md) — the shared package this one keeps installable

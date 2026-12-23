@@ -25,7 +25,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { family } from "../packages/family/dist/family.js";
+import { family } from "../packages/family/src/family.js";
 import { createRegistryFetcher } from "./lib/registry-fetch.mjs";
 import { releaseObservation } from "./lib/release-observation.mjs";
 import { classifyOwnership, lookupNames, OURS, UNKNOWN } from "./registry-ownership.mjs";

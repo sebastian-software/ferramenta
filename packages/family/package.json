@@ -1,6 +1,6 @@
 {
   "name": "ferramenta-family",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "description": "The Ferramenta family: the registry, the Monografie page system, the members' marks and instruments, and the README frames",
   "license": "MIT",
   "repository": {
@@ -9,7 +9,6 @@
     "directory": "packages/family"
   },
   "files": [
-    "dist",
     "icons",
     "src",
     "styles",
@@ -21,39 +20,28 @@
   ],
   "type": "module",
   "sideEffects": [
-    "*.css"
+    "*.css",
+    "*.css.ts"
   ],
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
+    ".": "./src/index.ts",
     "./photography/prompt.md": "./photography/prompt.md",
-    "./photography/*": {
-      "types": "./dist/photography/*.d.ts",
-      "default": "./dist/photography/*.js"
-    },
+    "./photography/*": "./src/photography/*.ts",
     "./syntax": {
-      "types": "./dist/syntax.d.ts",
-      "default": "./dist/syntax.js"
+      "types": "./src/syntax.d.ts",
+      "default": "./src/syntax.js"
     },
     "./registry": {
-      "types": "./dist/family.d.ts",
-      "default": "./dist/family.js"
+      "types": "./src/family.d.ts",
+      "default": "./src/family.js"
     },
     "./icons/*": "./icons/*",
     "./package.json": "./package.json",
     "./ferra-assets/*": "./ferra/*",
-    "./monografie": {
-      "types": "./dist/monografie.d.ts",
-      "default": "./dist/monografie.js"
-    },
-    "./ardo": {
-      "types": "./dist/ardo.d.ts",
-      "default": "./dist/ardo.js"
-    },
+    "./monografie": "./src/monografie.ts",
+    "./ardo": "./src/ardo.ts",
     "./monografie.css": "./styles/monografie.css",
     "./monografie-docs.css": "./styles/monografie-docs.css",
     "./monografie-ardo.css": "./styles/monografie-ardo.css"
@@ -63,14 +51,19 @@
     "provenance": true
   },
   "scripts": {
-    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json",
-    "prepublishOnly": "pnpm run build"
+    "build": "tsc --noEmit -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vanilla-extract/css": "^1.21.3"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
+    "@vanilla-extract/vite-plugin": "^5.2.6",
     "ardo": "^6.9.1",
     "react-dom": "^19.3.1",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite": "^8.3.5"
   },
   "peerDependencies": {
     "ardo": "^6.4.1",

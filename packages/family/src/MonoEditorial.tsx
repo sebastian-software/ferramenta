@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
-import { MonoPhotograph, type MonoPhotoSource } from "./MonoMagazine.js";
-import { MonoSheet } from "./MonoSpecimens.js";
+import { MonoPhotograph, type MonoPhotoSource } from "./MonoMagazine.tsx";
+import { MonoSheet } from "./MonoSpecimens.tsx";
 
 /* The magazine's small editorial parts: notes, figures, questions and photographs
    that sit between or across chapters (ADR-0013, amendment of 2026-12-17). */

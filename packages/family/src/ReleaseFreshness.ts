@@ -1,6 +1,6 @@
 /* eslint-disable complexity, max-params -- Freshness compares independent optional observations. */
 /* oxlint-disable eslint/complexity, eslint/max-params -- Freshness compares independent optional observations. */
-import type { FamilyMetrics, LiveRegistryFacts, RegistrySnapshot } from "./LiveRegistry.js";
+import type { FamilyMetrics, LiveRegistryFacts, RegistrySnapshot } from "./LiveRegistry.ts";
 
 import { family } from "./family.js";
 

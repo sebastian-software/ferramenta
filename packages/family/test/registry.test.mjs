@@ -226,20 +226,16 @@ test("live registry figures come from one bulk request per registry and survive 
   assert.deepEqual(await kit.fetchLiveRegistry({ crates: ["ferroni"], npm: ["ferromark"] }), {});
 });
 
-test("every entry loads in a bare Node process", async () => {
-  // No bundler, no loader hooks, resolved through the exports map: the case a
-  // git consumer hits before its own build ever runs.
+test("pure TypeScript entries load in bare Node 24 and UI entries load through Vite + Vanilla Extract", async () => {
   const script = [
     'const registry = await import("ferramenta-family/registry");',
-    'const root = await import("ferramenta-family");',
-    'const mono = await import("ferramenta-family/monografie");',
+    'const syntax = await import("ferramenta-family/syntax");',
     "console.log(JSON.stringify({",
     "  tiers: Object.keys(registry.familyTiers()),",
     "  members: registry.family.length,",
     "  site: registry.FAMILY_SITE,",
     "  engines: registry.family.filter((tool) => registry.isEngine(tool)).length,",
-    "  root: [typeof root.RegistryFacts, typeof root.MarkDefs, typeof root.family],",
-    "  mono: [typeof mono.MonoHeader, typeof mono.MarkDefs, typeof mono.RegistryFacts],",
+    "  themes: [syntax.paperTheme.type, syntax.foundryTheme.type],",
     "}));",
   ].join("\n");
   const { stdout } = await promisify(execFile)(
@@ -252,6 +248,7 @@ test("every entry loads in a bare Node process", async () => {
   assert.equal(result.members, kit.family.length);
   assert.equal(result.site, kit.FAMILY_SITE);
   assert.ok(result.engines > 0, "the registry knows which members are engines");
-  assert.deepEqual(result.root, ["function", "function", "object"]);
-  assert.deepEqual(result.mono, ["function", "function", "function"]);
+  assert.deepEqual(result.themes, ["light", "dark"]);
+  assert.equal(typeof kit.RegistryFacts, "function");
+  assert.equal(typeof kit.MarkDefs, "function");
 });

@@ -1,10 +1,10 @@
 import { useState } from "react";
 
 import { displayName, familyTiers, type FamilyTool, toolHref, WORKSHOP } from "./family.js";
-import { hasIdentity, type Identity } from "./identity.js";
-import { type MonoBannerSource, MonoMagazineHero } from "./MonoHero.js";
-import { type MonoPhotoSource, MonoToolPicker } from "./MonoMagazine.js";
-import { MonoAction } from "./MonoParts.js";
+import { hasIdentity, type Identity } from "./identity.ts";
+import { type MonoBannerSource, MonoMagazineHero } from "./MonoHero.tsx";
+import { type MonoPhotoSource, MonoToolPicker } from "./MonoMagazine.tsx";
+import { MonoAction } from "./MonoParts.tsx";
 
 export const catalog = [...familyTiers().engines].sort(
   (a, b) => (a.editorial?.order ?? 99) - (b.editorial?.order ?? 99),

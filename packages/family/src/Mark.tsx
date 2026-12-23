@@ -1,4 +1,4 @@
-import { MARK_DEFS } from "./mark-defs.js";
+import { MARK_DEFS } from "./mark-defs.ts";
 
 /**
  * Mounts the shared SVG sprite once per page: the line icons of the pages and

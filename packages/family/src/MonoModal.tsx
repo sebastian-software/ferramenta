@@ -1,0 +1,73 @@
+import { type ReactNode, useEffect, useId } from "react";
+
+import * as styles from "./MonoModal.css.ts";
+
+export type MonoModalProps = {
+  open: boolean;
+  title: string;
+  subtitle?: string;
+  onClose: () => void;
+  children: ReactNode;
+};
+
+function useEscapeScrollLock(open: boolean, onClose: () => void) {
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    globalThis.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      globalThis.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
+}
+
+/**
+ * Accessible SSR-friendly modal dialog. Keeps children mounted inside a hidden
+ * container while closed so static prerendering and build checks can inspect
+ * benchmark tables and conformance matrices without cluttering the page flow.
+ */
+export function MonoModal({ open, title, subtitle, onClose, children }: MonoModalProps) {
+  const titleId = useId();
+  useEscapeScrollLock(open, onClose);
+
+  return (
+    <div
+      className={styles.backdrop}
+      hidden={!open}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") onClose();
+      }}
+    >
+      <div className={styles.panel}>
+        <div className={styles.head}>
+          <div>
+            <h3 id={titleId} className={styles.title}>
+              {title}
+            </h3>
+            {subtitle !== undefined && <p className={styles.subtitle}>{subtitle}</p>}
+          </div>
+          <button
+            type="button"
+            className={styles.close}
+            onClick={onClose}
+            aria-label={`Close ${title}`}
+          >
+            Close
+          </button>
+        </div>
+        <div className={styles.body}>{children}</div>
+      </div>
+    </div>
+  );
+}
