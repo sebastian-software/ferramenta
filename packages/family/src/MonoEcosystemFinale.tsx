@@ -64,6 +64,11 @@ function SisterEngines({ engines }: { engines: readonly FamilyTool[] }) {
   );
 }
 
+/** Warm paper at the end of a Foundry page, where foreign logos keep their own colors. */
+export function MonoFinaleBand({ children }: { children: ReactNode }) {
+  return <div className={styles.finale}>{children}</div>;
+}
+
 /**
  * Complete light-theme closing band uniting provenance, applications powered by
  * the engine, sister Ferramenta engines, and the Sebastian Software / Consulting
@@ -86,7 +91,7 @@ export function MonoEcosystemFinale({
   const hasApplications = tiers.applications.some((app) => app.runsOn?.includes(product) === true);
 
   return (
-    <div className={styles.finale}>
+    <MonoFinaleBand>
       <MonoChapter id={id} label="Ecosystem & workshop" title={title} lead={lead}>
         {provenance}
         {hasApplications && (
@@ -112,6 +117,6 @@ export function MonoEcosystemFinale({
           <MonoWorkshop />
         </FinaleBlock>
       </MonoChapter>
-    </div>
+    </MonoFinaleBand>
   );
 }

@@ -1,3 +1,7 @@
+// Before the components: Foundry overrides these rules at the same specificity.
+import "ferramenta-family/monografie.css";
+import "ferramenta-family/monografie-docs.css";
+import "ferramenta-family/monografie-ardo.css";
 import type { ReactNode } from "ardo/react";
 
 import { type ArdoMetaFunction as MetaFunction, useArdoPath } from "ardo/runtime";
@@ -5,14 +9,17 @@ import { ArdoRoot } from "ardo/ui";
 import { MonoArdoErrorBoundary, MonoArdoLayout } from "ferramenta-family/ardo";
 import touchIcon from "ferramenta-family/ferra-assets/ferramenta/apple-touch-icon.png?url";
 import favicon from "ferramenta-family/ferra-assets/ferramenta/favicon.ico?url";
-import { MarkDefs, MonoFooter, MonoHeader, MonoPage } from "ferramenta-family/monografie";
+import {
+  foundrySurface,
+  MarkDefs,
+  MonoFooter,
+  MonoHeader,
+  MonoPage,
+} from "ferramenta-family/monografie";
 import { WORKSHOP } from "ferramenta-family/registry";
 
 import { KIT, KIT_DOCS, MonoDocsShell } from "./kit/MonoDocsShell";
 import { SITE_DESCRIPTION } from "./site-metadata";
-import "ferramenta-family/monografie.css";
-import "ferramenta-family/monografie-docs.css";
-import "ferramenta-family/monografie-ardo.css";
 
 export const meta: MetaFunction = () => [
   { title: "Ferramenta — Rust-native engines" },
@@ -67,7 +74,7 @@ export default function Root() {
   if (pathname.startsWith(KIT_DOCS.slice(0, -1))) return <MonoDocsShell />;
   const kit = pathname.startsWith(KIT.slice(0, -1));
   return (
-    <MonoPage>
+    <MonoPage className={pathname === "/" || pathname === "" ? foundrySurface : undefined}>
       <MarkDefs />
       {/* The kit is public but not for search: it shows an invented tool. */}
       {kit && <meta name="robots" content="noindex" />}

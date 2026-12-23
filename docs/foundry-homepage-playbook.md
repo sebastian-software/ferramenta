@@ -148,10 +148,14 @@ Pass `<MonoEcosystemFinale product="<engine>" ... />` to `MonoProductPage`'s
    Pass `homeTheme="foundry"` to `<MonoArdoSite>` (or `<MonoArdoLayout>`).
    Documentation pages (`/guide/...`, `/reference/...`, `/adr/...`) automatically
    remain on the calm light Monografie reading theme.
+   A site with its own shell puts `foundrySurface` on `MonoPage` instead, as the
+   family homepage does. Import the Monografie stylesheets before the components:
+   Foundry's rules override them at the same specificity.
 3. **Import shared components from `ferramenta-family/monografie`:**
    - `MonoHeroInstall`, `MonoCapabilityGrid`, `MonoRaceChart`, `MonoLayerStack`
    - `MonoWorkbench`, `MonoStagePair`, `MonoSubBar`
-   - `MonoModal`, `MonoEcosystemFinale`
+   - `MonoModal`, `MonoEcosystemFinale`, `MonoFinaleBand` (the finale's light
+     ground for chapters of your own)
    - `foundrySurface`, `foundryVars`, `monoGhostButton`
 4. **Standalone Vite SSR test scripts:** If a repo runs standalone Vite SSR test
    scripts outside Ardo (for example `test-homepage-samples.mjs`), add
