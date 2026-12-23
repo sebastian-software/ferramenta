@@ -226,3 +226,21 @@ test("foundryTheme sets CSS property names apart from plain text", () => {
     assert.ok(contrast(color, foundryTheme.bg) >= 4.5);
   }
 });
+
+test("MonoFinaleBand puts chapters on the finale's light ground", () => {
+  const band = render(mono.MonoFinaleBand, { children: "Applications" });
+  const finale = render(mono.MonoEcosystemFinale, { product: "ferromark", title: "Built here" });
+  const [, className] = /class="([^"]+)"/u.exec(band) ?? [];
+  assert.ok(className);
+  assert.ok(band.includes("Applications"));
+  assert.ok(finale.startsWith(`<div class="${className}">`));
+});
+
+test("Foundry covers the family overview's own parts", () => {
+  for (const part of [
+    ".mono-tool-picker button",
+    ".mono-catalog-entry summary",
+    ".mono-engine-status",
+  ])
+    assert.ok(extractedRule(`.${mono.foundrySurface} ${part}`), `no Foundry rule for ${part}`);
+});

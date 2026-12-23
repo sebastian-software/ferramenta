@@ -1,5 +1,5 @@
 import { highlightCode } from "ardo/vite";
-import { paperTheme } from "ferramenta-family/syntax";
+import { foundryTheme, paperTheme } from "ferramenta-family/syntax";
 import { readFile } from "node:fs/promises";
 
 const samples = {
@@ -20,8 +20,11 @@ const samples = {
 
 export type Examples = Record<keyof typeof samples, string>;
 
-async function tokens(language: string, source: string) {
-  const rendered = await highlightCode(source, language, { theme: paperTheme });
+/** The family homepage wears the dark Foundry Edition; every other sample stands on paper. */
+const foundrySamples = new Set(["missing", "closed"]);
+
+async function tokens(language: string, source: string, theme = paperTheme) {
+  const rendered = await highlightCode(source, language, { theme });
   const html = rendered.split("<code>").at(1)?.split("</code>").at(0);
   if (!html?.includes('style="color:'))
     throw new Error(`Missing syntax highlighting for ${language}`);
@@ -29,7 +32,7 @@ async function tokens(language: string, source: string) {
 }
 
 async function sampleTokens(name: string, language: string, source: string) {
-  const html = await tokens(language, source);
+  const html = await tokens(language, source, foundrySamples.has(name) ? foundryTheme : paperTheme);
   // Mark the single edit after tokenizing the complete two-line example.
   return name === "closed" ? html.replace("*/", "*<mark>/</mark>") : html;
 }

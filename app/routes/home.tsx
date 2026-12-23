@@ -11,6 +11,7 @@ import {
   MonoEngineCatalog,
   MonoExampleSwitch,
   MonoFamilyShowcase,
+  MonoFinaleBand,
   MonoMagazine,
   MonoRenderedCode,
   MonoSpread,
@@ -124,11 +125,11 @@ function DiagramExample() {
       }
     >
       <MonoCodePair>
-        <MonoRenderedCode caption="Mermaid source" html={mermaidExample.html} />
+        <MonoRenderedCode caption="Mermaid source" html={mermaidExample.foundry.html} />
         <MonoDiagram
           caption="Rendered SVG"
           label="After review, publish the draft or revise it."
-          svg={mermaidExample.svg}
+          svg={mermaidExample.foundry.svg}
         />
       </MonoCodePair>
     </MonoChapter>
@@ -150,38 +151,40 @@ export default function HomePage() {
           <MonoEngineCatalog collapsible />
         </MonoChapter>
         <DiagramExample />
-        <MonoChapter
-          id="applications"
-          label="Applications"
-          title="Out in the world."
-          lead="Follow a sentence through translation, give coding agents the same instructions or publish a documentation site. These applications come from the same workshop. Each has its own home."
-        >
-          <MonoApplications />
-        </MonoChapter>
-        <MonoChapter
-          id="workshop"
-          label="The workshop"
-          tone="sheet"
-          title="Bring us the difficult part."
-          lead={
-            <>
-              Have a format you need to keep reading, a native library to replace or a build that
-              takes too long? Show us a file that gives you trouble and the result you expect.
-              <p>
-                We build Ferramenta at {WORKSHOP.name} in {WORKSHOP.place}. We can help with
-                integration, compatibility testing and long-term maintenance.
-              </p>
-              <MonoActions>
-                <MonoAction primary href={WORKSHOP.consulting}>
-                  Work with us&nbsp;↗
-                </MonoAction>
-                <a href={WORKSHOP.openSource}>Open source&nbsp;↗</a>
-              </MonoActions>
-            </>
-          }
-        >
-          <MonoWorkshop />
-        </MonoChapter>
+        <MonoFinaleBand>
+          <MonoChapter
+            id="applications"
+            label="Applications"
+            title="Out in the world."
+            lead="Follow a sentence through translation, give coding agents the same instructions or publish a documentation site. These applications come from the same workshop. Each has its own home."
+          >
+            <MonoApplications />
+          </MonoChapter>
+          <MonoChapter
+            id="workshop"
+            label="The workshop"
+            tone="sheet"
+            title="Bring us the difficult part."
+            lead={
+              <>
+                Have a format you need to keep reading, a native library to replace or a build that
+                takes too long? Show us a file that gives you trouble and the result you expect.
+                <p>
+                  We build Ferramenta at {WORKSHOP.name} in {WORKSHOP.place}. We can help with
+                  integration, compatibility testing and long-term maintenance.
+                </p>
+                <MonoActions>
+                  <MonoAction primary href={WORKSHOP.consulting}>
+                    Work with us&nbsp;↗
+                  </MonoAction>
+                  <a href={WORKSHOP.openSource}>Open source&nbsp;↗</a>
+                </MonoActions>
+              </>
+            }
+          >
+            <MonoWorkshop />
+          </MonoChapter>
+        </MonoFinaleBand>
       </MonoMagazine>
     </RegistryFacts>
   );

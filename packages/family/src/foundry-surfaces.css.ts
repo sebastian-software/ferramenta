@@ -1,8 +1,9 @@
 import { globalStyle } from "@vanilla-extract/css";
 
-import { foundrySurface, foundryVars } from "./foundry.css.ts";
+import { foundryFamily } from "./foundry-family.css.ts";
+import { foundryVars } from "./foundry.css.ts";
 
-const s = foundrySurface;
+const s = foundryFamily;
 
 /* Foundry dark-mode styling for shared Monografie asides, tables, questions,
    install bench, and obsidian sheets/cards. */
@@ -170,4 +171,4 @@ globalStyle(`${s} .mono-card-verdict`, {
   marginTop: "14px",
 });
 
-export const foundrySurfaces = foundrySurface;
+export const foundrySurfaces = foundryFamily;

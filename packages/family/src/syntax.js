@@ -62,7 +62,7 @@ export const foundryTheme = {
     rule("storage", "#F5BE72"),
     rule("variable", "#8CC8FF"),
     rule("entity.other.attribute-name", "#FF935C"),
-    rule("comment", "#8690A0", "italic"),
+    rule("comment, punctuation.definition.comment", "#8690A0", "italic"),
     rule("string", "#7BD8B4"),
     rule("keyword", "#F5BE72"),
     rule("keyword.control.msgctxt.po", "#FF935C", "bold"),

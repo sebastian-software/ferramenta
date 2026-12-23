@@ -123,14 +123,15 @@ the navigation runs along the top on paper, edged in the instrument's own brushe
 
 **Key Characteristics:**
 
-- One authored light scheme, homepages and documentation alike; no theme toggle.
+- Documentation and the kit keep one authored light scheme. Homepages, the family's included, may wear the
+  dark Foundry Edition ([playbook](docs/foundry-homepage-playbook.md)); no theme toggle.
 - One reading column (600px at 19px on homepages, 680px at 18px in documentation) that widens
   to 1040px for specimens and 1240px for full-width drawings.
 - Textures are materials, each with one job: the brushed steel edge of the navigation, the
   pale steel plate under a pausing chapter, the scraped cast iron surface plate under the
   installation, and the rust patina on the engine's own bar. The steel plate and the cast iron
   plate are one large photograph each, laid once over their whole area; a tiled texture
-  shows its repeat as patches. The page never inverts into a dark chapter.
+  shows its repeat as patches. A light page never inverts into a dark chapter.
 - Every demo shows real output of the published package; every comparison names the two to
   four best-known alternatives and links the full field.
 - What a thing is comes first; where it comes from comes second.
@@ -288,8 +289,9 @@ parent so it can update a preview or a catalog. Include a text label with
 each decorative `MonoProductIcon`. Rebuild both SVG sizes with
 `node design/ferra/build-product-icons.mjs` after editing the drawings.
 
-The family homepage uses `MonoFamilyShowcase` for the opening. It places
-the selected instrument on the left and the title, pitch and actions on the right from 961px. At smaller widths the instrument comes first, with at least 28px of space above and below it. The tool picker spans both columns. Pair it with `MonoEngineCatalog`
+The family homepage stands on the Foundry surface and uses `MonoFamilyShowcase` for the opening: the selected
+tool's photograph as a banner, with the tool picker on a steel band below it. The applications and the workshop
+close the page on `MonoFinaleBand`, the light ground their logos need. Pair the showcase with `MonoEngineCatalog`
 in `collapsible` mode to keep the catalog compact and retain direct links
 to each engine. Default catalogs on other sites keep the instrument plates.
 

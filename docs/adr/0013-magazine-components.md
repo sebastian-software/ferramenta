@@ -93,3 +93,20 @@ header with a steel edge, a banner opening and material instead of inversion.
 - The primary action is an enamel plate with a dark rim, a glazed top light and
   ink lettering; the secondary action is a paper plate in a steel rim. The rust
   patina stays on the engine's own bar.
+
+## Foundry Edition homepages · 2026-12-23
+
+The engine homepages moved to the dark Foundry Edition, and the family homepage
+was the last one still on paper. The owner chose the same look for it. This
+supersedes "the page never inverts" above for homepages on the Foundry surface.
+
+- A Foundry homepage is dark as a whole. It is a surface for the page, not a
+  tone for one chapter, and there is no theme toggle.
+- It closes on `MonoFinaleBand`, warm light paper. Foreign logos (the
+  applications' and the workshop's) stand there in their own colors, never on
+  the dark ground.
+- Documentation and the kit stay on the authored light scheme.
+- Load the Monografie stylesheets before the components. Foundry's rules
+  override them at the same specificity, so the order decides.
+
+The [playbook](../foundry-homepage-playbook.md) has the details.

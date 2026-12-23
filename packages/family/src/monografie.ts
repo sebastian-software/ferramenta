@@ -72,7 +72,11 @@ export {
   MonoTabs,
   MonoToggle,
 } from "./MonoDocsParts.tsx";
-export { MonoEcosystemFinale, type MonoEcosystemFinaleProps } from "./MonoEcosystemFinale.tsx";
+export {
+  MonoEcosystemFinale,
+  type MonoEcosystemFinaleProps,
+  MonoFinaleBand,
+} from "./MonoEcosystemFinale.tsx";
 export {
   MonoAside,
   type MonoAsideProps,
