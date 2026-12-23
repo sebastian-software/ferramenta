@@ -52,8 +52,8 @@ export function MonoFamilyShowcase({ photos }: { photos?: Partial<Record<Identit
   return (
     <MonoMagazineHero
       product={product}
-      photo={photo}
-      banner={photo?.banner}
+      {...(photo && { photo })}
+      {...(photo?.banner && { banner: photo.banner })}
       instrumentLabel={instrumentLabel(photo, tool)}
       kicker={tool ? `${tool.what} · ${tool.status}` : `Open source by ${WORKSHOP.name}`}
       title={title}

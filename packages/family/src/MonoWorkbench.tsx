@@ -1,4 +1,11 @@
-import { type ReactNode, useState, useSyncExternalStore } from "react";
+import {
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 import { MonoWide } from "./MonoSpecimens.tsx";
 import * as styles from "./MonoWorkbench.css.ts";
@@ -28,17 +35,54 @@ const getHashSnapshot = () =>
 
 const getServerHashSnapshot = () => "";
 
+/**
+ * True for a plain click on a link to the address already shown. The browser
+ * fires no `hashchange` for it, so the workbench has to notice the click.
+ */
+function repeatsLocation(event: MouseEvent) {
+  if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    return false;
+  }
+  const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+  return link instanceof HTMLAnchorElement && link.href === globalThis.location.href;
+}
+
+/**
+ * The tab picked by hand, until the page is sent to one of these tabs again:
+ * by a new hash, or by a link that repeats the current one.
+ */
+function useManualTab(tabListRef: RefObject<HTMLElement | null>) {
+  const [manual, setManual] = useState<null | string>(null);
+  useEffect(() => {
+    const followHash = () => {
+      const target = document.getElementById(getHashSnapshot());
+      if (target !== null && tabListRef.current?.contains(target) === true) setManual(null);
+    };
+    const onClick = (event: MouseEvent) => {
+      if (repeatsLocation(event)) followHash();
+    };
+    globalThis.addEventListener("hashchange", followHash);
+    document.addEventListener("click", onClick);
+    return () => {
+      globalThis.removeEventListener("hashchange", followHash);
+      document.removeEventListener("click", onClick);
+    };
+  }, [tabListRef]);
+  return [manual, setManual] as const;
+}
+
 /** Tabbed Foundry workbench with URL hash synchronization (#tab-id). */
 export function MonoWorkbench({ label = "Capabilities", tabs, defaultTab }: MonoWorkbenchProps) {
   const hash = useSyncExternalStore(subscribeHash, getHashSnapshot, getServerHashSnapshot);
-  const [selected, setSelected] = useState<{ hash: string; id: string } | null>(null);
+  const tabListRef = useRef<HTMLDivElement>(null);
+  const [manual, setManual] = useManualTab(tabListRef);
   const hashTab = tabs.find((tab) => tab.id === hash)?.id;
   const fallback = defaultTab ?? tabs.at(0)?.id ?? "";
-  const active = selected !== null && selected.hash === hash ? selected.id : (hashTab ?? fallback);
+  const active = manual ?? hashTab ?? fallback;
 
   return (
     <MonoWide className={styles.workbench}>
-      <div className={styles.tabs} role="tablist" aria-label={label}>
+      <div ref={tabListRef} className={styles.tabs} role="tablist" aria-label={label}>
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -49,7 +93,7 @@ export function MonoWorkbench({ label = "Capabilities", tabs, defaultTab }: Mono
             aria-selected={active === tab.id}
             aria-controls={`mono-panel-${tab.id}`}
             onClick={() => {
-              setSelected({ hash, id: tab.id });
+              setManual(tab.id);
             }}
           >
             <span className={styles.tabTitle}>{tab.label}</span>

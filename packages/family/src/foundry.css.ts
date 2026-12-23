@@ -19,6 +19,25 @@ export const foundryVars = createThemeContract({
   plateShadow: null,
 });
 
+/**
+ * Monografie's own tokens on the dark surface. `.mono-header` and `.mono-footer`
+ * declare the light ones again, so Foundry sets these on the page and on both.
+ */
+export const foundryPalette = {
+  "--mono-paper": "#111214",
+  "--mono-sheet": "#171a20",
+  "--mono-ink": "#f2eee6",
+  "--mono-ink-2": "#bab5ab",
+  "--mono-ink-3": "#8e8980",
+  "--mono-oxide": "#ff8547",
+  "--mono-oxide-2": "#ffa36c",
+  "--mono-oxide-wash": "rgba(228, 87, 36, 0.2)",
+  "--mono-hair": "rgba(255, 255, 255, 0.11)",
+  "--mono-hair-2": "rgba(255, 255, 255, 0.07)",
+  "--mono-steel-3": "#6c727c",
+  "--mono-sheet-ring": foundryVars.plateShadow,
+};
+
 /** Root class applied to a Foundry homepage (keeps docs pages on light paper). */
 export const foundrySurface = style({
   minHeight: "100vh",
@@ -39,18 +58,7 @@ export const foundrySurface = style({
     [foundryVars.specTop]: "inset 0 1px 0 rgba(255, 255, 255, 0.11)",
     [foundryVars.plateShadow]:
       "inset 0 1px 0 rgba(255, 255, 255, 0.09), inset 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 52px -24px rgba(0, 0, 0, 0.85), 0 4px 12px -4px rgba(0, 0, 0, 0.55)",
-    "--mono-paper": "#111214",
-    "--mono-sheet": "#171a20",
-    "--mono-ink": "#f2eee6",
-    "--mono-ink-2": "#bab5ab",
-    "--mono-ink-3": "#8e8980",
-    "--mono-oxide": "#ff8547",
-    "--mono-oxide-2": "#ffa36c",
-    "--mono-oxide-wash": "rgba(228, 87, 36, 0.2)",
-    "--mono-hair": "rgba(255, 255, 255, 0.11)",
-    "--mono-hair-2": "rgba(255, 255, 255, 0.07)",
-    "--mono-steel-3": "#6c727c",
-    "--mono-sheet-ring": foundryVars.plateShadow,
+    ...foundryPalette,
   },
   background: [
     "radial-gradient(ellipse 90% 45% at 50% 0%, rgba(228, 87, 36, 0.08), transparent 65%)",

@@ -4,6 +4,7 @@ import { MonoBarChart, type MonoBarRow, MonoTableView, useChoice } from "./MonoC
 import { MonoMagazineHero, type MonoMagazineHeroProps } from "./MonoHero.tsx";
 import { MonoActions, MonoChapter, type MonoChapterProps, MonoMagazine } from "./MonoMagazine.tsx";
 import { MonoAction } from "./MonoParts.tsx";
+import { MonoTableViewport } from "./MonoReading.tsx";
 import { MonoFacing, MonoSheet } from "./MonoSpecimens.tsx";
 
 type Choice = { value: string; label: string };
@@ -127,24 +128,26 @@ export type MonoBenchmarkProps = {
 function Figures({ rows }: { rows: MonoBarRow[] }) {
   return (
     <MonoTableView>
-      <table className="mono-table">
-        <thead>
-          <tr>
-            <th scope="col">Library</th>
-            <th scope="col" className="mono-num">
-              Relative time
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.id}>
-              <th scope="row">{row.label}</th>
-              <td className="mono-num">{row.value.toFixed(2)}×</td>
+      <MonoTableViewport>
+        <table className="mono-table">
+          <thead>
+            <tr>
+              <th scope="col">Library</th>
+              <th scope="col" className="mono-num">
+                Relative time
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.id}>
+                <th scope="row">{row.label}</th>
+                <td className="mono-num">{row.value.toFixed(2)}×</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </MonoTableViewport>
     </MonoTableView>
   );
 }

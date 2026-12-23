@@ -1,7 +1,7 @@
 import { globalStyle } from "@vanilla-extract/css";
 
 import { foundrySurfaces } from "./foundry-surfaces.css.ts";
-import { foundrySurface, foundryVars, ghostButton } from "./foundry.css.ts";
+import { foundryPalette, foundrySurface, foundryVars, ghostButton } from "./foundry.css.ts";
 
 /* Scoped Foundry surface styling for shared Monografie chrome, hero, chapters,
    and controls. Re-exports foundrySurface so importing it pulls both sheets. */
@@ -23,6 +23,31 @@ globalStyle(`${s} p code, ${s} li code, ${s} td code`, {
 });
 
 /* ---------- Header, actions & footer ---------- */
+/* Both declare Monografie's light tokens themselves, so the surface's dark ones
+   would stop at their edge: the folded menu, its button and the focus rings
+   read these. */
+globalStyle(`${s} .mono-header, ${s} .mono-footer`, { vars: foundryPalette });
+/* Ardo's search button and mobile panel read Ardo's tokens, which resolve to
+   the light scheme on the document root. */
+globalStyle(`${s} .mono-header`, {
+  vars: {
+    "--ardo-color-brand": "var(--mono-oxide)",
+    "--ardo-color-brandSubtle": "var(--mono-oxide-wash)",
+    "--ardo-color-accent": "var(--mono-oxide)",
+    "--ardo-color-ring": "var(--mono-oxide)",
+    "--ardo-color-bg": "var(--mono-sheet)",
+    "--ardo-color-bgSoft": "#262a32",
+    "--ardo-color-bgMute": "#262a32",
+    "--ardo-color-text": "var(--mono-ink)",
+    "--ardo-color-textLight": "var(--mono-ink-2)",
+    "--ardo-color-textLighter": "var(--mono-ink-3)",
+    "--ardo-color-border": "var(--mono-hair)",
+    "--ardo-color-borderLight": "var(--mono-hair-2)",
+    "--ardo-color-divider": "var(--mono-hair-2)",
+    "--ardo-color-sidebarBg": "var(--mono-sheet)",
+    "--ardo-color-sidebarRailBg": "var(--mono-paper)",
+  },
+});
 globalStyle(`${s} .mono-header`, {
   background:
     "linear-gradient(180deg, rgba(26, 28, 33, 0.92), rgba(16, 17, 20, 0.94)), var(--mono-steel-band) center / cover no-repeat",
@@ -46,6 +71,9 @@ globalStyle(
 );
 globalStyle(`${s} .mono-header .mono-family:hover, ${s} .mono-header .mono-repository:hover`, {
   color: foundryVars.silver,
+  background: "rgba(255, 255, 255, 0.08)",
+});
+globalStyle(`${s} .mono-header .mono-menu-button:hover`, {
   background: "rgba(255, 255, 255, 0.08)",
 });
 globalStyle(`${s} .mono-header .mono-header-start, ${s} .mono-action[data-primary]`, {

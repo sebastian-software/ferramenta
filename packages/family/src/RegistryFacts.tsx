@@ -46,12 +46,10 @@ export type RegistryFactsProps = {
  */
 export function RegistryFacts({
   children,
-  endpoints,
-  metrics,
   snapshot = NO_SNAPSHOT,
-  snapshotGeneratedAt,
+  ...options
 }: RegistryFactsProps) {
-  const live = useFamilyFacts(snapshot, { endpoints, metrics, snapshotGeneratedAt });
+  const live = useFamilyFacts(snapshot, options);
   const value = useMemo(() => ({ snapshot, live }), [snapshot, live]);
   return <FactsContext value={value}>{children}</FactsContext>;
 }

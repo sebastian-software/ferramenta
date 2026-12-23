@@ -70,7 +70,10 @@ export const foundryTheme = {
     rule("keyword.control.msgstr.po", "#F5BE72", "bold"),
     rule("constant", "#8CC8FF"),
     rule("entity.name", "#8CC8FF"),
-    rule("support.type.property-name.json", "#F5BE72"),
+    rule(
+      "support.type.property-name, support.type.vendored.property-name, meta.property-name.css",
+      "#F5BE72",
+    ),
     rule("variable.parameter.icu-message", "#FF7B89", "bold"),
     rule("storage.type.icu-message", "#F5BE72", "bold"),
     rule("constant.language.selector.icu-message", "#8CC8FF", "bold"),

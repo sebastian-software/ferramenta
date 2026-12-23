@@ -33,7 +33,7 @@ function niceScale(maxValue: number): { max: number; ticks: number[] } {
   const step = maxValue <= 12 ? 2 : maxValue <= 30 ? 5 : maxValue <= 150 ? 30 : 40;
   const max = Math.max(step, Math.ceil(maxValue / step) * step);
   const ticks: number[] = [];
-  for (let tick = 0; tick <= max; tick += step) ticks.push(tick === 0 ? 1 : tick);
+  for (let tick = 0; tick <= max; tick += step) ticks.push(tick);
   return { max, ticks };
 }
 
