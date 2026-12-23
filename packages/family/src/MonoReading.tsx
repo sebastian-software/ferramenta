@@ -1,13 +1,13 @@
 import { type ComponentPropsWithoutRef, type ReactNode, useId, useRef } from "react";
 
-import type { ComparisonTableProps } from "./comparison-types.js";
+import type { ComparisonTableProps } from "./comparison-types.ts";
 
 import {
   ComparisonWords,
   useDerivedRegionLabel,
   useHorizontalOverflow,
   useScrollableCode,
-} from "./ReadingSupport.js";
+} from "./ReadingSupport.tsx";
 
 /*
  * Monografie's documentation pages (ADR-0012): the reading layout between the

@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 import { useId } from "react";
 
-import { protectRenderedHtml } from "./ReadingSupport.js";
+import { protectRenderedHtml } from "./ReadingSupport.tsx";
 
 /*
  * Code on a Monografie documentation page: source, highlighter output and

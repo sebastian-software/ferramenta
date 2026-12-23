@@ -8,8 +8,7 @@ import { createHash } from "node:crypto";
 import { access, readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import * as mono from "../dist/monografie.js";
-import { kit } from "./helpers.mjs";
+import { kit, mono } from "./helpers.mjs";
 
 const manifest = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
 const identities = JSON.parse(
@@ -32,8 +31,11 @@ test("the package exports the registry, the root entry, Monografie and its Ardo 
     "./registry",
     "./syntax",
   ]);
-  assert.equal(manifest.exports["./registry"].default, "./dist/family.js");
-  for (const directory of ["dist", "styles", "icons", "ferra", "markdown", "photography"]) {
+  assert.deepEqual(manifest.exports["./registry"], {
+    types: "./src/family.d.ts",
+    default: "./src/family.js",
+  });
+  for (const directory of ["src", "styles", "icons", "ferra", "markdown", "photography"]) {
     assert.ok(manifest.files.includes(directory), `the package does not ship ${directory}/`);
   }
   // The applications' own logos, which Monografie and the engine sites show on light cards.
@@ -128,7 +130,7 @@ test("the renamed Ferrisma identity keeps the previous public asset paths", asyn
 });
 
 test("the workshop's logos ship unchanged", async () => {
-  const { WORKSHOP_REFERENCES } = await import("../dist/family.js");
+  const { WORKSHOP_REFERENCES } = await import("../src/family.js");
   assert.equal(WORKSHOP_REFERENCES.length, 2);
   for (const reference of WORKSHOP_REFERENCES) {
     const name = `sebastian-${reference.id}.svg`;

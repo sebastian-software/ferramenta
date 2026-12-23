@@ -1,9 +1,9 @@
 import { Info } from "ardo/icons";
 import { type ComponentPropsWithoutRef, type ReactNode, useId, useState } from "react";
 
-import type { Identity } from "./identity.js";
+import type { Identity } from "./identity.ts";
 
-import { MonoPhotograph, type MonoPhotoSource } from "./MonoMagazine.js";
+import { MonoPhotograph, type MonoPhotoSource } from "./MonoMagazine.tsx";
 
 const classes = (base: string, extra?: string) =>
   extra === undefined || extra.length === 0 ? base : `${base} ${extra}`;

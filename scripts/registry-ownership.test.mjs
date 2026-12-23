@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { family } from "../packages/family/dist/family.js";
+import { family } from "../packages/family/src/family.js";
 import {
   classifyOwnership,
   FOREIGN,

@@ -15,7 +15,7 @@ _Ferramenta_ is Italian for "hardware store" — the shop full of iron tools.
 
 The site is built with [Ardo 6](https://github.com/sebastian-software/ardo) and deployed to
 GitHub Pages on every push to `main`. The family registry
-([packages/family/src/family.ts](packages/family/src/family.ts)) is the single
+([packages/family/src/family.js](packages/family/src/family.js)) is the single
 source of truth for tool names, jobs, versions, and links. The site and every engine site
 use the shared [Monografie page system](packages/family/README.md#monografie), shown with an
 invented tool at [`/kit/`](https://ferramenta.dev/kit/). Font and logo assets carry their own

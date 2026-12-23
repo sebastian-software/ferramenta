@@ -15,9 +15,19 @@ export type {
   Contender,
   MeasuredProps,
   MeasuredRow,
-} from "./comparison-types.js";
-export { hasIdentity, IDENTITIES, type Identity } from "./identity.js";
-export { Mark, MarkDefs, type MarkProps } from "./Mark.js";
+} from "./comparison-types.ts";
+export {
+  foundrySurface,
+  foundryVars,
+  ghostButton as monoGhostButton,
+} from "./foundry-chrome.css.ts";
+export { hasIdentity, IDENTITIES, type Identity } from "./identity.ts";
+export { Mark, MarkDefs, type MarkProps } from "./Mark.tsx";
+export {
+  MonoCapabilityGrid,
+  type MonoCapabilityGridProps,
+  type MonoCapabilityItem,
+} from "./MonoCapabilityGrid.tsx";
 export {
   MonoBarChart,
   type MonoBarChartProps,
@@ -27,15 +37,15 @@ export {
   type MonoSegmentedProps,
   MonoTableView,
   type MonoTableViewProps,
-} from "./MonoChart.js";
+} from "./MonoChart.tsx";
 export {
   MonoFooter,
   type MonoFooterProps,
   MonoHeader,
   type MonoHeaderProps,
   MonoPage,
-} from "./MonoChrome.js";
-export { MonoCoverage, type MonoCoverageProps } from "./MonoCoverage.js";
+} from "./MonoChrome.tsx";
+export { MonoCoverage, type MonoCoverageProps } from "./MonoCoverage.tsx";
 export {
   MonoCode,
   MonoCodePair,
@@ -44,7 +54,7 @@ export {
   MonoRenderedCode,
   type MonoRenderedCodeProps,
   MonoSyntax,
-} from "./MonoDocsCode.js";
+} from "./MonoDocsCode.tsx";
 export {
   MonoArticle,
   type MonoArticleProps,
@@ -61,7 +71,8 @@ export {
   MonoSteps,
   MonoTabs,
   MonoToggle,
-} from "./MonoDocsParts.js";
+} from "./MonoDocsParts.tsx";
+export { MonoEcosystemFinale, type MonoEcosystemFinaleProps } from "./MonoEcosystemFinale.tsx";
 export {
   MonoAside,
   type MonoAsideProps,
@@ -74,21 +85,32 @@ export {
   type MonoPhotoSheetProps,
   MonoQuestions,
   type MonoQuestionsProps,
-} from "./MonoEditorial.js";
+} from "./MonoEditorial.tsx";
 export {
   MonoApplications,
   MonoEngineCatalog,
   type MonoEngineCatalogProps,
   MonoWorkshop,
-} from "./MonoFamily.js";
-export { MonoFeatureMatrix, type MonoFeatureMatrixProps } from "./MonoFeatureMatrix.js";
-export { type MonoFileEntry, MonoFileTree, type MonoFileTreeProps } from "./MonoFileTree.js";
+} from "./MonoFamily.tsx";
+export { MonoFeatureMatrix, type MonoFeatureMatrixProps } from "./MonoFeatureMatrix.tsx";
+export { type MonoFileEntry, MonoFileTree, type MonoFileTreeProps } from "./MonoFileTree.tsx";
 export {
   type MonoBannerSource,
   type MonoHeroFigure,
   MonoMagazineHero,
   type MonoMagazineHeroProps,
-} from "./MonoHero.js";
+} from "./MonoHero.tsx";
+export {
+  type MonoHeroCommand,
+  MonoHeroInstall,
+  type MonoHeroInstallProps,
+} from "./MonoHeroInstall.tsx";
+export {
+  type MonoLayerItem,
+  MonoLayerStack,
+  type MonoLayerStackProps,
+  type MonoLayerTone,
+} from "./MonoLayerStack.tsx";
 export {
   MonoActions,
   MonoChapter,
@@ -108,7 +130,8 @@ export {
   type MonoSpreadProps,
   MonoToolPicker,
   type MonoToolPickerProps,
-} from "./MonoMagazine.js";
+} from "./MonoMagazine.tsx";
+export { MonoModal, type MonoModalProps } from "./MonoModal.tsx";
 export {
   MonoAction,
   type MonoActionProps,
@@ -126,7 +149,7 @@ export {
   type MonoPassageProps,
   MonoSection,
   type MonoSectionProps,
-} from "./MonoParts.js";
+} from "./MonoParts.tsx";
 
 export {
   MonoBenchmark,
@@ -139,7 +162,8 @@ export {
   type MonoInstallProps,
   MonoProductPage,
   type MonoProductPageProps,
-} from "./MonoProduct.js";
+} from "./MonoProduct.tsx";
+export { MonoRaceChart, type MonoRaceChartProps, type MonoRaceRow } from "./MonoRaceChart.tsx";
 export {
   MonoBenchmarkTable,
   MonoComparisonTable,
@@ -152,13 +176,13 @@ export {
   MonoTable,
   type MonoTableProps,
   MonoTableViewport,
-} from "./MonoReading.js";
-export { MonoFamilyShowcase } from "./MonoShowcase.js";
+} from "./MonoReading.tsx";
+export { MonoFamilyShowcase } from "./MonoShowcase.tsx";
 export {
   type MonoSourceLine,
   MonoSourceLines,
   type MonoSourceLinesProps,
-} from "./MonoSourceLines.js";
+} from "./MonoSourceLines.tsx";
 export {
   MonoCaption,
   MonoCard,
@@ -177,5 +201,15 @@ export {
   type MonoTermsProps,
   MonoVerdict,
   MonoWide,
-} from "./MonoSpecimens.js";
-export { RegistryFacts, type RegistryFactsProps, useToolFacts } from "./RegistryFacts.js";
+} from "./MonoSpecimens.tsx";
+export {
+  MonoStagePair,
+  type MonoStagePairProps,
+  MonoSubBar,
+  type MonoSubBarProps,
+  type MonoSubOption,
+  MonoWorkbench,
+  type MonoWorkbenchProps,
+  type MonoWorkbenchTab,
+} from "./MonoWorkbench.tsx";
+export { RegistryFacts, type RegistryFactsProps, useToolFacts } from "./RegistryFacts.tsx";

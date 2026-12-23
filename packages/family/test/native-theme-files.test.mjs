@@ -16,7 +16,7 @@ async function fixture() {
   await mkdir(join(root, "src"), { recursive: true });
   await cp(new URL("../scripts", import.meta.url), join(root, "scripts"), { recursive: true });
   await cp(new URL("../lib", import.meta.url), join(root, "lib"), { recursive: true });
-  await cp(new URL("../src/family.ts", import.meta.url), join(root, "src/family.ts"));
+  await cp(new URL("../src/family.js", import.meta.url), join(root, "src/family.js"));
   await writeFile(join(root, "package.json"), '{"type":"module"}');
   return root;
 }

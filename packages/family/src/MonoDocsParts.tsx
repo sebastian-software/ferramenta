@@ -1,8 +1,8 @@
 import { type ComponentPropsWithoutRef, type ReactNode, useId } from "react";
 
-import type { MeasuredProps, MeasuredRow } from "./comparison-types.js";
+import type { MeasuredProps, MeasuredRow } from "./comparison-types.ts";
 
-import { Mark } from "./Mark.js";
+import { Mark } from "./Mark.tsx";
 
 /*
  * The parts a Monografie documentation page sets in its reading column: code,

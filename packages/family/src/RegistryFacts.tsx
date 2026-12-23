@@ -9,7 +9,7 @@ import {
   type ToolFacts,
   toolFacts,
   useFamilyFacts,
-} from "./LiveRegistry.js";
+} from "./LiveRegistry.ts";
 
 /*
  * A member's registry figures on a page: the snapshot the site's build

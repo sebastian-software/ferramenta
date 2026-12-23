@@ -202,7 +202,7 @@ prove too costly in practice.
 ## References
 
 - [PRODUCT.md](../../PRODUCT.md) — product truth including rollout plan
-- [packages/family/src/family.ts](../../packages/family/src/family.ts) — the registry this ADR declares canonical
+- [packages/family/src/family.js](../../packages/family/src/family.js) — the registry this ADR declares canonical
 
 ## Repository adoption
 

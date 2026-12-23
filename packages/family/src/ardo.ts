@@ -12,4 +12,4 @@ export {
   type MonoDocsGroup,
   type MonoDocsPage,
   type MonoDocsSection,
-} from "./MonoArdo.js";
+} from "./MonoArdo.tsx";

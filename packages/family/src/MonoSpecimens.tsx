@@ -1,6 +1,6 @@
 import { type ComponentPropsWithoutRef, type CSSProperties, type ReactNode, useRef } from "react";
 
-import { useScrollableCode } from "./ReadingSupport.js";
+import { useScrollableCode } from "./ReadingSupport.tsx";
 
 const classes = (base: string, extra?: string) =>
   extra === undefined || extra.length === 0 ? base : `${base} ${extra}`;

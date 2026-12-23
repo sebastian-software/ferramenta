@@ -1,9 +1,9 @@
 import { type ReactNode, useState } from "react";
 
-import type { Identity } from "./identity.js";
+import type { Identity } from "./identity.ts";
 
 import { displayName } from "./family.js";
-import { useChoice } from "./MonoChart.js";
+import { useChoice } from "./MonoChart.tsx";
 
 export function MonoMagazine({ children }: { children: ReactNode }) {
   return <div className="mono-magazine">{children}</div>;

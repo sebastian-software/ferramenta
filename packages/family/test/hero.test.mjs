@@ -1,14 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import {
-  IDENTITIES,
-  MonoChapter,
-  MonoFamilyShowcase,
-  MonoMagazineHero,
-  MonoProductPage,
-} from "../dist/monografie.js";
-import { assertInOrder, render } from "./helpers.mjs";
+import { assertInOrder, mono, render } from "./helpers.mjs";
+
+const { IDENTITIES, MonoChapter, MonoFamilyShowcase, MonoMagazineHero, MonoProductPage } = mono;
 
 test("a photograph opens as a banner with the promise as the page's heading", () => {
   const html = render(MonoMagazineHero, {

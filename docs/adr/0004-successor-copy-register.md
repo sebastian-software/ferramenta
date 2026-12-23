@@ -159,5 +159,5 @@ runs on it", "Pairs with Ferromark", "Runs on Ferrocat".
 
 ## References
 
-- [packages/family/src/family.ts](../../packages/family/src/family.ts) — the proof texts under this register
+- [packages/family/src/family.js](../../packages/family/src/family.js) — the proof texts under this register
 - [PRODUCT.md](../../PRODUCT.md) — positioning and evidence inventory

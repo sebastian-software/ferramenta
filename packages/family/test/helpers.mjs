@@ -1,11 +1,24 @@
-/** Shared by the package's test files: render from the build output, and order checks. */
+/** Shared by the package's test files: load source entries through Vite + Vanilla Extract. */
+import { vanillaExtractPlugin } from "@vanilla-extract/vite-plugin";
 import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createServer } from "vite";
 
-const { renderToStaticMarkup } = await import("react-dom/server");
-const { createElement } = await import("react");
+const packageRoot = fileURLToPath(new URL("..", import.meta.url));
+const server = await createServer({
+  configFile: false,
+  root: packageRoot,
+  plugins: [vanillaExtractPlugin({ identifiers: "short" })],
+  server: { middlewareMode: true, hmr: false, ws: false },
+  oxc: { jsx: { runtime: "automatic" } },
+});
 
-/** The root entry as a consumer imports it: the committed build output. */
-export const kit = await import("../dist/index.js");
+/** Root and Monografie source entries loaded the way Ardo/Vite compiles them. */
+export const kit = await server.ssrLoadModule("/src/index.ts");
+export const mono = await server.ssrLoadModule("/src/monografie.ts");
+await server.close();
 
 /** Renders a component to static markup, the way a prerendering sibling does. */
 export const render = (component, props) => renderToStaticMarkup(createElement(component, props));

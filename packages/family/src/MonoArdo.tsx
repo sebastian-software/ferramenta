@@ -13,11 +13,12 @@ import {
 } from "ardo/ui";
 import { type ElementType, type ReactElement, type ReactNode, useState } from "react";
 
-import type { Identity } from "./identity.js";
+import type { Identity } from "./identity.ts";
 
-import { Mark, MarkDefs } from "./Mark.js";
-import { MonoFooter, MonoHeader, MonoPage } from "./MonoChrome.js";
-import { MonoReadingTable } from "./MonoReading.js";
+import { foundrySurface } from "./foundry-chrome.css.ts";
+import { Mark, MarkDefs } from "./Mark.tsx";
+import { MonoFooter, MonoHeader, MonoPage } from "./MonoChrome.tsx";
+import { MonoReadingTable } from "./MonoReading.tsx";
 
 /*
  * The Ardo 6 shell of every Monografie site, once: the steel header in Ardo's
@@ -201,6 +202,8 @@ export type MonoArdoSiteProps = {
   home?: string;
   /** The homepage's first step, shown as a button in the header; usually `#install`. */
   start?: { href: string; label?: string };
+  /** Homepage surface theme: `"paper"` (default) or dark metallic `"foundry"`. */
+  homeTheme?: "foundry" | "paper";
   /** Extra classes on the page: the homepage's and the documentation's. */
   homeClassName?: string;
   docsClassName?: string;
@@ -255,14 +258,17 @@ export function MonoArdoSite({
   components,
   home: homeHref = "/",
   start,
+  homeTheme = "paper",
   homeClassName,
   docsClassName,
 }: MonoArdoSiteProps) {
   const path = useArdoPath();
   const home = path === "/" || path === "" || sections.length === 0;
   const navigation = { sections, groups };
+  const resolvedHomeClass =
+    homeTheme === "foundry" ? classes(foundrySurface, homeClassName) : homeClassName;
   return (
-    <MonoPage className={home ? homeClassName : classes("mono-docs", docsClassName)}>
+    <MonoPage className={home ? resolvedHomeClass : classes("mono-docs", docsClassName)}>
       <MarkDefs />
       <ArdoRoot
         className="mono-ardo-shell"

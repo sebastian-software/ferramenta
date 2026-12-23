@@ -17,7 +17,7 @@ export type {
   Contender,
   MeasuredProps,
   MeasuredRow,
-} from "./comparison-types.js";
+} from "./comparison-types.ts";
 export {
   displayName,
   family,
@@ -62,7 +62,7 @@ export {
   type ToolFacts,
   toolFacts,
   useFamilyFacts,
-} from "./LiveRegistry.js";
-export { MARK_DEFS } from "./mark-defs.js";
-export { Mark, MarkDefs, type MarkProps } from "./Mark.js";
-export { RegistryFacts, type RegistryFactsProps, useToolFacts } from "./RegistryFacts.js";
+} from "./LiveRegistry.ts";
+export { MARK_DEFS } from "./mark-defs.ts";
+export { Mark, MarkDefs, type MarkProps } from "./Mark.tsx";
+export { RegistryFacts, type RegistryFactsProps, useToolFacts } from "./RegistryFacts.tsx";

@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-import type { Identity } from "./identity.js";
+import type { Identity } from "./identity.ts";
 
-import { MonoActions, type MonoPhotoSource, MonoSpread } from "./MonoMagazine.js";
+import { MonoActions, type MonoPhotoSource, MonoSpread } from "./MonoMagazine.tsx";
 
 /**
  * The opening photograph recomposed as a 21:9 banner: the instrument in the

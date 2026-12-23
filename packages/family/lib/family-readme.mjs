@@ -23,7 +23,7 @@ const LOGO =
  * exists so the tests can point at a fixture package.
  */
 export function loadRegistry(base = import.meta.url) {
-  return import(new URL("../src/family.ts", base).href);
+  return import(new URL("../src/family.js", base).href);
 }
 
 const link = (tool) => `[${tool.name}](${tool.docs ?? tool.repo})`;

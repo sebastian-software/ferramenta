@@ -42,15 +42,16 @@ infrastructure guidance lives in
 ## Changes and generated files
 
 Use conventional commit messages. Tool facts come from
-[`packages/family/src/family.ts`](packages/family/src/family.ts); do not
+[`packages/family/src/family.js`](packages/family/src/family.js); do not
 hardcode them in components or README tables.
 
 The family README frames in `packages/family/markdown/` are generated. Run
 `pnpm theme:write` when registry facts change, then `pnpm readme:write` for
-this repository's README, which takes its frame through mdtheme. The shared
-package output in `packages/family/dist/` is committed for Git consumers; run
-`pnpm build:package` after changing its sources and include the resulting
-output in the same change. Do not hand-edit generated output.
+this repository's README, which takes its frame through mdtheme. `packages/family`
+ships raw TypeScript/TSX and Vanilla Extract sources directly (ADR-0007
+amendment), with plain ESM `.js` + `.d.ts` for bare-Node entries (`./registry`,
+`./syntax`). Run `pnpm build:package` to type-check it. Do not hand-edit
+generated README frames.
 
 Open a pull request using the repository template. Explain what changed and
 why, link the relevant issue, and include the validation commands you ran.

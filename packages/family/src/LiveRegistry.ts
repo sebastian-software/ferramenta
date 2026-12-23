@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { family, type FamilyTool, packageName } from "./family.js";
-import { mergeReleaseFacts } from "./ReleaseFreshness.js";
+import { mergeReleaseFacts } from "./ReleaseFreshness.ts";
 
 /*
  * Live registry figures, fetched by the visitor's browser after the page has

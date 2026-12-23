@@ -13,11 +13,11 @@ import {
   toolHref,
   WORKSHOP_REFERENCES,
 } from "./family.js";
-import { hasIdentity, type Identity } from "./identity.js";
-import { MonoActions, MonoProductIcon, MonoSpread } from "./MonoMagazine.js";
-import { MonoInfoIcon } from "./MonoParts.js";
-import { catalog, Destinations, identity } from "./MonoShowcase.js";
-import { useToolFacts } from "./RegistryFacts.js";
+import { hasIdentity, type Identity } from "./identity.ts";
+import { MonoActions, MonoProductIcon, MonoSpread } from "./MonoMagazine.tsx";
+import { MonoInfoIcon } from "./MonoParts.tsx";
+import { catalog, Destinations, identity } from "./MonoShowcase.tsx";
+import { useToolFacts } from "./RegistryFacts.tsx";
 
 /* The family site's overview, on the Monografie page: engines on plates or in a
    compact catalog, the applications on light cards under their own logos, and the

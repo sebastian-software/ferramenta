@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { MonoTable } from "./MonoReading.js";
+import { MonoTable } from "./MonoReading.tsx";
 
 type Score = { passed: number; total: number } | null;
 

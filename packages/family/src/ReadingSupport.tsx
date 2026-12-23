@@ -1,6 +1,6 @@
 import { type ReactNode, type RefObject, useEffect, useState } from "react";
 
-import type { ComparisonMark } from "./comparison-types.js";
+import type { ComparisonMark } from "./comparison-types.ts";
 
 /*
  * Behavior behind Monografie's reading components: only logic and plain text,

@@ -5,17 +5,13 @@ import { access, readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { createElement } from "react";
 
-import * as mono from "../dist/monografie.js";
-import { render, selectorsIn } from "./helpers.mjs";
+import { mono, render, selectorsIn } from "./helpers.mjs";
 
 const css = await readFile(new URL("../styles/monografie.css", import.meta.url), "utf8");
 const manifest = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
 
 test("the entry and its stylesheets are exported", () => {
-  assert.deepEqual(manifest.exports["./monografie"], {
-    types: "./dist/monografie.d.ts",
-    default: "./dist/monografie.js",
-  });
+  assert.equal(manifest.exports["./monografie"], "./src/monografie.ts");
   assert.equal(manifest.exports["./monografie.css"], "./styles/monografie.css");
   assert.equal(manifest.exports["./monografie-docs.css"], "./styles/monografie-docs.css");
   assert.equal(manifest.exports["./monografie-ardo.css"], "./styles/monografie-ardo.css");
@@ -237,7 +233,7 @@ test("the Ardo shell is its own entry, and Ardo a peer of the package", async ()
       readFileSync(new URL("../package.json", import.meta.url), "utf8"),
     ),
   );
-  assert.equal(manifest.exports["./ardo"].default, "./dist/ardo.js");
+  assert.equal(manifest.exports["./ardo"], "./src/ardo.ts");
   assert.ok(manifest.peerDependencies.ardo);
 });
 

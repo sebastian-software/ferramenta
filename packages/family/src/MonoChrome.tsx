@@ -8,10 +8,10 @@ import {
   useState,
 } from "react";
 
-import type { Identity } from "./identity.js";
+import type { Identity } from "./identity.ts";
 
 import { displayName, WORKSHOP } from "./family.js";
-import { MonoProductIcon } from "./MonoMagazine.js";
+import { MonoProductIcon } from "./MonoMagazine.tsx";
 
 const classes = (base: string, extra?: string) =>
   extra === undefined || extra.length === 0 ? base : `${base} ${extra}`;

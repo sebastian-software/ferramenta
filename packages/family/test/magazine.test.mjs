@@ -3,7 +3,9 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import { productArt } from "../../../design/ferra/product-art.mjs";
-import {
+import { assertInOrder, mono, render } from "./helpers.mjs";
+
+const {
   IDENTITIES,
   MonoApplications,
   MonoBenchmark,
@@ -22,8 +24,7 @@ import {
   MonoProductPage,
   MonoQuestions,
   MonoSourceLines,
-} from "../dist/monografie.js";
-import { assertInOrder, render } from "./helpers.mjs";
+} = mono;
 
 test("the magazine opens with an instrument before the title and pitch", () => {
   const html = render(MonoMagazineHero, {
