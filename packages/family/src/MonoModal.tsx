@@ -82,7 +82,10 @@ export function MonoModal({ open, title, subtitle, onClose, children }: MonoModa
             Close
           </button>
         </div>
-        <div className={styles.body}>{children}</div>
+        {/* A short screen scrolls the body, so the keyboard has to reach it. */}
+        <div className={styles.body} role="region" aria-labelledby={titleId} tabIndex={0}>
+          {children}
+        </div>
       </div>
     </div>
   );

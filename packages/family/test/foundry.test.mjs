@@ -179,6 +179,16 @@ test("a long modal subtitle wraps instead of squeezing the close button", () => 
   assert.ok(close.includes("flex-shrink: 0") && close.includes("white-space: nowrap"));
 });
 
+test("the modal's scrolling body is a named region with a tab stop", () => {
+  const html = render(mono.MonoModal, { open: true, title: "Figures", onClose() {} });
+  const id = /<h3 id="([^"]+)"/u.exec(html)?.[1];
+  assert.ok(id, "the title names the region");
+  const [, name, attributes] = /<div class="([^"]+)" (role="region"[^>]*)>/u.exec(html);
+  assert.ok(attributes.includes(`aria-labelledby="${id}"`) && attributes.includes('tabindex="0"'));
+  assert.ok(extractedRule(`.${name}`).includes("overflow-y: auto"));
+  assert.ok(extractedRule(`.${name}.${name}:focus-visible`).includes("outline-offset: -3px"));
+});
+
 test("a bare mono-table leaves the scrolling to the region that holds the tab stop", async () => {
   const css = await readFile(new URL("../styles/monografie-docs.css", import.meta.url), "utf8");
   const rule = /\.mono \.mono-table-region > \.mono-table \{([^}]*)\}/u.exec(css)?.[1];

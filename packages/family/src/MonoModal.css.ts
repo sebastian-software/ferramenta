@@ -72,4 +72,6 @@ export const close = style({
 export const body = style({
   padding: "22px 24px 24px",
   overflowY: "auto",
+  // The panel clips its overflow, so the focus ring stands inside the body.
+  selectors: { "&&:focus-visible": { outlineOffset: "-3px" } },
 });
